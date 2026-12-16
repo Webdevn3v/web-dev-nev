@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shop self-serve website templates from the digital side. One-time purchase, no monthly fees.">
+<title>Template Shop — the digital side</title>
+<script>
+// Shop configuration. Replace placeholders with approved URLs before launch.
+const BUY_LINKS = {
+  "Rivermore": {
+    "card": "https://buy.stripe.com/7sY4gzbOI2dSekc9Pd6oo00",
+    "door": "https://buy.stripe.com/7sY6oH1a47ycfogf9x6oo01",
+    "website": "https://buy.stripe.com/6oU9ATdWQg4I3Fy9Pd6oo02",
+    "kit": "https://buy.stripe.com/3cIeVd7ysf0E7VO2mL6oo03"
+  },
+  "Lumina": {
+    "card": "https://buy.stripe.com/3cI4gz2e8g4IgskgdB6oo04",
+    "door": "https://buy.stripe.com/dRm5kD1a4aKo0tm6D16oo05",
+    "website": "https://buy.stripe.com/dRmeVdbOI3hWcc4f9x6oo06",
+    "kit": "https://buy.stripe.com/5kQcN55qkg4Ia3W5yX6oo07"
+  },
+  "Atelier House": {
+    "card": "https://buy.stripe.com/3cI9AT6uo5q47VO4uT6oo08",
+    "door": "https://buy.stripe.com/aFa7sLcSM8Cg4JC9Pd6oo09",
+    "website": "https://buy.stripe.com/aFabJ1cSMf0Ea3W6D16oo0a",
+    "kit": "https://buy.stripe.com/dRm3cv2e89Gka3W9Pd6oo0b"
+  },
+  "Northline Roofing": {
+    "card": "https://buy.stripe.com/00w8wP2e8dWA6RK5yX6oo0c",
+    "door": "https://buy.stripe.com/00wfZh8Cw5q41xqf9x6oo0d",
+    "website": "https://buy.stripe.com/28E28r8Cw05K1xq6D16oo0e",
+    "kit": "https://buy.stripe.com/aFa5kD4mg7ycgsk6D16oo0f"
+  },
+  "Frederick Legacy Law": {
+    "card": "https://buy.stripe.com/4gM5kD6uocSw3Fyd1p6oo0g",
+    "door": "https://buy.stripe.com/cNi7sLdWQ9Gkdg83qP6oo0h",
+    "website": "https://buy.stripe.com/cNiaEX7ys6u8a3W4uT6oo0i",
+    "kit": "https://buy.stripe.com/14A6oH8Cw5q4b80f9x6oo0j"
+  },
+  "Marsh Brothers": {
+    "card": "https://buy.stripe.com/28E00j6uobOsfogf9x6oo0k",
+    "door": "https://buy.stripe.com/3cIcN50605q41xq2mL6oo0m",
+    "website": "https://buy.stripe.com/aFafZhf0U9Gk4JC2mL6oo0n",
+    "kit": "https://buy.stripe.com/eVq14n9GA5q43Fy9Pd6oo0o"
+  },
+  "Hallow & Grace": {
+    "card": "https://buy.stripe.com/7sY00jaKE05K4JC6D16oo0p",
+    "door": "https://buy.stripe.com/8x23cv4mgdWAgsk7H56oo0q",
+    "website": "https://buy.stripe.com/28E8wP3ic8Cgekc0eD6oo0r",
+    "kit": "https://buy.stripe.com/cNi28r2e8g4IfogbXl6oo0s"
+  }
+};
+const PREVIEW_LINKS = {
+  "Rivermore": "https://thedigitalside.org/avery-cole-door.html",
+  "Lumina": "https://thedigitalside.org/lumina-door.html",
+  "Atelier House": "https://thedigitalside.org/atelier-door.html",
+  "Northline Roofing": "https://thedigitalside.org/northline-door.html",
+  "Frederick Legacy Law": "https://thedigitalside.org/door-frederick-legacy-law.html",
+  "Marsh Brothers": "https://thedigitalside.org/hvac-door.html",
+  "Hallow & Grace": "https://thedigitalside.org/hallow-grace-door.html"
+};
+// Display prices in USD. Stripe prices must be kept in sync separately.
+const PRICES = { card: 29, door: 79, website: 149, kit: 199 };
+const PRODUCTS = {
+  card: { name: 'Digital Business Card', description: 'A mobile contact card. Tap to call, text, email or save your contact details.' },
+  door: { name: 'Digital Door', description: 'A branded mobile landing page that sends each visitor straight to what they came for.' },
+  website: { name: 'Mobilized Website', description: 'A phone-first website with services, about, proof and a call to action.' },
+  kit: { name: 'Connect the Dots Kit', description: 'All three templates, already linked together.' }
+};
+</script>
+<style>
+:root{color-scheme:dark;--black:#080a0c;--dark:#0d1014;--card:#111519;--card-lt:#161b21;--border:rgba(255,255,255,.12);--accent:#a9b1a2;--white:#fff;--light:#c8c8cc;--muted:#a0a0aa;--display:'Courier New','Courier',monospace;--heading:'Trebuchet MS','Segoe UI',Helvetica,sans-serif;--body:'Gill Sans','Gill Sans MT',Calibri,sans-serif}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--light);font:1rem/1.6 var(--body);-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--heading);color:var(--white);line-height:1.15}h1{font-size:clamp(2.6rem,7vw,5rem);letter-spacing:-.045em}h2{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.025em}h3{font-size:1.08rem} .wrap{max-width:1100px;margin:auto;padding-inline:20px}header{border-bottom:1px solid var(--border)}.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font:1rem var(--display);letter-spacing:.06em;text-decoration:none;color:var(--white)}.home{font-size:.9rem;color:var(--accent)}.hero{padding-block:56px 36px}.eyebrow{font: .72rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}.intro{max-width:620px;margin-top:20px;font-size:1.12rem}.benefits{margin-top:22px;padding:16px 0;border-block:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--accent);font-size:.9rem}.style-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.style-nav a{border:1px solid var(--border);padding:9px 12px;border-radius:6px;text-decoration:none;font-size:.88rem}.style-nav a:hover{border-color:var(--accent)}.collection{padding:28px 0 34px;border-top:1px solid var(--border);scroll-margin-top:16px}.collection-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.preview{flex-shrink:0;font-size:.9rem;color:var(--accent)}.preview[aria-disabled=true]{color:var(--muted);text-decoration:none}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.product{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}.product.kit{background:var(--card-lt);border-color:var(--accent)}.product p{font-size:.96rem}.product .description{flex:1}.price{font:700 1.85rem var(--heading);color:var(--white)}.price small{font:400 .8rem var(--body);color:var(--muted)}.value{color:var(--accent);font-size:.8rem;letter-spacing:.04em}.buy{display:flex;align-items:center;justify-content:center;min-height:46px;width:100%;border:1px solid var(--accent);border-radius:6px;background:transparent;color:var(--accent);font:700 .9rem var(--heading);text-decoration:none;text-align:center;padding:10px}.kit .buy{background:var(--accent);color:var(--black)}.buy:hover{background:var(--accent);color:var(--black)}.buy:disabled{cursor:not-allowed;opacity:.65}.status{font-size:.8rem;color:var(--muted)}.faq{padding-block:38px 56px;border-top:1px solid var(--border)}.faq h2{margin-bottom:20px}details{border-bottom:1px solid var(--border);padding:14px 0}summary{cursor:pointer;color:var(--white);font-family:var(--heading);padding:5px 0}details p{padding:12px 0 4px;max-width:700px}footer{border-top:1px solid var(--border);padding:28px 0}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}footer a,.faq a{color:var(--accent);overflow-wrap:anywhere}@media(min-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding-inline:28px}}@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding-top:80px}.collection{padding-block:36px 42px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="index.html">the digital side</a><a class="home" href="index.html">Home</a></nav></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="shop-title">
+<p class="eyebrow">The template shop</p>
+<h1 id="shop-title">Pick your style.<br>Make it yours.</h1>
+<p class="intro">A template is a ready-built set of pages you customize with your own name, colors, photos and links. You own your downloaded copy. Pay once, with no subscription or monthly template fees.</p>
+<div class="benefits"><span>Edit one settings file</span><span>No coding needed</span><span>Instant download after purchase</span></div>
+</section>
+<nav id="style-nav" class="style-nav" aria-label="Browse template styles"></nav>
+<div id="collections"></div>
+<noscript><p>Enable JavaScript to browse the templates and purchase links.</p></noscript>
+<section class="faq" aria-labelledby="faq-title">
+<h2 id="faq-title">A few things to know.</h2>
+<details><summary>What do I get?</summary><p>A ZIP download with the pages, one settings.js file, an images folder and a START-HERE.html guide.</p></details>
+<details><summary>Do I need to code?</summary><p>No. Edit the settings file to customize your name, colors, links and photos. Follow the included guide.</p></details>
+<details><summary>How do I put it online?</summary><p>The guide covers free hosting with Netlify Drop or GitHub Pages, plus connecting a tap piece or QR code.</p></details>
+<details><summary>Can I get help setting it up?</summary><p>Email <a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a> for setup help.</p></details>
+</section>
+</main>
+<footer><div class="wrap"><a href="index.html">Back to the digital side</a><a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a></div></footer>
+<script>
+'use strict';
+const money = amount => '$' + amount.toFixed(0);
+const savings = PRICES.card + PRICES.door + PRICES.website - PRICES.kit;
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function validLink(value, stripeOnly = false) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password &&
+      !url.hostname.endsWith('.invalid') &&
+      (!stripeOnly || (url.origin === 'https://buy.stripe.com' && url.pathname.length > 1));
+  } catch { return false; }
+}
+const collections = document.getElementById('collections');
+const navigation = document.getElementById('style-nav');
+for (const [style, links] of Object.entries(BUY_LINKS)) {
+  const id = style.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-');
+  const jump = element('a', '', style);
+  jump.href = '#' + id;
+  navigation.append(jump);
+  const section = element('section', 'collection');
+  section.id = id;
+  section.setAttribute('aria-labelledby', id + '-title');
+  const head = element('div', 'collection-head');
+  const title = element('h2', '', style);
+  title.id = id + '-title';
+  const preview = element('a', 'preview', 'Preview');
+  preview.setAttribute('aria-label', 'Preview ' + style);
+  if (validLink(PREVIEW_LINKS[style])) preview.href = PREVIEW_LINKS[style];
+  else { preview.setAttribute('aria-disabled', 'true'); preview.textContent = 'Preview pending'; }
+  head.append(title, preview);
+  const grid = element('div', 'grid');
+  for (const [key, product] of Object.entries(PRODUCTS)) {
+    const card = element('article', 'product' + (key === 'kit' ? ' kit' : ''));
+    card.dataset.style = style;
+    card.dataset.product = key;
+    if (key === 'kit' && savings > 0) card.append(element('p', 'value', 'Best value · Save ' + money(savings)));
+    card.append(element('h3', '', product.name), element('p', 'description', product.description));
+    const price = element('p', 'price', money(PRICES[key]) + ' ');
+    price.append(element('small', '', 'USD · once'));
+    card.append(price);
+    const label = 'Buy ' + product.name + ' — ' + style;
+    if (validLink(links[key], true)) {
+      const buy = element('a', 'buy', 'Buy now');
+      buy.href = links[key];
+      buy.setAttribute('aria-label', label);
+      card.append(buy);
+    } else {
+      const buy = element('button', 'buy', 'Buy now');
+      buy.type = 'button';
+      buy.disabled = true;
+      buy.setAttribute('aria-label', label + ' — not yet available');
+      card.append(buy, element('p', 'status', 'Purchase link pending'));
+    }
+    grid.append(card);
+  }
+  section.append(head, grid);
+  collections.append(section);
+}
+</script>
+</body>
+</html>
