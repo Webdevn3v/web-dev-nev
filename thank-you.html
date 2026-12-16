@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Thank you | The Digital Side</title>
+<style>
+:root{
+  --black:#080a0c;--dark:#0d1014;--card:#111519;--card-lt:#161b21;--sage:#a9b1a2;--off:#f0f0f2;--light:#c8c8cc;--muted:#8a8a96;--fog:#2a2d33;
+  --mono:'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace;
+  --heading:'Trebuchet MS','Lucida Grande',sans-serif;
+  --body:'Gill Sans','Gill Sans MT',Calibri,'Trebuchet MS',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 70% at 50% 0%,#151a20 0%,var(--black) 62%);color:var(--off);font-family:var(--body);display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;padding:28px 18px calc(28px + env(safe-area-inset-bottom))}
+a{color:inherit}
+.panel{width:100%;max-width:520px;background:var(--card);border:1px solid var(--fog);padding:34px 26px 28px}
+.tag{font:700 .7rem var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--sage);display:flex;align-items:center;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 5px rgba(169,177,162,.14)}
+.loading .dot{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+h1{font:400 clamp(1.9rem,7vw,2.5rem)/1.1 var(--heading);margin:16px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--light);line-height:1.6;margin:0 0 24px;font-size:1rem}
+.products{margin:0 0 18px;padding:0;list-style:none;border-top:1px solid var(--fog)}
+.products li{padding:12px 0;border-bottom:1px solid var(--fog);font-size:.98rem}
+.downloads{display:grid;gap:10px;margin:0 0 22px}
+.dl{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:14px 16px;background:var(--off);color:var(--black);text-decoration:none;font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 140ms}
+.dl:hover{background:#fff}
+.dl:active{transform:scale(.98)}
+.dl:after{content:"↓";font-size:1.1rem}
+.dl span{overflow-wrap:anywhere;text-transform:none;letter-spacing:0;font-weight:600}
+.next{font-size:.92rem;line-height:1.6;color:var(--light);margin:0 0 6px}
+.note{font-size:.85rem;line-height:1.6;color:var(--muted);margin:18px 0 0;padding-top:16px;border-top:1px solid var(--fog)}
+.home{display:inline-block;margin-top:20px;font:700 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sage);text-decoration:none;border-bottom:1px solid rgba(169,177,162,.45);padding-bottom:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.loading .dot{animation:none}.dl{transition:none}}
+</style>
+</head>
+<body>
+<main class="panel loading" id="panel" aria-live="polite">
+  <div class="tag"><span class="dot" aria-hidden="true"></span><span id="tag">Checking your order</span></div>
+  <h1 id="title">One moment…</h1>
+  <p class="lead" id="lead">We're confirming your payment with Stripe.</p>
+
+  <div id="ready" hidden>
+    <ul class="products" id="products"></ul>
+    <div class="downloads" id="downloads"></div>
+    <p class="next">Unzip the folder and open <strong>START-HERE.html</strong>. It walks you through adding your details and putting your page online.</p>
+    <p class="note">Your download link works for 30 days. Bookmark this page to come back to it. <span id="receipt"></span></p>
+  </div>
+
+  <p class="note" id="help" hidden>Need a hand? Email <a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a> with your receipt and we'll sort it out.</p>
+  <a class="home" href="index.html">Back to The Digital Side</a>
+</main>
+
+<script>
+(function(){
+  /* ---- After setup: paste your Worker address between the quotes ---- */
+  var WORKER_URL = "https://tds-downloads.handled-4f7.workers.dev";
+
+  function $(id){return document.getElementById(id);}
+  function show(tag,title,lead){$('tag').textContent=tag;$('title').textContent=title;$('lead').textContent=lead;$('panel').classList.remove('loading');}
+  function fail(msg){show('Something needs a look','We couldn’t load your download',msg||'Please refresh this page in a minute.');$('help').hidden=false;}
+
+  var sid=new URLSearchParams(location.search).get('session_id')||'';
+  if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)){fail('This page needs the order link Stripe sent you here with.');return;}
+  if(/REPLACE-ME/.test(WORKER_URL)){fail('Downloads aren’t switched on yet.');return;}
+
+  var tries=0;
+  function load(){
+    fetch(WORKER_URL.replace(/\/$/,'')+'/order?session_id='+encodeURIComponent(sid))
+      .then(function(r){return r.json().then(function(b){return {ok:r.ok,status:r.status,body:b};});})
+      .then(function(res){
+        if(!res.ok){
+          // Stripe can take a few seconds to mark a brand-new payment as paid.
+          if(res.status===402&&tries<4){tries++;setTimeout(load,2500);return;}
+          fail(res.body&&res.body.message);return;
+        }
+        var b=res.body;
+        show('Payment confirmed','Thank you. Your download is ready.','Everything you bought is below.');
+        b.products.forEach(function(p){var li=document.createElement('li');li.textContent=p;$('products').appendChild(li);});
+        b.files.forEach(function(f){
+          var a=document.createElement('a');a.className='dl';a.href=f.url;a.setAttribute('download',f.name);
+          var s=document.createElement('span');s.textContent=f.name;a.appendChild(s);$('downloads').appendChild(a);
+        });
+        if(b.email)$('receipt').textContent='Your receipt went to '+b.email+'.';
+        $('ready').hidden=false;
+      })
+      .catch(function(){fail();});
+  }
+  load();
+})();
+</script>
+</body>
+</html>
