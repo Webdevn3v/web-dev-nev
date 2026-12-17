@@ -519,10 +519,13 @@ body.revealed .hero-photo{animation:heroIn 1s var(--ease-out) both}
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const airlock=document.getElementById('airlock');
 function enter(){
+  /* ?view=paths (Digital Door demo) jumps to the door options instead of the top card */
+  const toPaths=new URLSearchParams(location.search).get('view')==='paths';
+  const reveal=()=>{airlock.classList.add('done');document.body.classList.add('revealed');if(toPaths)document.getElementById('doorPaths').scrollIntoView({behavior:'instant',block:'start'})};
   window.scrollTo({top:0,left:0,behavior:'instant'});
-  if(reduceMotion){airlock.classList.add('done');document.body.classList.add('revealed');return}
+  if(reduceMotion){reveal();return}
   airlock.classList.add('releasing');
-  setTimeout(()=>{airlock.classList.add('done');document.body.classList.add('revealed')},650);
+  setTimeout(reveal,650);
 }
 airlock.addEventListener('click',enter);
 airlock.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}});
