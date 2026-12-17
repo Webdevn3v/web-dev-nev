@@ -144,11 +144,6 @@ h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.2px var(--white)
 .trio .phone:nth-child(3){left:calc(50% - 56px + 84px);transform:rotate(8deg)}
 .save{display:inline-block;margin-bottom:10px;padding:5px 10px;border-radius:999px;background:var(--tone);color:var(--black);font:700 .62rem var(--display);letter-spacing:.14em;text-transform:uppercase;transition:background .6s}
 
-/* ticker */
-.ticker{margin:56px 0 0;border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:14px 0}
-.ticker div{display:inline-block;animation:slide 32s linear infinite;font:700 1.4rem var(--heading);letter-spacing:-.02em;color:var(--white)}
-.ticker span{margin:0 18px;color:var(--muted)}
-@keyframes slide{to{transform:translateX(-50%)}}
 
 /* faq + footer */
 .faq{max-width:760px;margin:auto;padding:44px 20px 50px}
@@ -247,7 +242,6 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;flex-wrap
   </article>
 </main>
 
-<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
 <section class="faq" aria-labelledby="faq-title">
   <p class="mono" id="faq-title">Good to know</p>
@@ -295,9 +289,6 @@ document.querySelectorAll('.drop .price').forEach(el => {
 });
 document.getElementById('save').textContent = 'Save ' + money(savings);
 
-const tick = document.getElementById('ticker');
-const words = styles.map(s => s + '<span>✦</span>').join('');
-tick.innerHTML = words + words;
 
 function pick(style, animate) {
   current = style;
