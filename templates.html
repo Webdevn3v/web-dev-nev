@@ -335,7 +335,7 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;flex-wrap
 <script>
 'use strict';
 /* shop order: strongest demos first */
-const STYLE_ORDER = ["Rivermore", "Atelier House", "Northline Roofing", "Marsh Brothers", "Lumina", "Frederick Legacy Law", "Hallow & Grace"];
+const STYLE_ORDER = ["Rivermore", "Northline Roofing", "Marsh Brothers", "Atelier House", "Lumina", "Frederick Legacy Law", "Hallow & Grace"];
 const styles = STYLE_ORDER.filter(s => BUY_LINKS[s]).concat(Object.keys(BUY_LINKS).filter(s => !STYLE_ORDER.includes(s)));
 const money = n => '$' + n;
 const savings = PRICES.card + PRICES.door + PRICES.website - PRICES.kit;
