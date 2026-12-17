@@ -70,6 +70,51 @@ const LOOKS = {
   "Hallow & Grace":       { img: "hallow",    tone: "#c8a96e", tag: "Funeral home" }
 };
 const PRICES = { card: 29, door: 79, website: 149, kit: 199 };
+/* live demo for each product, per style (same-folder pages) */
+const DEMO_PAGES = {
+  "Rivermore": {
+    "card": "avery-cole-door.html?view=card",
+    "door": "avery-cole-door.html?view=paths",
+    "website": "avery-mobile-site.html",
+    "kit": "avery-cole-door.html"
+  },
+  "Atelier House": {
+    "card": "atelier-door.html?view=card",
+    "door": "atelier-door.html?view=paths",
+    "website": "atelier-house-mobile-site.html",
+    "kit": "atelier-door.html"
+  },
+  "Northline Roofing": {
+    "card": "northline-door.html?view=card",
+    "door": "northline-door.html?view=paths",
+    "website": "northline-mobile-site.html",
+    "kit": "northline-door.html"
+  },
+  "Marsh Brothers": {
+    "card": "hvac-door.html?view=card",
+    "door": "hvac-door.html?view=paths",
+    "website": "hvac-index.html",
+    "kit": "hvac-door.html"
+  },
+  "Lumina": {
+    "card": "lumina-door.html?view=card",
+    "door": "lumina-door.html?view=paths",
+    "website": "lumina-mobile-site.html",
+    "kit": "lumina-door.html"
+  },
+  "Frederick Legacy Law": {
+    "card": "door-frederick-legacy-law.html?view=card",
+    "door": "door-frederick-legacy-law.html?view=paths",
+    "website": "frederick-legacy-law-mobile.html",
+    "kit": "door-frederick-legacy-law.html"
+  },
+  "Hallow & Grace": {
+    "card": "hallow-grace-door.html?view=card",
+    "door": "hallow-grace-door.html?view=paths",
+    "website": "hallow-grace-index.html",
+    "kit": "hallow-grace-door.html"
+  }
+};
 </script>
 <style>
 :root{color-scheme:dark;--black:#080a0c;--ink:#0d1014;--line:rgba(255,255,255,.1);--accent:#a9b1a2;--white:#f4f4f1;--light:#c8c8cc;--muted:#8d8d96;--tone:#b9905d;--display:'Courier New','Courier',monospace;--heading:'Trebuchet MS','Segoe UI',Helvetica,sans-serif;--body:'Gill Sans','Gill Sans MT',Calibri,sans-serif}
@@ -156,6 +201,21 @@ details p{padding-top:10px;color:var(--muted)}
 details a,footer a{color:var(--accent)}
 footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-width:1180px;margin:auto;font-size:.9rem}
 
+/* tap to try */
+.try{all:unset;cursor:pointer;position:relative;display:block}
+.try:focus-visible{outline:2px solid var(--tone);outline-offset:6px;border-radius:24px}
+.try-tag{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);padding:4px 9px;border-radius:999px;background:var(--black);border:1px solid var(--tone);color:var(--white);font:700 .55rem var(--display);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.drop.kit .try-tag{bottom:0}
+/* viewer */
+.viewer{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}
+.viewer::backdrop{background:rgba(4,5,6,.86);backdrop-filter:blur(6px)}
+.viewer[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.viewer-phone{height:min(86vh,844px);aspect-ratio:390/844;border-radius:44px;padding:10px;background:linear-gradient(160deg,#2a2e33,#111417 60%);box-shadow:0 40px 90px -30px #000,0 0 0 1px rgba(255,255,255,.08) inset}
+.viewer-screen{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#000;position:relative}
+.viewer-screen iframe{position:absolute;top:0;left:0;width:390px;height:844px;border:0;transform-origin:0 0}
+.viewer-close{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--white);font-size:1rem;cursor:pointer;z-index:2}
+.viewer-note{margin:0;color:var(--muted);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:520px){.viewer-phone{height:100%;width:100%;aspect-ratio:auto;border-radius:0;padding:0;background:none;box-shadow:none}.viewer-screen{border-radius:0}.viewer-note{display:none}}
 @media(min-width:760px){
   .bar{padding:28px 32px 0}
   .hero{grid-template-columns:1.05fr .95fr;align-items:center;padding:40px 32px 10px}
@@ -201,7 +261,10 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;flex-wrap
 
 <main class="drops" id="drops">
   <article class="drop" data-product="card">
-    <div class="phone"><div class="screen"><span class="notch"></span><img data-shot="card" alt=""></div></div>
+    <button type="button" class="try" data-demo="card" aria-label="Try the Digital Business Card demo">
+      <div class="phone"><div class="screen"><span class="notch"></span><img data-shot="card" alt=""></div></div>
+      <span class="try-tag">Tap to try</span>
+    </button>
     <div>
       <span class="mono num">01 / Tap card</span>
       <h2>Digital Business Card</h2>
@@ -210,7 +273,10 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;flex-wrap
     </div>
   </article>
   <article class="drop" data-product="door">
-    <div class="phone"><div class="screen"><span class="notch"></span><img data-shot="door" alt=""></div></div>
+    <button type="button" class="try" data-demo="door" aria-label="Try the Digital Door demo">
+      <div class="phone"><div class="screen"><span class="notch"></span><img data-shot="door" alt=""></div></div>
+      <span class="try-tag">Tap to try</span>
+    </button>
     <div>
       <span class="mono num">02 / Front door</span>
       <h2>Digital Door</h2>
@@ -219,7 +285,10 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;flex-wrap
     </div>
   </article>
   <article class="drop" data-product="website">
-    <div class="phone"><div class="screen"><span class="notch"></span><img data-shot="website" alt=""></div></div>
+    <button type="button" class="try" data-demo="website" aria-label="Try the Mobilized Website demo">
+      <div class="phone"><div class="screen"><span class="notch"></span><img data-shot="website" alt=""></div></div>
+      <span class="try-tag">Tap to try</span>
+    </button>
     <div>
       <span class="mono num">03 / Full site</span>
       <h2>Mobilized Website</h2>
@@ -228,11 +297,14 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;flex-wrap
     </div>
   </article>
   <article class="drop kit" data-product="kit">
-    <div class="trio" aria-hidden="true">
+    <button type="button" class="try" data-demo="kit" aria-label="Try the full Connect the Dots journey">
+    <div class="trio">
       <div class="phone"><div class="screen"><span class="notch"></span><img data-shot="card" alt=""></div></div>
       <div class="phone"><div class="screen"><span class="notch"></span><img data-shot="door" alt=""></div></div>
       <div class="phone"><div class="screen"><span class="notch"></span><img data-shot="website" alt=""></div></div>
     </div>
+    <span class="try-tag">Tap to try</span>
+    </button>
     <div>
       <span class="save" id="save"></span>
       <h2>Connect the Dots Kit</h2>
@@ -251,6 +323,12 @@ footer{border-top:1px solid var(--line);padding:26px 20px;display:flex;flex-wrap
   <details><summary>Any monthly fees?</summary><p>None. Pay once and the files are yours.</p></details>
   <details><summary>Want help setting it up?</summary><p>Email <a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a>.</p></details>
 </section>
+
+<dialog class="viewer" id="viewer" aria-label="Live demo">
+  <button type="button" class="viewer-close" id="viewerClose" aria-label="Close demo">✕</button>
+  <div class="viewer-phone"><div class="viewer-screen"><iframe id="viewerFrame" title="Live demo"></iframe></div></div>
+  <p class="viewer-note mono" id="viewerNote"></p>
+</dialog>
 
 <footer><a href="index.html">← the digital side</a><a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a></footer>
 
@@ -317,6 +395,29 @@ function pick(style, animate) {
   peek.setAttribute('aria-label', 'See the ' + style + ' style live');
 }
 pick(current, false);
+const viewer = document.getElementById('viewer');
+const frame = document.getElementById('viewerFrame');
+const note = document.getElementById('viewerNote');
+const NOTES = { card: 'Digital Business Card', door: 'Digital Door · tap Enter', website: 'Mobilized Website', kit: 'Connect the Dots · tap Enter, then scroll' };
+function fitFrame() {
+  const box = frame.parentElement.getBoundingClientRect();
+  const s = box.width / 390;
+  frame.style.height = (box.height / s) + 'px';
+  frame.style.transform = 'scale(' + s + ')';
+}
+document.querySelectorAll('.try').forEach(btn => btn.addEventListener('click', () => {
+  const key = btn.dataset.demo;
+  frame.src = DEMO_PAGES[current][key];
+  note.textContent = current + ' · ' + NOTES[key];
+  viewer.showModal();
+  document.body.style.overflow = 'hidden';
+  fitFrame();
+}));
+function closeViewer() { viewer.close(); }
+document.getElementById('viewerClose').addEventListener('click', closeViewer);
+viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
+viewer.addEventListener('close', () => { frame.src = 'about:blank'; document.body.style.overflow = ''; });
+window.addEventListener('resize', () => { if (viewer.open) fitFrame(); });
 </script>
 </body>
 </html>
