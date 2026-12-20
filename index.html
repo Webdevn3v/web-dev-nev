@@ -14,7 +14,7 @@
 <meta name="description" content="Phone-first website templates. Pick a style, make it yours, pay once.">
 <title>the digital side — Pick a style. Own it.</title>
 <link rel="canonical" href="https://thedigitalside.org/">
-<link rel="stylesheet" href="storefront.css?v=3">
+<link rel="stylesheet" href="storefront.css?v=4">
 </head>
 <body>
 <header class="bar">
@@ -128,6 +128,7 @@
     <div>
       <p class="mono">Signature Collection</p>
       <h2 id="shop-collection-title">Tap Pieces</h2>
+      <p class="line" id="tapLine"></p>
     </div>
     <div class="shelf-arrows">
       <button type="button" class="arrow" data-shelf="-1" aria-label="Previous piece">←</button>
@@ -144,7 +145,7 @@
           <button type="button" class="black" data-finish="black" aria-label="Nocturne Black" aria-pressed="true"></button>
           <button type="button" class="white" data-finish="white" aria-label="Stone White" aria-pressed="false"></button>
         </div>
-        <div class="row"><span class="price">$35<small>+ $5 SHIPPING</small></span><a class="buy" href="https://buy.stripe.com/aFa00jcSM3hWa3W9Pd6oo0w">Buy now</a></div>
+        <div class="row"><span class="price">$35<small>+ $5 SHIPPING</small></span><a class="buy" data-buy="https://buy.stripe.com/aFa00jcSM3hWa3W9Pd6oo0w">Buy now</a></div>
       </div>
     </article>
     <article class="item" data-product="keychain">
@@ -156,7 +157,7 @@
           <button type="button" class="black" data-finish="black" aria-label="Nocturne Black" aria-pressed="true"></button>
           <button type="button" class="white" data-finish="white" aria-label="Stone White" aria-pressed="false"></button>
         </div>
-        <div class="row"><span class="price">$45<small>+ $5 SHIPPING</small></span><a class="buy" href="https://buy.stripe.com/bJefZh7ys19Oekc7H56oo0x">Buy now</a></div>
+        <div class="row"><span class="price">$45<small>+ $5 SHIPPING</small></span><a class="buy" data-buy="https://buy.stripe.com/bJefZh7ys19Oekc7H56oo0x">Buy now</a></div>
       </div>
     </article>
     <article class="item" data-product="bracelet">
@@ -168,7 +169,7 @@
           <button type="button" class="black" data-finish="black" aria-label="Nocturne Black" aria-pressed="true"></button>
           <button type="button" class="white" data-finish="white" aria-label="Stone White" aria-pressed="false"></button>
         </div>
-        <div class="row"><span class="price">$65<small>+ $5 SHIPPING</small></span><a class="buy" href="https://buy.stripe.com/7sYfZhcSM8Cg0tm1iH6oo0y">Buy now</a></div>
+        <div class="row"><span class="price">$65<small>+ $5 SHIPPING</small></span><a class="buy" data-buy="https://buy.stripe.com/7sYfZhcSM8Cg0tm1iH6oo0y">Buy now</a></div>
       </div>
     </article>
     <article class="item" data-product="duo">
@@ -180,7 +181,7 @@
           <button type="button" class="black" data-finish="black" aria-label="Nocturne Black" aria-pressed="true"></button>
           <button type="button" class="white" data-finish="white" aria-label="Stone White" aria-pressed="false"></button>
         </div>
-        <div class="row"><span class="price">$85<small>+ $5 SHIPPING</small></span><a class="buy" href="https://buy.stripe.com/8x228raKE9Gk1xq2mL6oo0z">Buy now</a></div>
+        <div class="row"><span class="price">$85<small>+ $5 SHIPPING</small></span><a class="buy" data-buy="https://buy.stripe.com/8x228raKE9Gk1xq2mL6oo0z">Buy now</a></div>
       </div>
     </article>
   </div>
@@ -190,17 +191,24 @@
 <section class="band creators" aria-labelledby="creators-title" id="creators">
   <div class="band-head">
     <h2 id="creators-title">Creators</h2>
-    <p class="line">Affiliate Partner or Product Promoter. Apply for one or both. Applying is free.</p>
+    <p class="line">Two ways to work with The Digital Side. Applying is free.</p>
   </div>
+  <div class="pathways">
+    <article class="pathway" aria-labelledby="pw-aff">
+      <span class="status mono">Applications open</span>
+      <h3 id="pw-aff">Affiliate Partner</h3>
+      <p class="line">Share The Digital Side with your audience.</p>
+    </article>
+    <article class="pathway off" aria-labelledby="pw-pro">
+      <span class="status mono" id="promoterStatus">Not open yet</span>
+      <h3 id="pw-pro">Product Promoter</h3>
+      <p class="line">Opens when Tap Pieces are ready.</p>
+    </article>
+  </div>
+  <div class="terms" id="affiliateTerms" hidden></div>
   <details class="apply">
-    <summary>Apply to join</summary>
+    <summary>Apply as an Affiliate Partner</summary>
     <form class="mini-form" id="creatorForm" novalidate>
-      <fieldset class="choices" aria-describedby="cPathHint">
-        <legend>I'm applying as <span class="opt">(pick one or both)</span></legend>
-        <label class="check"><input type="checkbox" name="pathway" value="Affiliate Partner"> <span>Affiliate Partner</span></label>
-        <label class="check"><input type="checkbox" name="pathway" value="Product Promoter"> <span>Product Promoter</span></label>
-        <p class="fine" id="cPathHint">Program terms are sent with your approval, before anything starts.</p>
-      </fieldset>
       <div class="field"><label for="cName">Name</label><input id="cName" name="name" autocomplete="name" required></div>
       <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="cPlatform">Where you post most</label>
@@ -209,13 +217,16 @@
           <option>Instagram</option>
           <option>YouTube</option>
           <option>Pinterest</option>
+          <option>Newsletter or website</option>
           <option>Other</option>
         </select>
       </div>
       <div class="field"><label for="cHandle">Your handle or link</label><input id="cHandle" name="handle" required></div>
       <div class="field"><label for="cNote">Who follows you? <span class="opt">(optional)</span></label><textarea id="cNote" name="audience" rows="3"></textarea></div>
+      <label class="check"><input type="checkbox" id="cPromoter" name="promoter_interest"> <span>Tell me when Product Promoter opens. <span class="opt">(optional)</span></span></label>
       <button type="submit" class="buy">Send application</button>
       <p class="form-msg" role="status"></p>
+      <p class="fine">Program terms are sent with your approval, before anything starts.</p>
     </form>
   </details>
 </section>
@@ -265,7 +276,8 @@
 <footer><a href="#">↑ the digital side</a><a href="nev-gonzalez.vcf">Save contact</a><a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a></footer>
 
 <script src="referral.js?v=1"></script>
-<script src="storefront.js?v=3"></script>
+<script src="storefront-flags.js?v=1"></script>
+<script src="storefront.js?v=4"></script>
 <script src="navigation-state.js"></script>
 </body>
 </html>

@@ -65,70 +65,27 @@ const LOOKS = {
 };
 const PRICES = { card: 29, door: 79, website: 149, kit: 199 };
 /* ---------- Done For You ----------
-   One entry per product. `buy` is a buy.stripe.com link, or null when none exists yet.
-   With no `buy`, the option shows "Get a quote" and opens the inquiry form with the
-   product and industry already filled in.
-   `price` is the amount shown today. `from: true` keeps the existing "From" wording.
-   NOT approved yet: fixed prices for door, website and kit, and checkout links for them.
-   Set price/from/buy here once the founder approves scope and price; no markup changes needed. */
+   price/days are the PROPOSED fixed packages (flags: DFY_FIXED_PRICES). `buy` is the existing
+   live Stripe link for that service, used only when FLAGS.DFY_CHECKOUT_LIVE is true.
+   Kit has no Stripe link yet. `was` is what the page showed before fixed pricing. */
+const DFY_SCOPE = 'Personalized with your branding and content, tested, one revision, finished files and publishing steps.';
 const DFY = {
-  card:    { price: 100,  from: false, buy: 'https://buy.stripe.com/9B6aEXdWQdWAgsk9Pd6oo0t', interest: 'Digital Business Card' },
-  door:    { price: 250,  from: true,  buy: null, interest: 'Digital Door' },
-  website: { price: 300,  from: true,  buy: null, interest: 'Mobilized Website' },
-  kit:     { price: null, from: false, buy: null, interest: 'Connect the Dots' }
-};
-/* live demo for each product, per style (same-folder pages) */
-const DEMO_PAGES = {
-  "Rivermore": {
-    "card": "avery-cole-door.html?view=card",
-    "door": "avery-cole-door.html?view=paths",
-    "website": "avery-mobile-site.html",
-    "kit": "avery-cole-door.html"
-  },
-  "Atelier House": {
-    "card": "atelier-door.html?view=card",
-    "door": "atelier-door.html?view=paths",
-    "website": "atelier-house-mobile-site.html",
-    "kit": "atelier-door.html"
-  },
-  "Northline Roofing": {
-    "card": "northline-door.html?view=card",
-    "door": "northline-door.html?view=paths",
-    "website": "northline-mobile-site.html",
-    "kit": "northline-door.html"
-  },
-  "Marsh Brothers": {
-    "card": "hvac-door.html?view=card",
-    "door": "hvac-door.html?view=paths",
-    "website": "hvac-index.html",
-    "kit": "hvac-door.html"
-  },
-  "Lumina": {
-    "card": "lumina-door.html?view=card",
-    "door": "lumina-door.html?view=paths",
-    "website": "lumina-mobile-site.html",
-    "kit": "lumina-door.html"
-  },
-  "Frederick Legacy Law": {
-    "card": "door-frederick-legacy-law.html?view=card",
-    "door": "door-frederick-legacy-law.html?view=paths",
-    "website": "frederick-legacy-law-mobile.html",
-    "kit": "door-frederick-legacy-law.html"
-  },
-  "Hallow & Grace": {
-    "card": "hallow-grace-door.html?view=card",
-    "door": "hallow-grace-door.html?view=paths",
-    "website": "hallow-grace-index.html",
-    "kit": "hallow-grace-door.html"
-  }
+  card:    { price: 100, was: { price: 100, from: false }, days: '1–2', buy: 'https://buy.stripe.com/9B6aEXdWQdWAgsk9Pd6oo0t', interest: 'Digital Business Card' },
+  door:    { price: 250, was: { price: 250, from: true },  days: '2–3', buy: 'https://buy.stripe.com/6oU14naKE6u8a3W3qP6oo0u', interest: 'Digital Door' },
+  website: { price: 300, was: { price: 300, from: true },  days: '3–5', buy: 'https://buy.stripe.com/bJedR9bOIdWA6RKd1p6oo0v', interest: 'Mobilized Website' },
+  kit:     { price: 549, was: { price: null, from: false }, days: '5–7', buy: null, interest: 'Connect the Dots' }
 };
 /* ---------- Free + $2 starters ----------
    status 'soon'  = waitlist only (email signup, nothing sold).
-   status 'live'  = About Me: email gate, then show `download`.
+   status 'live'  = About Me: email goes to the Worker (/free/signup), which returns a private,
+                    short-lived download link. Needs free/about-me-page.zip in the private bucket.
                     Request Form: Buy button goes to `buy` (must be buy.stripe.com).
    Flip these only once the product actually exists. */
+const WORKER_URL = 'https://tds-downloads.handled-4f7.workers.dev';
 const STARTERS = {
-  aboutme: { status: 'soon', download: '', name: 'About Me Page', kicker: 'Free',
+  tap: { status: 'soon', name: 'Tap Pieces', kicker: 'Signature Collection',
+    soon: 'Tap Pieces open when production and shipping are ready. Leave your email to hear first.' },
+  aboutme: { status: 'soon', name: 'About Me Page', kicker: 'Free',
     soon: 'Launching soon. Leave your email and it is yours the day it drops.',
     live: 'Enter your email and the download opens right away.' },
   request: { status: 'soon', buy: '', name: 'Request Form', kicker: '$2',
@@ -190,16 +147,16 @@ function offer(key, m = mode) {
       cta: { href: okBuy(url) ? url : null, text: key === 'kit' ? 'Buy the kit' : 'Buy', aria: 'Buy ' + name + ', ' + style + ' style' } };
   }
   const d = DFY[key];
-  const priceText = d.price == null ? 'Quote' : (d.from ? 'From ' : '') + money(d.price);
-  const sub = (d.price == null ? 'Quote' : priceText) + ' · We personalize it';
-  const note = d.buy && okBuy(d.buy)
-    ? 'We personalize this template for you. After you pay, a short form for this product collects your details.'
-    : 'We personalize this template for you. Price confirmed in your quote.';
+  const p = FLAGS.DFY_FIXED_PRICES ? { price: d.price, from: false } : d.was;
+  const priceText = p.price == null ? 'Quote' : (p.from ? 'From ' : '') + money(p.price);
+  const live = FLAGS.DFY_CHECKOUT_LIVE && d.buy && okBuy(d.buy);
+  const days = FLAGS.DFY_FIXED_PRICES ? ' ' + d.days + ' business days after we have everything.' : '';
+  const note = DFY_SCOPE + days + (live ? ' A short form for this product follows payment.' : '');
   const quote = 'project-inquiry.html?interest=' + encodeURIComponent(d.interest) + '&style=' + encodeURIComponent(style);
-  return { price: priceText, small: d.price != null && !d.from ? 'ONCE' : '', sub, note,
-    cta: d.buy && okBuy(d.buy)
-      ? { href: d.buy, text: 'Buy Done For You', aria: 'Buy Done For You ' + name + ', ' + style + ' style' }
-      : { href: quote, text: 'Get a quote', aria: 'Get a quote for Done For You ' + name + ', ' + style + ' style' } };
+  return { price: priceText, small: p.price != null && !p.from ? 'ONCE' : '', sub: priceText + ' · We personalize it', note,
+    cta: live
+      ? { href: d.buy, text: 'Buy Done For You', aria: 'Buy Done For You ' + name + ', ' + style + ' style, ' + priceText }
+      : { href: quote, text: p.price != null && !p.from ? 'Request this' : 'Get a quote', aria: (p.price != null && !p.from ? 'Request Done For You ' : 'Get a quote for Done For You ') + name + ', ' + style + ' style' } };
 }
 /* remember the choice so the post-payment intake can pre-fill it (a hint, never proof of purchase) */
 function rememberSelection(key) {
@@ -438,7 +395,7 @@ document.querySelector('[data-open-list="aboutme"]').addEventListener('click', (
 function openList(key) {
   listFor = key;
   const s = STARTERS[key];
-  const live = key === 'aboutme' && s.status === 'live' && s.download;
+  const live = key === 'aboutme' && s.status === 'live';
   $('listKicker').textContent = s.kicker;
   $('listTitle').textContent = s.name;
   $('listLine').textContent = live ? s.live : s.soon;
@@ -454,29 +411,56 @@ listForm.addEventListener('submit', e => {
   const msg = listForm.querySelector('.form-msg');
   if (!validEmail(email)) { msg.textContent = 'Add a valid email first.'; $('lEmail').focus(); return; }
   const s = STARTERS[listFor];
-  const live = listFor === 'aboutme' && s.status === 'live' && s.download;
+  const live = listFor === 'aboutme' && s.status === 'live';
+  if (live) { claimFree(email); return; }
   send(listForm, {
-    form: live ? 'Free download: ' + s.name : 'Waitlist: ' + s.name,
+    form: 'Waitlist: ' + s.name,
     email,
     marketing_consent: $('lConsent').checked ? 'yes' : 'no',
     source: location.pathname,
-    _subject: (live ? 'Free download — ' : 'Waitlist — ') + s.name,
+    _subject: 'Waitlist — ' + s.name,
     _replyto: email
-  }, m => {
-    if (live) {
-      m.textContent = 'Done. ';
-      const a = document.createElement('a');
-      a.href = s.download;
-      a.textContent = 'Download your About Me page →';
-      a.setAttribute('download', '');
-      m.append(a);
-    } else {
-      m.textContent = "You're on the list. Watch your inbox.";
-    }
-  }, 'Waitlist: ' + s.name);
+  }, m => { m.textContent = "You're on the list. Watch your inbox."; }, 'Waitlist: ' + s.name);
 });
+/* Free download: the Worker records the email (and consent) and returns a private, expiring link. */
+async function claimFree(email) {
+  const btn = listForm.querySelector('button[type=submit]');
+  const msg = listForm.querySelector('.form-msg');
+  btn.disabled = true;
+  msg.textContent = '';
+  try {
+    const r = await fetch(WORKER_URL + '/free/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, consent: $('lConsent').checked, template: 'aboutme' }) });
+    if (!r.ok) throw new Error('claim');
+    const b = await r.json();
+    if (!/^https:\/\//.test(b.download_url || '')) throw new Error('claim');
+    msg.textContent = 'Done. ';
+    const a = document.createElement('a');
+    a.href = b.download_url;
+    a.textContent = 'Download your ' + (b.name || 'template') + ' →';
+    a.setAttribute('download', '');
+    msg.append(a);
+    listForm.reset();
+  } catch {
+    msg.textContent = "That didn't work. Email handled@thedigitalside.org and we'll send it.";
+  } finally { btn.disabled = false; }
+}
 
-/* creators: one application, either or both pathways. No terms are shown until approved. */
+/* creators: Affiliate Partner applications only. Product Promoter stays closed until physical products are ready. */
+const AFFILIATE_TERMS = [
+  '20% commission on eligible self-serve digital sales, calculated after discounts.',
+  'No commission on refunded orders.',
+  'Commissions are held 30 days, then paid monthly once your balance reaches $25.',
+  'Each partner gets a unique referral link and discount code, and an earnings dashboard.'
+];
+if (FLAGS.AFFILIATE_TERMS_PUBLISHED) {
+  const t = $('affiliateTerms');
+  const ul = document.createElement('ul');
+  AFFILIATE_TERMS.forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.append(li); });
+  t.append(ul);
+  t.hidden = false;
+}
+if (FLAGS.PRODUCT_PROMOTER_OPEN) $('promoterStatus').textContent = 'Applications open';
 $('creatorForm').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.currentTarget;
@@ -484,17 +468,42 @@ $('creatorForm').addEventListener('submit', e => {
   const name = $('cName').value.trim();
   const email = $('cEmail').value.trim();
   const handle = $('cHandle').value.trim();
-  const pathways = [...f.querySelectorAll('input[name=pathway]:checked')].map(c => c.value);
-  if (!pathways.length) { msg.textContent = 'Pick Affiliate Partner, Product Promoter, or both.'; return; }
   if (!name || !validEmail(email) || !handle) { msg.textContent = 'Add your name, a valid email and your handle.'; return; }
   send(f, {
     form: 'Creators application',
-    pathways: pathways.join(', '),
+    pathway: 'Affiliate Partner',
+    promoter_interest: $('cPromoter').checked ? 'yes' : 'no',
     name, email,
     platform: $('cPlatform').value,
     handle,
     audience: $('cNote').value.trim(),
-    _subject: 'Creators application from ' + name,
+    _subject: 'Affiliate Partner application from ' + name,
     _replyto: email
-  }, m => { m.textContent = 'Application sent. You will hear back by email.'; }, 'Creators application');
+  }, m => { m.textContent = 'Application sent. You will hear back by email.'; }, 'Affiliate Partner application');
 });
+
+/* ---------- Tap Pieces: physical sales are postponed ----------
+   Stripe links live in the markup as data-buy and are only turned into links when
+   FLAGS.TAP_PIECES_OPEN is true and the link passes okBuy. */
+document.querySelectorAll('.item .row').forEach(row => {
+  const buy = row.querySelector('[data-buy]');
+  const price = row.querySelector('.price');
+  if (FLAGS.TAP_PIECES_OPEN && okBuy(buy.dataset.buy)) {
+    buy.href = buy.dataset.buy;
+    return;
+  }
+  price.hidden = true;
+  const name = row.closest('.item').querySelector('h3').textContent;
+  const soon = document.createElement('span');
+  soon.className = 'status mono';
+  soon.textContent = 'Coming soon';
+  const notify = document.createElement('button');
+  notify.type = 'button';
+  notify.className = 'buy ghost';
+  notify.textContent = 'Notify me';
+  notify.setAttribute('aria-label', 'Notify me when ' + name + ' is available');
+  notify.addEventListener('click', () => openList('tap'));
+  buy.replaceWith(soon);
+  row.append(notify);
+});
+if (!FLAGS.TAP_PIECES_OPEN) $('tapLine').textContent = 'Opening soon. Production and shipping are being finalized.';
