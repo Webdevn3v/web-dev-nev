@@ -51,17 +51,32 @@ const PREVIEW_LINKS = {
   "Marsh Brothers": "https://thedigitalside.org/hvac-door.html",
   "Hallow & Grace": "https://thedigitalside.org/hallow-grace-door.html"
 };
-/* image prefix + the style's own brand colour (used only as a soft glow) */
+/* image prefix + the style's own brand colour (used only as a soft glow).
+   `tag` is the customer-facing industry label; the object key stays the internal
+   style name used by Stripe mappings, images, demos and fulfillment. */
 const LOOKS = {
-  "Rivermore":            { img: "rivermore", tone: "#b9905d", tag: "Real estate" },
+  "Rivermore":            { img: "rivermore", tone: "#b9905d", tag: "Real Estate" },
   "Lumina":               { img: "lumina",    tone: "#2aa596", tag: "Dental" },
-  "Atelier House":        { img: "atelier",   tone: "#a56f55", tag: "Interior design" },
+  "Atelier House":        { img: "atelier",   tone: "#a56f55", tag: "Interior Design" },
   "Northline Roofing":    { img: "northline", tone: "#c9f128", tag: "Roofing" },
   "Frederick Legacy Law": { img: "frederick", tone: "#b58b47", tag: "Law" },
   "Marsh Brothers":       { img: "marsh",     tone: "#c17a4a", tag: "HVAC" },
-  "Hallow & Grace":       { img: "hallow",    tone: "#c8a96e", tag: "Funeral home" }
+  "Hallow & Grace":       { img: "hallow",    tone: "#c8a96e", tag: "Funeral Home" }
 };
 const PRICES = { card: 29, door: 79, website: 149, kit: 199 };
+/* ---------- Done For You ----------
+   One entry per product. `buy` is a buy.stripe.com link, or null when none exists yet.
+   With no `buy`, the option shows "Get a quote" and opens the inquiry form with the
+   product and industry already filled in.
+   `price` is the amount shown today. `from: true` keeps the existing "From" wording.
+   NOT approved yet: fixed prices for door, website and kit, and checkout links for them.
+   Set price/from/buy here once the founder approves scope and price; no markup changes needed. */
+const DFY = {
+  card:    { price: 100,  from: false, buy: 'https://buy.stripe.com/9B6aEXdWQdWAgsk9Pd6oo0t', interest: 'Digital Business Card' },
+  door:    { price: 250,  from: true,  buy: null, interest: 'Digital Door' },
+  website: { price: 300,  from: true,  buy: null, interest: 'Mobilized Website' },
+  kit:     { price: null, from: false, buy: null, interest: 'Connect the Dots' }
+};
 /* live demo for each product, per style (same-folder pages) */
 const DEMO_PAGES = {
   "Rivermore": {
@@ -119,9 +134,6 @@ const STARTERS = {
   request: { status: 'soon', buy: '', name: 'Request Form', kicker: '$2',
     soon: 'Five styles for makers and service pros. Get a heads-up when they drop.' }
 };
-/* Creator Collective. Leave COMMISSION empty until terms are approved;
-   when set (e.g. '20%') the section shows it. */
-const COMMISSION = '';
 const FORM_ENDPOINT = 'https://formspree.io/f/mjyvrdnj';
 
 'use strict';
@@ -141,25 +153,57 @@ const rail = $('rail');
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let current = styles[0];
+let mode = 'self';   // 'self' = Make It Yours, 'dfy' = Done For You
+const label = style => LOOKS[style].tag;
 let active = 1;
 let timer;
 
-function setPrice(el, n) {
-  el.textContent = money(n);
-  const s = document.createElement('small');
-  s.textContent = 'ONCE';
-  el.append(s);
+function setPrice(el, text, small) {
+  el.textContent = text;
+  if (small) {
+    const s = document.createElement('small');
+    s.textContent = small;
+    el.append(s);
+  }
 }
-function setBuy(a, url, label) {
-  if (okBuy(url)) {
-    a.href = url;
+/* A CTA is always a real <a href> so referral.js can tag Stripe links.
+   Stripe links must pass okBuy; inquiry links stay on this site. */
+function setCta(a, { href, text, aria }) {
+  a.textContent = text;
+  if (href) {
+    a.href = href;
     a.removeAttribute('aria-disabled');
-    a.setAttribute('aria-label', 'Buy ' + label + ', ' + current + ' style');
+    a.setAttribute('aria-label', aria);
   } else {
     a.removeAttribute('href');
     a.setAttribute('aria-disabled', 'true');
-    a.setAttribute('aria-label', label + ', ' + current + ': not available yet');
+    a.setAttribute('aria-label', aria + ': not available yet');
   }
+}
+function offer(key, m = mode) {
+  const name = key === 'kit' ? 'Connect the Dots Kit' : PRODUCTS.find(p => p.key === key).name;
+  const style = label(current);
+  if (m === 'self') {
+    const url = BUY_LINKS[current][key];
+    return { price: money(PRICES[key]), small: 'ONCE', sub: money(PRICES[key]) + ' · Instant download',
+      note: 'The finished template as a download. You add your details.',
+      cta: { href: okBuy(url) ? url : null, text: key === 'kit' ? 'Buy the kit' : 'Buy', aria: 'Buy ' + name + ', ' + style + ' style' } };
+  }
+  const d = DFY[key];
+  const priceText = d.price == null ? 'Quote' : (d.from ? 'From ' : '') + money(d.price);
+  const sub = (d.price == null ? 'Quote' : priceText) + ' · We personalize it';
+  const note = d.buy && okBuy(d.buy)
+    ? 'We personalize this template for you. After you pay, a short form for this product collects your details.'
+    : 'We personalize this template for you. Price confirmed in your quote.';
+  const quote = 'project-inquiry.html?interest=' + encodeURIComponent(d.interest) + '&style=' + encodeURIComponent(style);
+  return { price: priceText, small: d.price != null && !d.from ? 'ONCE' : '', sub, note,
+    cta: d.buy && okBuy(d.buy)
+      ? { href: d.buy, text: 'Buy Done For You', aria: 'Buy Done For You ' + name + ', ' + style + ' style' }
+      : { href: quote, text: 'Get a quote', aria: 'Get a quote for Done For You ' + name + ', ' + style + ' style' } };
+}
+/* remember the choice so the post-payment intake can pre-fill it (a hint, never proof of purchase) */
+function rememberSelection(key) {
+  try { sessionStorage.setItem('tdsSel', JSON.stringify({ style: label(current), product: key, mode })); } catch {}
 }
 
 /* ---------- style chips ---------- */
@@ -170,13 +214,10 @@ for (const style of styles) {
   b.style.setProperty('--c', LOOKS[style].tone);
   b.setAttribute('aria-pressed', 'false');
   const dot = document.createElement('i');
-  const tag = document.createElement('small');
-  tag.textContent = LOOKS[style].tag;
-  b.append(dot, document.createTextNode(style), tag);
+  b.append(dot, document.createTextNode(LOOKS[style].tag));
   b.addEventListener('click', () => pick(style, true));
   rail.append(b);
 }
-setPrice($('kitPrice'), PRICES.kit);
 $('save').textContent = 'Save ' + money(savings);
 
 /* ---------- phone carousel ---------- */
@@ -197,9 +238,48 @@ function show(i) {
   $('pickNum').textContent = p.num;
   $('pickName').textContent = p.name;
   $('pickLine').textContent = p.line;
-  setPrice($('pickPrice'), PRICES[p.key]);
-  setBuy($('pickBuy'), BUY_LINKS[current][p.key], p.name);
+  const o = offer(p.key);
+  setPrice($('pickPrice'), o.price, o.small);
+  $('pickNote').textContent = o.note;
+  setCta($('pickBuy'), o.cta);
+  renderMode();
+  rememberSelection(p.key);
 }
+/* ---------- purchase option (Make It Yours / Done For You) ---------- */
+const modeGroups = [...document.querySelectorAll('[data-mode-group]')];
+function renderMode() {
+  const keys = { pick: PRODUCTS[active].key, kit: 'kit' };
+  modeGroups.forEach((g, gi) => {
+    const key = gi === 0 ? keys.pick : keys.kit;
+    ['self', 'dfy'].forEach(m => {
+      const btn = g.querySelector('[data-mode="' + m + '"]');
+      const on = m === mode;
+      btn.setAttribute('aria-checked', String(on));
+      btn.tabIndex = on ? 0 : -1;
+      btn.querySelector('small').textContent = offer(key, m).sub;
+    });
+  });
+  const k = offer('kit');
+  setPrice($('kitPrice'), k.price, k.small);
+  $('kitNote').textContent = k.note;
+  setCta($('kitBuy'), k.cta);
+}
+function setMode(m, focusGroup) {
+  mode = m;
+  show(active);
+  if (focusGroup) focusGroup.querySelector('[data-mode="' + m + '"]').focus();
+}
+modeGroups.forEach(g => {
+  g.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    btn.addEventListener('keydown', e => {
+      if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        setMode(mode === 'self' ? 'dfy' : 'self', g);
+      }
+    });
+  });
+});
 $('trioPrev').addEventListener('click', () => show(active - 1));
 $('trioNext').addEventListener('click', () => show(active + 1));
 dots.forEach((d, n) => {
@@ -246,10 +326,9 @@ function pick(style, animate) {
   };
   clearTimeout(timer);
   if (animate && !reduced) { document.body.classList.add('swap'); timer = setTimeout(apply, 220); } else apply();
-  setBuy($('kitBuy'), BUY_LINKS[style].kit, 'Connect the Dots Kit');
   const peek = $('peek');
   peek.href = PREVIEW_LINKS[style];
-  peek.setAttribute('aria-label', 'See the ' + style + ' style live');
+  peek.setAttribute('aria-label', 'See the ' + label(style) + ' style live');
   show(active);
 }
 pick(current, false);
@@ -267,7 +346,7 @@ function fitFrame() {
 }
 function openDemo(key) {
   frame.src = DEMO_PAGES[current][key];
-  note.textContent = current + ' · ' + NOTES[key];
+  note.textContent = label(current) + ' · ' + NOTES[key];
   viewer.showModal();
   document.body.style.overflow = 'hidden';
   fitFrame();
@@ -397,8 +476,7 @@ listForm.addEventListener('submit', e => {
   }, 'Waitlist: ' + s.name);
 });
 
-/* creators */
-if (COMMISSION) $('commissionLine').textContent = 'Send people here with your own link and earn ' + COMMISSION + ' on eligible template sales.';
+/* creators: one application, either or both pathways. No terms are shown until approved. */
 $('creatorForm').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.currentTarget;
@@ -406,34 +484,17 @@ $('creatorForm').addEventListener('submit', e => {
   const name = $('cName').value.trim();
   const email = $('cEmail').value.trim();
   const handle = $('cHandle').value.trim();
+  const pathways = [...f.querySelectorAll('input[name=pathway]:checked')].map(c => c.value);
+  if (!pathways.length) { msg.textContent = 'Pick Affiliate Partner, Product Promoter, or both.'; return; }
   if (!name || !validEmail(email) || !handle) { msg.textContent = 'Add your name, a valid email and your handle.'; return; }
   send(f, {
-    form: 'Creator Collective application',
+    form: 'Creators application',
+    pathways: pathways.join(', '),
     name, email,
     platform: $('cPlatform').value,
     handle,
     audience: $('cNote').value.trim(),
-    _subject: 'Creator Collective application from ' + name,
+    _subject: 'Creators application from ' + name,
     _replyto: email
-  }, m => { m.textContent = 'Application sent. You will hear back by email.'; }, 'Creator Collective application');
+  }, m => { m.textContent = 'Application sent. You will hear back by email.'; }, 'Creators application');
 });
-
-/* ---------- More tabs ---------- */
-const tabs = [...document.querySelectorAll('#moreTabs [role=tab]')];
-function selectTab(t, focus) {
-  tabs.forEach(x => {
-    const on = x === t;
-    x.setAttribute('aria-selected', String(on));
-    x.tabIndex = on ? 0 : -1;
-    $(x.getAttribute('aria-controls')).hidden = !on;
-  });
-  if (focus) t.focus();
-}
-tabs.forEach((t, i) => {
-  t.addEventListener('click', () => selectTab(t));
-  t.addEventListener('keydown', e => {
-    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
-  });
-});
-selectTab(tabs[0]);

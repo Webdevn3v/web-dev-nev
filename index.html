@@ -14,15 +14,17 @@
 <meta name="description" content="Phone-first website templates. Pick a style, make it yours, pay once.">
 <title>the digital side — Pick a style. Own it.</title>
 <link rel="canonical" href="https://thedigitalside.org/">
-<link rel="stylesheet" href="storefront.css?v=2">
+<link rel="stylesheet" href="storefront.css?v=3">
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="#">the digital side</a>
   <nav class="jump mono" aria-label="Sections">
-    <a href="#shop">Tap pieces</a>
-    <a href="#free">Free</a>
+    <a href="#free">Free &amp; $2</a>
+    <a href="#demos">Templates</a>
+    <a href="#shop">Tap Pieces</a>
     <a href="#creators">Creators</a>
+    <a href="#custom">Custom</a>
     <a href="#">Top ↑</a>
   </nav>
 </header>
@@ -31,7 +33,6 @@
   <div class="glow" aria-hidden="true"></div>
 
   <div class="intro">
-    <p class="mono">The template shop</p>
     <h1 id="shop-title">Pick a<br>style.<br><em>Own it.</em></h1>
     <p class="sub">Phone-first pages you make your own. Pay once.</p>
     <div class="tags mono">
@@ -39,6 +40,19 @@
       <span>No code</span>
       <span>Instant download</span>
     </div>
+  </div>
+
+  <div class="starters" id="free" role="group" aria-label="Free and $2 templates">
+    <article class="starter" data-starter="aboutme">
+      <span class="badge">Free</span>
+      <div class="s-copy"><h3>About Me Page</h3><span class="status mono" data-status></span></div>
+      <button type="button" class="buy ghost" data-open-list="aboutme">Get it free</button>
+    </article>
+    <article class="starter" data-starter="request">
+      <span class="badge">$2</span>
+      <div class="s-copy"><h3>Request Form</h3><span class="status mono" data-status></span></div>
+      <a class="buy ghost" data-starter-buy>Notify me</a>
+    </article>
   </div>
 
   <div class="rail" id="rail" role="group" aria-label="Choose a style"></div>
@@ -73,6 +87,11 @@
     <span class="mono num" id="pickNum">02 / Front door</span>
     <h2 id="pickName">Digital Door</h2>
     <p class="line" id="pickLine">Every scan lands somewhere useful.</p>
+    <div class="mode" role="radiogroup" aria-label="Purchase option" data-mode-group>
+      <button type="button" role="radio" aria-checked="true" data-mode="self"><b>Make It Yours</b><small data-mode-sub="self">Instant download</small></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="dfy"><b>Done For You</b><small data-mode-sub="dfy">We personalize it</small></button>
+    </div>
+    <p class="mode-note" id="pickNote"></p>
     <div class="row">
       <span class="price" id="pickPrice">$79<small>ONCE</small></span>
       <a class="buy" id="pickBuy">Buy</a>
@@ -91,6 +110,11 @@
     <span class="save" id="save">Save $58</span>
     <h2 id="kit-title">Connect the Dots Kit</h2>
     <p class="line">All three, already linked together.</p>
+    <div class="mode" role="radiogroup" aria-label="Purchase option for the kit" data-mode-group>
+      <button type="button" role="radio" aria-checked="true" data-mode="self"><b>Make It Yours</b><small data-mode-sub="self">Instant download</small></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-mode="dfy"><b>Done For You</b><small data-mode-sub="dfy">We personalize it</small></button>
+    </div>
+    <p class="mode-note" id="kitNote"></p>
     <div class="row">
       <span class="price" id="kitPrice">$199<small>ONCE</small></span>
       <a class="buy" id="kitBuy">Buy the kit</a>
@@ -99,41 +123,18 @@
   </div>
 </section>
 
-<section class="band" aria-labelledby="free-title" id="free">
-  <div class="band-head">
-    <p class="mono">Start small</p>
-    <h2 id="free-title">Free or $2. <em>Still yours.</em></h2>
-  </div>
-  <div class="starters">
-    <article class="starter" data-starter="aboutme">
-      <span class="badge">Free</span>
-      <h3>About Me Page</h3>
-      <p class="line">One page that says who you are and where to find you.</p>
-      <span class="status mono" data-status></span>
-      <button type="button" class="buy ghost" data-open-list="aboutme">Get it free</button>
-    </article>
-    <article class="starter" data-starter="request">
-      <span class="badge">$2</span>
-      <h3>Request Form</h3>
-      <p class="line">Take custom orders without the back-and-forth. Five styles.</p>
-      <span class="status mono" data-status></span>
-      <a class="buy ghost" data-starter-buy>Notify me</a>
-    </article>
-  </div>
-</section>
-
 <section class="band" aria-labelledby="shop-collection-title" id="shop">
   <div class="band-head split">
     <div>
       <p class="mono">Signature Collection</p>
-      <h2 id="shop-collection-title">Tap-ready pieces</h2>
+      <h2 id="shop-collection-title">Tap Pieces</h2>
     </div>
     <div class="shelf-arrows">
       <button type="button" class="arrow" data-shelf="-1" aria-label="Previous piece">←</button>
       <button type="button" class="arrow" data-shelf="1" aria-label="Next piece">→</button>
     </div>
   </div>
-  <div class="shelf" id="shelf" tabindex="0" aria-label="Signature Collection, swipe for more">
+  <div class="shelf" id="shelf" tabindex="0" aria-label="Tap Pieces, swipe for more">
     <article class="item" data-product="bagcharm">
       <img class="drop-photo" src="tds-circle-black.webp" data-black="tds-circle-black.webp" data-white="tds-circle-white.webp" alt="Nocturne Black Bag Charm">
       <div class="item-copy">
@@ -188,18 +189,18 @@
 
 <section class="band creators" aria-labelledby="creators-title" id="creators">
   <div class="band-head">
-    <p class="mono">Creator Collective</p>
-    <h2 id="creators-title">Share it. <em>Earn from it.</em></h2>
-    <p class="line" id="commissionLine">Send people here with your own link and earn on eligible template sales.</p>
+    <h2 id="creators-title">Creators</h2>
+    <p class="line">Affiliate Partner or Product Promoter. Apply for one or both. Applying is free.</p>
   </div>
-  <ol class="path">
-    <li><span class="node" aria-hidden="true"></span><b>Apply</b><small>Tell me where you post.</small></li>
-    <li><span class="node" aria-hidden="true"></span><b>Share</b><small>Get a link that tracks your sales.</small></li>
-    <li><span class="node end" aria-hidden="true"></span><b>Earn</b><small>Paid on eligible sales.</small></li>
-  </ol>
   <details class="apply">
     <summary>Apply to join</summary>
     <form class="mini-form" id="creatorForm" novalidate>
+      <fieldset class="choices" aria-describedby="cPathHint">
+        <legend>I'm applying as <span class="opt">(pick one or both)</span></legend>
+        <label class="check"><input type="checkbox" name="pathway" value="Affiliate Partner"> <span>Affiliate Partner</span></label>
+        <label class="check"><input type="checkbox" name="pathway" value="Product Promoter"> <span>Product Promoter</span></label>
+        <p class="fine" id="cPathHint">Program terms are sent with your approval, before anything starts.</p>
+      </fieldset>
       <div class="field"><label for="cName">Name</label><input id="cName" name="name" autocomplete="name" required></div>
       <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="cPlatform">Where you post most</label>
@@ -215,31 +216,30 @@
       <div class="field"><label for="cNote">Who follows you? <span class="opt">(optional)</span></label><textarea id="cNote" name="audience" rows="3"></textarea></div>
       <button type="submit" class="buy">Send application</button>
       <p class="form-msg" role="status"></p>
-      <p class="fine">Program terms are sent with your approval, before anything starts.</p>
     </form>
   </details>
 </section>
 
-<section class="band more" aria-label="More">
-  <div class="tabs" role="tablist" aria-label="More info" id="moreTabs">
-    <button type="button" role="tab" id="tab-dfy" aria-controls="panel-dfy" aria-selected="true">Done for you</button>
-    <button type="button" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1">Good to know</button>
-    <button type="button" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1">Contact</button>
+<section class="band custom" aria-labelledby="custom-title" id="custom">
+  <div class="band-head">
+    <p class="mono">Full Custom</p>
+    <h2 id="custom-title">Something bigger?</h2>
+    <p class="line">Scoped one project at a time. Tell us what you need and we'll reply by email.</p>
   </div>
-  <div class="panel" role="tabpanel" id="panel-dfy" aria-labelledby="tab-dfy" tabindex="0">
-    <details><summary>Digital Business Card — $100</summary><p>Share your contact details and essential links in one place. <a href="avery-cole-door.html?view=card">View demo</a> · <a href="https://buy.stripe.com/9B6aEXdWQdWAgsk9Pd6oo0t">Buy</a></p></details>
-    <details><summary>Digital Door — From $250</summary><p>Give customers a clear path to book, browse services, or get in touch. <a href="hvac-door.html?view=paths">View demo</a> · <a href="project-inquiry.html?interest=Digital%20Door">Get a quote</a></p></details>
-    <details><summary>Mobilized Website — From $300</summary><p>Put the essentials of your existing website within easy reach on mobile. <a href="northline-mobile-site.html">View demo</a> · <a href="project-inquiry.html?interest=Mobilized%20Website">Get a quote</a></p></details>
+  <div class="row">
+    <a class="buy" href="project-inquiry.html">Short inquiry</a>
+    <a class="buy ghost" href="client-intake.html">In-depth intake</a>
+    <a class="peek" href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a>
   </div>
-  <div class="panel" role="tabpanel" id="panel-faq" aria-labelledby="tab-faq" tabindex="0">
-    <details><summary>What do I get?</summary><p>A zip with your pages, one settings file and a START-HERE guide.</p></details>
-    <details><summary>Do I need to code?</summary><p>No. Change your name, colors, photos and links in one file.</p></details>
-    <details><summary>How do I put it online?</summary><p>The guide walks you through free hosting with Netlify Drop or GitHub Pages, plus connecting a tap piece or QR code.</p></details>
-    <details><summary>Any monthly fees?</summary><p>None. Pay once and the files are yours.</p></details>
-  </div>
-  <div class="panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" tabindex="0">
-    <p class="contact-line">Email <a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a>, save <a href="nev-gonzalez.vcf">the contact card</a>, or share more in a <a href="project-inquiry.html">short</a> or <a href="client-intake.html">in-depth</a> intake form.</p>
-  </div>
+</section>
+
+<section class="band more" aria-labelledby="faq-title">
+  <h2 class="mono" id="faq-title">Good to know</h2>
+  <details><summary>What do I get with Make It Yours?</summary><p>A zip with your pages, one settings file and a START-HERE guide.</p></details>
+  <details><summary>What is Done For You?</summary><p>We personalize the template you picked with your details. After you pay, a short form for that product collects what we need.</p></details>
+  <details><summary>Do I need to code?</summary><p>No. Change your name, colors, photos and links in one file.</p></details>
+  <details><summary>How do I put it online?</summary><p>The guide walks you through free hosting with Netlify Drop or GitHub Pages, plus connecting a tap piece or QR code.</p></details>
+  <details><summary>Any monthly fees?</summary><p>None. Pay once and the files are yours.</p></details>
 </section>
 
 <dialog class="list-dialog" id="listDialog" aria-labelledby="listTitle">
@@ -265,7 +265,7 @@
 <footer><a href="#">↑ the digital side</a><a href="nev-gonzalez.vcf">Save contact</a><a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a></footer>
 
 <script src="referral.js?v=1"></script>
-<script src="storefront.js?v=2"></script>
+<script src="storefront.js?v=3"></script>
 <script src="navigation-state.js"></script>
 </body>
 </html>

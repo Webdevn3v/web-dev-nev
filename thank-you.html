@@ -25,6 +25,10 @@ h1{font:400 clamp(1.9rem,7vw,2.5rem)/1.1 var(--heading);margin:16px 0 10px;lette
 .lead{color:var(--light);line-height:1.6;margin:0 0 24px;font-size:1rem}
 .products{margin:0 0 18px;padding:0;list-style:none;border-top:1px solid var(--fog)}
 .products li{padding:12px 0;border-bottom:1px solid var(--fog);font-size:.98rem}
+.action{margin:0 0 18px;padding:16px;border:1px solid var(--fog)}
+.action h2{font:400 1.2rem var(--heading);margin:0 0 6px}
+.action p{color:var(--light);line-height:1.55;margin:0 0 12px;font-size:.95rem}
+.action .dl{margin-top:4px}
 .downloads{display:grid;gap:10px;margin:0 0 22px}
 .dl{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:14px 16px;background:var(--off);color:var(--black);text-decoration:none;font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 140ms}
 .dl:hover{background:#fff}
@@ -47,6 +51,7 @@ h1{font:400 clamp(1.9rem,7vw,2.5rem)/1.1 var(--heading);margin:16px 0 10px;lette
   <div id="ready" hidden>
     <ul class="products" id="products"></ul>
     <div class="downloads" id="downloads"></div>
+    <div id="actions"></div>
     <p class="next">Unzip the folder and open <strong>START-HERE.html</strong>. It walks you through adding your details and putting your page online.</p>
     <p class="note">Your download link works for 30 days. Bookmark this page to come back to it. <span id="receipt"></span></p>
   </div>
@@ -68,6 +73,58 @@ h1{font:400 clamp(1.9rem,7vw,2.5rem)/1.1 var(--heading);margin:16px 0 10px;lette
   if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)){fail('This page needs the order link Stripe sent you here with.');return;}
   if(/REPLACE-ME/.test(WORKER_URL)){fail('Downloads aren’t switched on yet.');return;}
 
+
+  /* Mixed orders: one block per fulfillment action, all taken from the verified order. */
+  function renderMixed(b){
+    var modes={};b.fulfillments.forEach(function(f){modes[f.mode]=1;});
+    var only=Object.keys(modes);
+    show('Payment confirmed','Thank you. Here is what happens next.',only.length>1?'Your order has more than one part. Each is below.':'Everything you bought is below.');
+    b.products.forEach(function(p){var li=document.createElement('li');li.textContent=p;$('products').appendChild(li);});
+    var box=$('actions');
+    var hasDownload=false;
+    b.fulfillments.forEach(function(f){
+      if(f.mode==='download'){hasDownload=true;return;}
+      var card=document.createElement('section');card.className='action';
+      var h=document.createElement('h2');var p=document.createElement('p');
+      var name=String(f.product_name||'Your order');
+      if(f.mode==='intake'){
+        h.textContent='Tell us about your business';
+        var done=f.status==='submitted';
+        p.textContent=name+(done?': we have your details.':': a short form for this product. Your answers save as you go.');
+        card.append(h,p);
+        if(/^[A-Za-z0-9._-]{20,2000}$/.test(f.token||'')){
+          var a=document.createElement('a');a.className='dl';a.href='order-intake.html#t='+f.token;
+          var sp=document.createElement('span');sp.textContent=done?'View your confirmation':'Start your details';a.appendChild(sp);
+          a.classList.add('go');card.appendChild(a);
+        }else{var q=document.createElement('p');q.textContent='We could not open your form link here. Email handled@thedigitalside.org with your receipt and we will send it again.';card.appendChild(q);}
+
+      }else if(f.mode==='shipping'){
+        h.textContent='Your order is being prepared';
+        p.textContent=name+': we ship to the address you gave at checkout. A confirmation and tracking come by email.';
+        card.append(h,p);
+      }else{return;}
+      box.appendChild(card);
+    });
+    if(hasDownload){
+      var dl=document.createElement('section');dl.className='action';
+      var h2=document.createElement('h2');h2.textContent='Your download';dl.appendChild(h2);
+      var grid=document.createElement('div');grid.className='downloads';
+      (b.files||[]).forEach(function(f){
+        var a=document.createElement('a');a.className='dl';a.href=f.url;a.setAttribute('download',f.name);
+        var s=document.createElement('span');s.textContent=f.name;a.appendChild(s);grid.appendChild(a);
+      });
+      dl.appendChild(grid);
+      var n=document.createElement('p');n.className='next';n.innerHTML='Unzip the folder and open <strong>START-HERE.html</strong>.';dl.appendChild(n);
+      box.appendChild(dl);
+    }
+    if(b.email)$('receipt').textContent='Your receipt went to '+b.email+'.';
+    $('ready').hidden=false;
+    // the legacy download area is only for older responses
+    $('downloads').hidden=true;
+    if(!hasDownload){var nt=$('receipt').parentNode;nt.firstChild.textContent='Bookmark this page to come back to it. ';}
+    document.querySelectorAll('#ready > .next').forEach(function(x){x.hidden=true;});
+  }
+
   var tries=0;
   function load(){
     fetch(WORKER_URL.replace(/\/$/,'')+'/order?session_id='+encodeURIComponent(sid))
@@ -79,6 +136,9 @@ h1{font:400 clamp(1.9rem,7vw,2.5rem)/1.1 var(--heading);margin:16px 0 10px;lette
           fail(res.body&&res.body.message);return;
         }
         var b=res.body;
+        if(!b||!Array.isArray(b.products)){fail();return;}
+        // Newer Worker: each purchased item says how it is fulfilled. Older Worker: files only.
+        if(Array.isArray(b.fulfillments)&&b.fulfillments.length){renderMixed(b);return;}
         show('Payment confirmed','Thank you. Your download is ready.','Everything you bought is below.');
         b.products.forEach(function(p){var li=document.createElement('li');li.textContent=p;$('products').appendChild(li);});
         b.files.forEach(function(f){
