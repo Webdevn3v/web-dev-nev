@@ -476,7 +476,7 @@ body.revealed .hero-photo{animation:heroIn 1s var(--ease-out) both}
       <img src="marsh-family-about.png" alt="Dad, Danny, Curtis, and Pete Marsh together outdoors">
       <div class="about-reveal-copy">
         <span class="eyebrow">The Marsh Legacy</span>
-        <h2>Family Built. Neighbor Trusted.</h2>
+        <h2>Family Built.</h2>
         <p>Dad started Marsh Brothers in 2009 with one truck and a promise to show up. Danny, Curtis, and Pete grew up alongside the business and now carry that promise into every home they serve.</p>
         <div class="legacy-numbers"><span><b>2009</b>Founded</span><span><b>1</b>First truck</span><span><b>3</b>Sons carrying it forward</span></div>
         <a class="about-full" href="hvac-index.html"><span>Explore the Full Marsh Brothers Site</span><b aria-hidden="true">&rarr;</b></a>
@@ -484,16 +484,10 @@ body.revealed .hero-photo{animation:heroIn 1s var(--ease-out) both}
     </div>
   </details>
 
-  <details class="door-drop" id="reviews">
-    <summary><span><small>4.9 from 240+ neighbors</small>Reviews</span><b aria-hidden="true">+</b></summary>
-    <div class="drop-body reviews-drop">
-      <div class="rating-row"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>Proof, not promises.</div>
-      <div class="review-strip">
-        <div class="rq">&ldquo;Danny walked us through everything &mdash; no upsell, just a fair price and a fixed furnace by dinner.&rdquo;<b>&mdash; Marcus T., Ellicott City</b></div>
-        <div class="rq">&ldquo;Curtis has serviced our system twice a year for six years straight. Same familiar technician, same straight answers.&rdquo;<b>&mdash; Priya S., Columbia</b></div>
-        <div class="rq">&ldquo;Pete's install still runs like new three years later. We've sent every neighbor his number.&rdquo;<b>&mdash; Renee K., Clarksville</b></div>
-      </div>
-    </div>
+  <!-- Reviews stay hidden until the business adds genuine ones. -->
+  <details class="door-drop" id="reviews" hidden>
+    <summary><span>Reviews</span><b aria-hidden="true">+</b></summary>
+    <div class="drop-body reviews-drop"><div class="review-strip"></div></div>
   </details>
 </section>
 
@@ -509,7 +503,7 @@ body.revealed .hero-photo{animation:heroIn 1s var(--ease-out) both}
   <p class="fam-sheet-desc" id="famDesc"></p>
   <div class="founder-extra" id="founderExtra" hidden>
     <div class="founder-numbers"><span><b>2009</b>Founded</span><span><b>1</b>First truck</span><span><b>3</b>Sons carrying it forward</span></div>
-    <p>What began as one person showing up when he said he would became a family company built mostly through repeat customers and neighbor referrals.</p>
+    <p>What began as one person showing up when he said he would became a family company.</p>
     <a href="hvac-index.html#team">Explore the complete Marsh legacy <span>&rarr;</span></a>
   </div>
   <div class="fam-sheet-actions" id="famActions"></div>
@@ -554,7 +548,7 @@ if('IntersectionObserver' in window){
 }
 
 const family={
-  danny:{name:'Danny',role:'Owner &amp; Master Technician',photo:'danny-headshot.png',desc:'Runs the day-to-day and still takes the tough calls himself.',tel:'+15555550151',email:'danny@marshbrothershvac.com',vcf:'danny-marsh.vcf'},
+  danny:{name:'Danny',role:'Owner &amp; Technician',photo:'danny-headshot.png',desc:'Runs the day-to-day and still takes the tough calls himself.',tel:'+15555550151',email:'danny@marshbrothershvac.com',vcf:'danny-marsh.vcf'},
   curtis:{name:'Curtis',role:'Service Manager',photo:'curtis-headshot.png',desc:'Keeps every system running long after the install truck leaves.',tel:'+15555550152',email:'curtis@marshbrothershvac.com',vcf:'curtis-marsh.vcf'},
   pete:{name:'Pete',role:'Installation Lead',photo:'pete-headshot.png',desc:'Leads every new install, start to final walkthrough.',tel:'+15555550153',email:'pete@marshbrothershvac.com',vcf:'pete-marsh.vcf'}
 };
