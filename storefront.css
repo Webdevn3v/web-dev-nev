@@ -296,3 +296,21 @@ footer{margin-top:56px}
 .hero .pick [hidden]{display:none!important}
 .hero .nav-row{margin-top:0}
 @media(max-width:599px){.hero .stage{height:445px}}
+
+/* Centered product hierarchy */
+.bar{justify-content:center;position:relative}
+.bar .bar-right{position:absolute;right:20px}
+@media(max-width:859px){.bar .bar-right{display:none}}
+.hero{grid-template-areas:"tags" "trio" "pick" "rail";gap:10px}
+.hero .tags{font-size:clamp(.48rem,2.1vw,.65rem);flex-wrap:nowrap;gap:8px}
+.hero .nav-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;max-width:440px;margin:0 auto}
+.product-nav-center{text-align:center;min-width:0}
+.product-nav-center h2{font:700 clamp(1rem,4.8vw,1.55rem)/1.15 var(--heading);color:var(--white);letter-spacing:-.025em}
+.product-nav-center .dots{justify-content:center}
+.product-nav-center .dots button{height:24px}
+.hero .pick .price{display:block;font-size:1.7rem}
+.hero .pick .line{margin:3px 0 9px}
+.hero .pick .row{display:flex;justify-content:center;flex-wrap:nowrap;gap:10px}
+.hero .pick .row>*{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:132px;min-height:44px;border-radius:999px;text-decoration:none;padding:0 12px}
+.hero .pick .peek{border:1px solid var(--tone);color:var(--white);background:transparent}
+@media(max-width:599px){.hero .stage{height:calc(clamp(160px,45vw,208px) * 2.056 + 14px)}.hero .phone{width:clamp(160px,45vw,208px);left:calc(50% - clamp(80px,22.5vw,104px));top:26px}.hero .phone[data-pos=center]{transform:translateY(-14px) scale(1.02)}}
