@@ -14,16 +14,16 @@
 <meta name="description" content="Phone-first business templates and tap-ready pieces. Pick your industry, make it yours, pay once.">
 <title>The Digital Side: Digital Door</title>
 <link rel="canonical" href="https://thedigitalside.org/">
-<link rel="stylesheet" href="storefront.css?v=8">
+<link rel="stylesheet" href="storefront.css?v=9">
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="#">the digital side</a>
   <div class="bar-right">
     <nav class="jump mono" aria-label="Sections">
-      <a href="#shop">Tap pieces</a>
+      <a href="#shop-disclosure">Tap pieces</a>
       <a href="#free" hidden>Free</a>
-      <a href="#creators">Creators</a>
+      <a href="#creators-disclosure">Creators</a>
       <a href="#">Top ↑</a>
     </nav>
   </div>
@@ -135,6 +135,7 @@
   </div>
 </section>
 
+<details class="store-disclosure" id="shop-disclosure"><summary>Tap Pieces</summary>
 <section class="band" aria-labelledby="shop-collection-title" id="shop">
   <div class="band-head split">
     <div>
@@ -198,7 +199,9 @@
   </div>
   <div class="dots shelf-dots" id="shelfDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </section>
+</details>
 
+<details class="store-disclosure" id="creators-disclosure"><summary>Collaboration</summary>
 <section class="band creators" aria-labelledby="creators-title" id="creators">
   <div class="band-head">
     <p class="mono">Creator Collective</p>
@@ -232,6 +235,7 @@
     </form>
   </details>
 </section>
+</details>
 
 <!-- TEMPORARILY HIDDEN 2026-12-21 (storefront readiness). Kept in source; remove the hidden attribute to restore. -->
 <section class="band more" aria-label="More" hidden>
