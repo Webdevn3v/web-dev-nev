@@ -19,7 +19,7 @@ const FLAGS = {
   DFY_FIXED_PRICES: true,
   DFY_CHECKOUT_LIVE: false,
   KIT_CHECKOUT_LIVE: false,   /* the $549 Kit link is created but INACTIVE in Stripe; also needs DFY_CHECKOUT_LIVE */
-  TAP_PIECES_OPEN: true,
+  TAP_PIECES_OPEN: false,   /* TEMPORARY 2026-12-21: closed until Worker v2 + n8n order notifications are live (paid Tap Pieces would otherwise go unfulfilled). Stripe links untouched. */
   AFFILIATE_TERMS_PUBLISHED: false,
   PRODUCT_PROMOTER_OPEN: false
 };
