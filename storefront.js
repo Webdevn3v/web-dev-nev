@@ -53,13 +53,13 @@ const PREVIEW_LINKS = {
 };
 /* image prefix + the style's own brand colour (used only as a soft glow) */
 const LOOKS = {
-  "Rivermore":            { img: "rivermore", tone: "#b9905d", tag: "Real estate" },
+  "Rivermore":            { img: "rivermore", tone: "#b9905d", tag: "Real Estate" },
   "Lumina":               { img: "lumina",    tone: "#2aa596", tag: "Dental" },
-  "Atelier House":        { img: "atelier",   tone: "#a56f55", tag: "Interior design" },
+  "Atelier House":        { img: "atelier",   tone: "#a56f55", tag: "Interior Design" },
   "Northline Roofing":    { img: "northline", tone: "#c9f128", tag: "Roofing" },
   "Frederick Legacy Law": { img: "frederick", tone: "#b58b47", tag: "Law" },
   "Marsh Brothers":       { img: "marsh",     tone: "#c17a4a", tag: "HVAC" },
-  "Hallow & Grace":       { img: "hallow",    tone: "#c8a96e", tag: "Funeral home" }
+  "Hallow & Grace":       { img: "hallow",    tone: "#c8a96e", tag: "Funeral Home" }
 };
 const PRICES = { card: 29, door: 79, website: 149, kit: 199 };
 /* live demo for each product, per style (same-folder pages) */
@@ -154,11 +154,11 @@ function setBuy(a, url, label) {
   if (okBuy(url)) {
     a.href = url;
     a.removeAttribute('aria-disabled');
-    a.setAttribute('aria-label', 'Buy ' + label + ', ' + current + ' style');
+    a.setAttribute('aria-label', 'Buy ' + label + ', ' + LOOKS[current].tag + ' style');
   } else {
     a.removeAttribute('href');
     a.setAttribute('aria-disabled', 'true');
-    a.setAttribute('aria-label', label + ', ' + current + ': not available yet');
+    a.setAttribute('aria-label', label + ', ' + LOOKS[current].tag + ': not available yet');
   }
 }
 
@@ -170,9 +170,8 @@ for (const style of styles) {
   b.style.setProperty('--c', LOOKS[style].tone);
   b.setAttribute('aria-pressed', 'false');
   const dot = document.createElement('i');
-  const tag = document.createElement('small');
-  tag.textContent = LOOKS[style].tag;
-  b.append(dot, document.createTextNode(style), tag);
+  /* customer-facing label is the industry; the style key (business name) stays internal for links/demos */
+  b.append(dot, document.createTextNode(LOOKS[style].tag));
   b.addEventListener('click', () => pick(style, true));
   rail.append(b);
 }
@@ -249,7 +248,7 @@ function pick(style, animate) {
   setBuy($('kitBuy'), BUY_LINKS[style].kit, 'Connect the Dots Kit');
   const peek = $('peek');
   peek.href = PREVIEW_LINKS[style];
-  peek.setAttribute('aria-label', 'See the ' + style + ' style live');
+  peek.setAttribute('aria-label', 'See the ' + LOOKS[style].tag + ' style live');
   show(active);
 }
 pick(current, false);
@@ -267,7 +266,7 @@ function fitFrame() {
 }
 function openDemo(key) {
   frame.src = DEMO_PAGES[current][key];
-  note.textContent = current + ' · ' + NOTES[key];
+  note.textContent = LOOKS[current].tag + ' · ' + NOTES[key];
   viewer.showModal();
   document.body.style.overflow = 'hidden';
   fitFrame();
