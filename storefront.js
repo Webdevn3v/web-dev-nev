@@ -73,7 +73,7 @@ const DFY = {
   card:    { price: 100, was: { price: 100, from: false }, days: '1–2', buy: 'https://buy.stripe.com/9B6aEXdWQdWAgsk9Pd6oo0t', interest: 'Digital Business Card' },
   door:    { price: 250, was: { price: 250, from: true },  days: '2–3', buy: 'https://buy.stripe.com/6oU14naKE6u8a3W3qP6oo0u', interest: 'Digital Door' },
   website: { price: 300, was: { price: 300, from: true },  days: '3–5', buy: 'https://buy.stripe.com/bJedR9bOIdWA6RKd1p6oo0v', interest: 'Mobilized Website' },
-  kit:     { price: 549, was: { price: null, from: false }, days: '5–7', buy: null, interest: 'Connect the Dots' }
+  kit:     { price: 549, was: { price: null, from: false }, days: '5–7', buy: 'https://buy.stripe.com/3cI9AT4mg9Gkekc1iH6oo0B', interest: 'Connect the Dots' }
 };
 /* ---------- Free + $2 starters ----------
    status 'soon'  = waitlist only (email signup, nothing sold).
@@ -88,7 +88,7 @@ const STARTERS = {
   aboutme: { status: 'soon', name: 'About Me Page', kicker: 'Free',
     soon: 'Launching soon. Leave your email and it is yours the day it drops.',
     live: 'Enter your email and the download opens right away.' },
-  request: { status: 'soon', buy: '', name: 'Request Form', kicker: '$2',
+  request: { status: 'soon', buy: 'https://buy.stripe.com/4gM5kD1a45q4b80d1p6oo0A', name: 'Request Form', kicker: '$2',
     soon: 'Five styles for makers and service pros. Get a heads-up when they drop.' }
 };
 const FORM_ENDPOINT = 'https://formspree.io/f/mjyvrdnj';
@@ -149,7 +149,7 @@ function offer(key, m = mode) {
   const d = DFY[key];
   const p = FLAGS.DFY_FIXED_PRICES ? { price: d.price, from: false } : d.was;
   const priceText = p.price == null ? 'Quote' : (p.from ? 'From ' : '') + money(p.price);
-  const live = FLAGS.DFY_CHECKOUT_LIVE && d.buy && okBuy(d.buy);
+  const live = FLAGS.DFY_CHECKOUT_LIVE && (key !== 'kit' || FLAGS.KIT_CHECKOUT_LIVE) && d.buy && okBuy(d.buy);
   const days = FLAGS.DFY_FIXED_PRICES ? ' ' + d.days + ' business days after we have everything.' : '';
   const note = DFY_SCOPE + days + (live ? ' A short form for this product follows payment.' : '');
   const quote = 'project-inquiry.html?interest=' + encodeURIComponent(d.interest) + '&style=' + encodeURIComponent(style);
@@ -346,30 +346,35 @@ shelf.addEventListener('keydown', e => {
 });
 markShelf();
 
-/* ---------- forms (Formspree, same endpoint as the inquiry form) ---------- */
-async function send(form, payload, done, fallbackSubject) {
+/* ---------- forms: Worker first, Formspree backup (see forms.js) ---------- */
+async function send(form, type, fields, done, fallbackSubject) {
   const btn = form.querySelector('button[type=submit]');
   const msg = form.querySelector('.form-msg');
+  if (form.dataset.busy) return;                       // a second tap while sending does nothing
+  form.dataset.busy = '1';
   const label = btn.textContent;
   btn.disabled = true;
   btn.textContent = 'Sending…';
   msg.textContent = '';
+  const hp = form.querySelector('[name=_gotcha]');
+  if (hp && hp.value) fields._gotcha = hp.value;
   try {
-    const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
-    if (!r.ok) throw new Error('send failed');
-    done(msg);
-    form.reset();
-  } catch {
-    msg.textContent = "That didn't send. ";
-    const a = document.createElement('a');
-    a.href = 'mailto:handled@thedigitalside.org?subject=' + encodeURIComponent(fallbackSubject) + '&body=' + encodeURIComponent(Object.entries(payload).filter(([k]) => !k.startsWith('_')).map(([k, v]) => k + ': ' + v).join('\n'));
-    a.textContent = 'Email it instead →';
-    msg.append(a);
+    const r = await TDSForms.submit(type, fields, { subject: fallbackSubject });
+    if (r.ok) { done(msg, r); form.reset(); return; }
+    msg.textContent = r.message + ' ';
+    if (r.kind === 'network') {
+      const a = document.createElement('a');
+      a.href = 'mailto:handled@thedigitalside.org?subject=' + encodeURIComponent(fallbackSubject) + '&body=' + encodeURIComponent(Object.entries(fields).map(([k, v]) => k + ': ' + v).join('\n'));
+      a.textContent = 'Email it instead →';
+      msg.append(a);
+    }
   } finally {
+    delete form.dataset.busy;
     btn.disabled = false;
     btn.textContent = label;
   }
 }
+const refLine = r => (r && r.reference ? ' Reference ' + r.reference + '.' : '');
 const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 /* starters */
@@ -413,17 +418,15 @@ listForm.addEventListener('submit', e => {
   const s = STARTERS[listFor];
   const live = listFor === 'aboutme' && s.status === 'live';
   if (live) { claimFree(email); return; }
-  send(listForm, {
-    form: 'Waitlist: ' + s.name,
-    email,
-    marketing_consent: $('lConsent').checked ? 'yes' : 'no',
-    source: location.pathname,
-    _subject: 'Waitlist — ' + s.name,
-    _replyto: email
-  }, m => { m.textContent = "You're on the list. Watch your inbox."; }, 'Waitlist: ' + s.name);
+  const LIST = { tap: 'tap', request: 'request', aboutme: 'aboutme' }[listFor];
+  send(listForm, 'waitlist', { email, list: LIST, consent: $('lConsent').checked, source: location.pathname },
+    (m, r) => { m.textContent = "You're on the list." + refLine(r) + ' We will email ' + email + ' when ' + s.name + ' opens. If you do not see it, check spam.'; },
+    'Waitlist: ' + s.name);
 });
 /* Free download: the Worker records the email (and consent) and returns a private, expiring link. */
 async function claimFree(email) {
+  if (listForm.dataset.busy) return;
+  listForm.dataset.busy = '1';
   const btn = listForm.querySelector('button[type=submit]');
   const msg = listForm.querySelector('.form-msg');
   btn.disabled = true;
@@ -443,7 +446,7 @@ async function claimFree(email) {
     listForm.reset();
   } catch {
     msg.textContent = "That didn't work. Email handled@thedigitalside.org and we'll send it.";
-  } finally { btn.disabled = false; }
+  } finally { btn.disabled = false; delete listForm.dataset.busy; }
 }
 
 /* creators: Affiliate Partner applications only. Product Promoter stays closed until physical products are ready. */
@@ -469,20 +472,17 @@ $('creatorForm').addEventListener('submit', e => {
   const email = $('cEmail').value.trim();
   const handle = $('cHandle').value.trim();
   if (!name || !validEmail(email) || !handle) { msg.textContent = 'Add your name, a valid email and your handle.'; return; }
-  send(f, {
-    form: 'Creators application',
+  send(f, 'creator', {
     pathway: 'Affiliate Partner',
     promoter_interest: $('cPromoter').checked ? 'yes' : 'no',
     name, email,
     platform: $('cPlatform').value,
     handle,
-    audience: $('cNote').value.trim(),
-    _subject: 'Affiliate Partner application from ' + name,
-    _replyto: email
-  }, m => { m.textContent = 'Application sent. You will hear back by email.'; }, 'Affiliate Partner application');
+    audience: $('cNote').value.trim()
+  }, (m, r) => { m.textContent = 'Application received.' + refLine(r) + ' We review each one by email at ' + email + '. Nothing starts until you have seen and accepted the program terms.'; }, 'Affiliate Partner application from ' + name);
 });
 
-/* ---------- Tap Pieces: physical sales are postponed ----------
+/* ---------- Tap Pieces: sales open (FLAGS.TAP_PIECES_OPEN). Shipping is free; the price shown is the price paid. ----------
    Stripe links live in the markup as data-buy and are only turned into links when
    FLAGS.TAP_PIECES_OPEN is true and the link passes okBuy. */
 document.querySelectorAll('.item .row').forEach(row => {
@@ -506,4 +506,4 @@ document.querySelectorAll('.item .row').forEach(row => {
   buy.replaceWith(soon);
   row.append(notify);
 });
-if (!FLAGS.TAP_PIECES_OPEN) $('tapLine').textContent = 'Opening soon. Production and shipping are being finalized.';
+$('tapLine').textContent = FLAGS.TAP_PIECES_OPEN ? 'Free worldwide shipping on every piece, subject to carrier availability and destination restrictions.' : 'Opening soon. Production and shipping are being finalized.';

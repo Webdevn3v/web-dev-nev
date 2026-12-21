@@ -9,6 +9,8 @@
                                    deployed and each DFY link redirects to the thank-you page
                                    (see HANDOFF: "Exact Stripe configuration").
                            false = "Request this" opens the inquiry form with product and style filled in.
+   KIT_CHECKOUT_LIVE       false = Kit stays "Request this" even when DFY_CHECKOUT_LIVE is on. Flip only after the
+                                   $549 link is activated in Stripe and a test-mode run passes.
    TAP_PIECES_OPEN         false = Tap Pieces show "Coming soon" with an email list; no checkout link is
                                    rendered. true = the stored Stripe links come back.
    AFFILIATE_TERMS_PUBLISHED false = proposed affiliate terms stay off the page.
@@ -16,7 +18,8 @@
 const FLAGS = {
   DFY_FIXED_PRICES: true,
   DFY_CHECKOUT_LIVE: false,
-  TAP_PIECES_OPEN: false,
+  KIT_CHECKOUT_LIVE: false,   /* the $549 Kit link is created but INACTIVE in Stripe; also needs DFY_CHECKOUT_LIVE */
+  TAP_PIECES_OPEN: true,
   AFFILIATE_TERMS_PUBLISHED: false,
   PRODUCT_PROMOTER_OPEN: false
 };

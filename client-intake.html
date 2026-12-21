@@ -177,6 +177,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
   </div>
 
   <form id="intakeForm" novalidate>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
     <!-- STEP 0 — INTRO -->
     <div class="step active" data-step="0">
@@ -401,7 +402,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
       <div class="thankyou">
         <div class="thankyou-mark">✓</div>
         <h1>Thanks—it’s sent.</h1>
-        <p>Your intake is in. You’ll hear back soon.</p>
+        <p><span id="doneRef"></span>We read every intake and reply by email to <strong id="doneEmail"></strong>. If you do not see a reply, check your spam folder or write to <a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a>.</p>
         <a href="door.html" class="back-link" style="justify-content:center">← Back to Digital Door</a>
       </div>
     </div>
@@ -417,6 +418,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
   var progressLabel = document.getElementById('progressLabel');
   var dots = Array.prototype.slice.call(document.querySelectorAll('.progress-dot'));
   var current = 0;
+  var sending = false;
 
   var stepNames = ['', 'Your Business', 'What Should Customers Do?', 'What Already Exists?', 'What You Already Have', 'What Does Done Look Like?', ''];
 
@@ -541,17 +543,25 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
   form.addEventListener('submit', async function(e){
     e.preventDefault();
     if(!validateCurrentStep()) return;
+    if(sending) return; sending = true;
     submitBtn.disabled=true;submitBtn.textContent='Sending…';fallback.classList.remove('show');
-    var data={};new FormData(form).forEach(function(value,key){data[key]=data[key]?data[key]+', '+value:value});data._subject='New full project intake';data._replyto=data.email;
-    try{
-      var response=await fetch('https://formspree.io/f/xaeyjzrk',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-      if(!response.ok)throw new Error('send failed');showStep(6);
-    }catch(error){submitBtn.disabled=false;submitBtn.textContent='Try Sending Again →';fallback.classList.add('show')}
+    var data={};new FormData(form).forEach(function(value,key){if(key==='_gotcha'){if(value)data._gotcha=value;return;}data[key]=data[key]?data[key]+', '+value:value});
+    var result=await TDSForms.submit('intake_full',data,{subject:'New full project intake'});
+    sending=false;
+    if(result.ok){
+      document.getElementById('doneRef').textContent=result.reference?'Reference '+result.reference+'. ':'';
+      document.getElementById('doneEmail').textContent=data.email||'the email you gave';
+      showStep(6);
+    }else{
+      submitBtn.disabled=false;submitBtn.textContent='Try Sending Again →';fallback.classList.add('show');
+      if(result.kind!=='network'){var p=fallback.querySelector('p');p.textContent=result.message+' If it keeps happening, copy your answers below and email them to handled@thedigitalside.org.';}
+      fallback.scrollIntoView({block:'center',behavior:'smooth'});
+    }
   });
 
   showStep(0);
 })();
 </script>
 
-<script src="navigation-state.js"></script></body>
+<script src="forms.js?v=1"></script><script src="navigation-state.js"></script></body>
 </html>
