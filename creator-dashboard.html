@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GGMNTLZZ06"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GGMNTLZZ06');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Partner dashboard — The Digital Side</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0b09;--cream:#f6efe1;--ink-muted:#5c5646;--line:rgba(12,10,7,.14);--gold-deep:#62666a;--mono:'Space Mono',monospace;--sans:'Inter',sans-serif;--serif:'Fraunces',Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.65}
+.wrap{max-width:640px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 28px) 22px 70px}
+.back{display:inline-block;margin-bottom:30px;color:var(--ink-muted);font:700 .6875rem var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+h1{font:400 clamp(1.7rem,6vw,2.3rem)/1.12 var(--serif);margin:0 0 8px}h2{font:600 1.05rem var(--sans);margin:30px 0 6px}
+p,li{font-size:.94rem;color:#2a2720}.meta{color:var(--ink-muted);font:.75rem var(--mono);margin-bottom:26px}a{color:var(--ink)}ul{padding-left:20px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="index.html">← The Digital Side</a>
+<h1>Partner dashboard</h1>
+<p class="meta">Affiliate Partners only</p>
+<section id="login">
+<p>Enter the email on your approved application. We send a one-time sign-in link that works for 15 minutes.</p>
+<form id="loginForm"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required><button type="submit">Email me a link</button></form>
+<p id="loginMsg" role="status"></p>
+</section>
+<section id="dash" hidden>
+<h2 id="hello"></h2>
+<p>Your link: <strong id="link"></strong></p>
+<table><tbody>
+<tr><th>Held (30 days)</th><td id="held"></td></tr><tr><th>Available</th><td id="avail"></td></tr><tr><th>Paid</th><td id="paid"></td></tr>
+</tbody></table>
+<p id="onboard"></p>
+<h2>Activity</h2><table id="rows"><thead><tr><th>#</th><th>Type</th><th>Status</th><th>Amount</th><th>Available on</th></tr></thead><tbody></tbody></table>
+<p class="meta">Commission is 20% of eligible self-serve digital sales after discounts, excluding tax and refunds. Payouts are monthly once your balance reaches $25, after a 30-day hold. Payment onboarding is required before your first payout.</p>
+<button type="button" id="out">Sign out</button>
+</section>
+<style>input{width:100%;padding:12px;margin:8px 0 14px;border:1px solid var(--line);background:#fff;font:inherit}button{padding:13px 18px;border:1px solid #100e0b;background:#100e0b;color:#f6efe1;font:700 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:.88rem}</style>
+<script>
+(function(){
+  var API='https://tds-downloads.handled-4f7.workers.dev', KEY='tdsCreatorSession';
+  var $=function(i){return document.getElementById(i)}, usd=function(c){return (c<0?'-':'')+'$'+(Math.abs(c)/100).toFixed(2)};
+  function show(me){
+    $('login').hidden=true;$('dash').hidden=false;$('hello').textContent='Hi '+me.name;$('link').textContent=me.link;
+    $('held').textContent=usd(me.held);$('avail').textContent=usd(me.available);$('paid').textContent=usd(me.paid);
+    $('onboard').textContent=me.payout_ready?'Payment onboarding complete.':'Payment onboarding is not complete yet. We will email you when it is time.';
+    var tb=document.querySelector('#rows tbody');tb.textContent='';
+    me.entries.forEach(function(e){var tr=document.createElement('tr');[e.id,e.type,e.status,usd(e.commission_cents),e.eligible_at?new Date(e.eligible_at*1000).toLocaleDateString():''].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});
+  }
+  function load(){
+    var s=sessionStorage.getItem(KEY); if(!s) return;
+    fetch(API+'/creators/me',{headers:{Authorization:'Bearer '+s}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(show).catch(function(){sessionStorage.removeItem(KEY)});
+  }
+  var m=/#t=([^&]+)/.exec(location.hash);
+  if(m){
+    history.replaceState(null,'',location.pathname);
+    fetch(API+'/creators/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:m[1]})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(x){if(x.ok){sessionStorage.setItem(KEY,x.j.session);load()}else{$('loginMsg').textContent=x.j.message||'That link did not work. Request a new one.'}})
+      .catch(function(){$('loginMsg').textContent='Could not reach the server. Try again.'});
+  } else load();
+  $('loginForm').addEventListener('submit',function(e){e.preventDefault();$('loginMsg').textContent='Sending…';
+    fetch(API+'/creators/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('em').value})})
+      .then(function(r){return r.json()}).then(function(j){$('loginMsg').textContent=j.message||'Check your email.'}).catch(function(){$('loginMsg').textContent='Could not reach the server. Try again.'})});
+  $('out').addEventListener('click',function(){sessionStorage.removeItem(KEY);location.reload()});
+})();
+</script>
+</main>
+<script src="navigation-state.js"></script></body>
+</html>
