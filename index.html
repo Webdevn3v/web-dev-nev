@@ -14,19 +14,18 @@
 <meta name="description" content="Phone-first business templates and tap-ready pieces. Pick your industry, make it yours, pay once.">
 <title>The Digital Side: Digital Door</title>
 <link rel="canonical" href="https://thedigitalside.org/">
-<link rel="stylesheet" href="storefront.css?v=6">
+<link rel="stylesheet" href="storefront.css?v=9">
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="#">the digital side</a>
   <div class="bar-right">
     <nav class="jump mono" aria-label="Sections">
-      <a href="#shop">Tap pieces</a>
+      <a href="#shop-disclosure">Tap pieces</a>
       <a href="#free" hidden>Free</a>
-      <a href="#creators">Creators</a>
+      <a href="#creators-disclosure">Creators</a>
       <a href="#">Top ↑</a>
     </nav>
-    <a class="site-pill" href="inside/">Full website <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -47,57 +46,54 @@
   -->
   <h1 id="shop-title" class="sr-only">The Digital Side templates: Digital Business Card, Digital Door and Mobilized Website</h1>
 
+  <div class="tags mono">
+      <span>One file</span>
+      <span>No code</span>
+      <span>Instant download</span>
+    </div>
+
   <div class="rail" id="rail" role="group" aria-label="Choose an industry"></div>
 
   <div class="carousel" id="trio" aria-roledescription="carousel" aria-label="Templates">
     <div class="stage" id="stage">
       <button type="button" class="phone" data-i="0" data-pos="left" aria-label="Digital Business Card">
         <span class="screen"><span class="notch"></span><img data-shot="card" alt=""></span>
-        <span class="try-tag">Tap to try</span>
+
       </button>
       <button type="button" class="phone" data-i="1" data-pos="center" aria-label="Digital Door">
         <span class="screen"><span class="notch"></span><img data-shot="door" alt=""></span>
-        <span class="try-tag">Tap to try</span>
+
       </button>
       <button type="button" class="phone" data-i="2" data-pos="right" aria-label="Mobilized Website">
         <span class="screen"><span class="notch"></span><img data-shot="website" alt=""></span>
-        <span class="try-tag">Tap to try</span>
+
       </button>
     </div>
     <div class="nav-row">
       <button type="button" class="arrow" id="trioPrev" aria-label="Previous template">←</button>
+      <div class="product-nav-center"><h2 id="pickName" aria-live="polite">Digital Door</h2>
       <div class="dots" id="trioDots" role="tablist" aria-label="Choose a template">
         <button type="button" role="tab" aria-label="Digital Business Card"></button>
         <button type="button" role="tab" aria-label="Digital Door"></button>
         <button type="button" role="tab" aria-label="Mobilized Website"></button>
+      </div>
       </div>
       <button type="button" class="arrow" id="trioNext" aria-label="Next template">→</button>
     </div>
   </div>
 
   <div class="pick" id="pick" aria-live="polite">
-    <span class="mono num" id="pickNum">02 / Front door</span>
-    <h2 id="pickName">Digital Door</h2>
-    <p class="line" id="pickLine">Every scan lands somewhere useful.</p>
+    <span class="mono num" id="pickNum" hidden>02 / Front door</span>
+    <span class="price" id="pickPrice">$79</span>
+    <p class="line" id="pickLine">Give every visitor a clear next step.</p>
     <div class="row">
-      <span class="price" id="pickPrice">$79<small>ONCE</small></span>
-      <a class="buy" id="pickBuy">Buy</a>
       <button type="button" class="peek" id="pickTry">Try it live</button>
+      <a class="buy" id="pickBuy">Buy now</a>
     </div>
   </div>
-  <div class="tags mono">
-      <span>One file</span>
-      <span>No code</span>
-      <span>Instant download</span>
-    </div>
 </section>
 
-<nav class="cats" aria-label="Browse by category">
-  <a href="#demos"><span class="mono">01</span><b>Templates</b><span>Card, Door and Website in your industry.</span></a>
-  <a href="#kit"><span class="mono">02</span><b>Connect the Dots Kit</b><span>All three, already linked together.</span></a>
-  <a href="#shop"><span class="mono">03</span><b>Tap pieces</b><span>Tap-ready keepers for your link.</span></a>
-  <a href="#creators"><span class="mono">04</span><b>Creators</b><span>Share it and earn from it.</span></a>
-</nav>
+<div style="max-width:440px;margin:16px auto 0;padding:0 20px;text-align:center"><a class="buy ghost" style="width:100%" href="library.html">Explore the Template Library →</a></div>
 
 <section class="kit" aria-labelledby="kit-title" id="kit">
   <button type="button" class="kit-trio" id="kitTry" aria-label="Try the full Connect the Dots journey">
@@ -110,7 +106,7 @@
     <h2 id="kit-title">Connect the Dots Kit</h2>
     <p class="line">All three, already linked together.</p>
     <div class="row">
-      <span class="price" id="kitPrice">$199<small>ONCE</small></span>
+      <span class="price" id="kitPrice">$199</span>
       <a class="buy" id="kitBuy">Buy the kit</a>
       <a class="peek" id="peek">See it live</a>
     </div>
@@ -141,6 +137,7 @@
   </div>
 </section>
 
+<details class="store-disclosure" id="shop-disclosure"><summary>Tap Pieces</summary>
 <section class="band" aria-labelledby="shop-collection-title" id="shop">
   <div class="band-head split">
     <div>
@@ -204,7 +201,9 @@
   </div>
   <div class="dots shelf-dots" id="shelfDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </section>
+</details>
 
+<details class="store-disclosure" id="creators-disclosure"><summary>Collaboration</summary>
 <section class="band creators" aria-labelledby="creators-title" id="creators">
   <div class="band-head">
     <p class="mono">Creator Collective</p>
@@ -238,6 +237,7 @@
     </form>
   </details>
 </section>
+</details>
 
 <!-- TEMPORARILY HIDDEN 2026-12-21 (storefront readiness). Kept in source; remove the hidden attribute to restore. -->
 <section class="band more" aria-label="More" hidden>
@@ -296,7 +296,7 @@
 <footer><a href="#">↑ the digital side</a><a href="nev-gonzalez.vcf">Save contact</a><a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a></footer>
 
 <script src="referral.js?v=1"></script>
-<script src="storefront.js?v=3"></script>
+<script src="storefront.js?v=4"></script>
 <script src="navigation-state.js"></script>
 </body>
 </html>

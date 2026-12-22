@@ -129,9 +129,9 @@ const FORM_ENDPOINT = 'https://formspree.io/f/mjyvrdnj';
 const STYLE_ORDER = ["Rivermore", "Northline Roofing", "Marsh Brothers", "Atelier House", "Lumina", "Frederick Legacy Law", "Hallow & Grace"];
 const styles = STYLE_ORDER.filter(s => BUY_LINKS[s]).concat(Object.keys(BUY_LINKS).filter(s => !STYLE_ORDER.includes(s)));
 const PRODUCTS = [
-  { key: 'card', num: '01 / Tap card', name: 'Digital Business Card', line: 'Call, text, email, save. One tap.' },
-  { key: 'door', num: '02 / Front door', name: 'Digital Door', line: 'Every scan lands somewhere useful.' },
-  { key: 'website', num: '03 / Full site', name: 'Mobilized Website', line: "Built for the screen they're holding." }
+  { key: 'card', num: '01 / Tap card', name: 'Digital Business Card', line: 'Make every introduction count.' },
+  { key: 'door', num: '02 / Front door', name: 'Digital Door', line: 'Give every visitor a clear next step.' },
+  { key: 'website', num: '03 / Full site', name: 'Mobilized Website', line: "Your business, built for mobile." }
 ];
 const money = n => '$' + n;
 const savings = PRICES.card + PRICES.door + PRICES.website - PRICES.kit;
@@ -146,9 +146,7 @@ let timer;
 
 function setPrice(el, n) {
   el.textContent = money(n);
-  const s = document.createElement('small');
-  s.textContent = 'ONCE';
-  el.append(s);
+
 }
 function setBuy(a, url, label) {
   if (okBuy(url)) {
