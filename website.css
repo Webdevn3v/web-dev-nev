@@ -63,3 +63,67 @@ a{color:inherit}img{display:block;max-width:100%}h1,h2,h3,p,ul{margin:0}ul{list-
   .faq{max-width:760px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Final storefront, 2026-12-21 ---------- */
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.brand::before{
+  content:"";
+  width:13px;
+  height:27px;
+  background:url("tds-mark.webp") center/contain no-repeat;
+}
+/* phones: products and tap pieces sit two across instead of one long stack */
+@media(max-width:639px){
+  .intro{
+    padding-top:24px;
+  }
+  .block{
+    padding-top:40px;
+  }
+  .cards,
+  .cards.four{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:18px;
+  }
+  .card{
+    padding:14px;
+    border-radius:18px;
+  }
+  .card h3{
+    font-size:1.05rem;
+  }
+  .card>p:not(.price):not(.mono){
+    font-size:.92rem;
+    line-height:1.4;
+  }
+  .card .mono{
+    font-size:.58rem;
+    letter-spacing:.1em;
+  }
+  .card .price small{
+    display:block;
+    margin:2px 0 0;
+  }
+  .card .btn{
+    align-self:stretch;
+    padding:0 8px;
+    font-size:.84rem;
+    text-align:center;
+  }
+}
+@media(max-width:380px){
+  .top{
+    padding-inline:14px;
+    gap:8px;
+  }
+  .brand{
+    gap:7px;
+    font-size:.82rem;
+    letter-spacing:.02em;
+  }
+}

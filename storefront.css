@@ -49,9 +49,8 @@ h1 em{-webkit-text-stroke:1.2px var(--white)}
 .rail{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px;scroll-snap-type:x proximity}
 .rail::-webkit-scrollbar{display:none}
 .chip{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--light);font:.92rem var(--heading);cursor:pointer;transition:border-color .3s,background .3s,color .3s}
-.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .chip small{font:.62rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.chip[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--white)}
+.chip[aria-pressed=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 14%,transparent);color:var(--white)}
 
 /* ---------- phone carousel ---------- */
 .carousel{order:-1}
@@ -333,4 +332,181 @@ footer{margin-top:56px}
 .hero .nav-row{position:relative;z-index:4;background:var(--black)}
 .product-nav-center h2{font-size:clamp(.95rem,4.4vw,1.25rem)}
 .hero .pick .line{margin:2px 0 6px}.hero .pick .price{font-size:1.55rem}
+}
+
+/* ---------- Final storefront, 2026-12-21 ----------
+   Gold is fixed: the page no longer takes on each template's color. */
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.brand::before{
+  content:"";
+  width:13px;
+  height:27px;
+  background:url("tds-mark.webp") center/contain no-repeat;
+}
+.hero>.glow{
+  width:auto;
+}
+.rail{
+  scroll-padding:0 20px;
+}
+.library-entry{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  width:calc(100% - 40px);
+  max-width:440px;
+  min-height:68px;
+  margin:16px auto 0;
+  padding:10px 12px 10px 22px;
+  border-radius:20px;
+  background:var(--tone);
+  color:var(--black);
+  text-decoration:none;
+  transition:background .2s,transform .2s var(--ease);
+}
+.library-entry:hover{
+  background:color-mix(in srgb,var(--tone) 82%,var(--white));
+  transform:translateY(-2px);
+}
+.library-entry:focus-visible{
+  outline-color:var(--white);
+}
+.library-entry b{
+  display:block;
+  font:700 1.2rem/1.15 var(--heading);
+  letter-spacing:-.025em;
+}
+.library-entry small{
+  display:block;
+  margin-top:2px;
+  font:.92rem/1.2 var(--body);
+}
+.library-entry i{
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--black);
+  color:var(--white);
+  font:1rem var(--display);
+}
+/* kit: price, then Try and Buy side by side, same as the products above */
+.kit{
+  margin-top:16px;
+}
+.kit .price{
+  flex:0 0 100%;
+}
+.kit .row .peek,
+.kit .row .buy{
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:1 1 0;
+  min-width:0;
+  min-height:44px;
+  padding:0 10px;
+  border-radius:999px;
+  font-size:.86rem;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.kit .row .peek{
+  border:1px solid var(--tone);
+  color:var(--white);
+}
+.store-disclosure{
+  margin-top:14px;
+}
+#website{
+  padding-top:14px;
+}
+.sitepath h2{
+  margin-top:0;
+}
+@media(max-width:599px){
+  .hero .nav-row{
+    background:none;
+  }
+  .kit{
+    gap:12px;
+  }
+  .kit-trio{
+    padding:16px 0 16px 14px;
+  }
+  .kit-copy{
+    padding:16px 14px 16px 0;
+  }
+  .kit .line{
+    margin-top:4px;
+    font-size:.9rem;
+  }
+  .kit .row{
+    gap:8px;
+    margin-top:8px;
+  }
+  .kit .save{
+    margin-bottom:6px;
+  }
+  .mini{
+    width:40px;
+  }
+  .sitepath{
+    padding:20px;
+    gap:12px;
+  }
+  footer{
+    margin-top:28px;
+    padding-block:16px;
+  }
+  footer a{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+  }
+}
+@media(min-width:860px){
+  /* phones scale to the window so Try and Buy stay on the first screen */
+  .hero{
+    --phone-w:clamp(170px,calc((100svh - 372px)/2.2),270px);
+  }
+  .hero .stage{
+    height:calc(var(--phone-w)*2.18 + 26px);
+  }
+  .hero .phone{
+    width:var(--phone-w);
+    left:calc(50% - var(--phone-w)/2);
+    top:22px;
+  }
+  .hero .phone[data-pos=center]{
+    transform:translateY(-8px) scale(1.03);
+  }
+  .hero .phone[data-pos=left]{
+    transform:translateX(calc(var(--phone-w)*-.85)) rotate(-9deg) scale(.88);
+  }
+  .hero .phone[data-pos=right]{
+    transform:translateX(calc(var(--phone-w)*.85)) rotate(9deg) scale(.88);
+  }
+  .library-entry{
+    margin-top:22px;
+  }
+  .kit{
+    max-width:1116px;
+    margin:28px auto 0;
+  }
+  .kit .row{
+    display:grid;
+    grid-template-columns:auto 132px 132px;
+  }
+  .store-disclosure>summary{
+    margin-inline:32px;
+  }
 }

@@ -14,13 +14,14 @@
 <meta name="description" content="Phone-first business templates and tap-ready pieces. Pick your industry, make it yours, pay once.">
 <title>The Digital Door: the digital side</title>
 <link rel="canonical" href="https://thedigitalside.org/">
-<link rel="stylesheet" href="storefront.css?v=9">
+<link rel="stylesheet" href="storefront.css?v=10">
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="index.html">the digital side</a>
   <div class="bar-right">
     <nav class="jump mono" aria-label="Sections">
+      <a href="library.html">Library</a>
       <a href="#shop-disclosure">Tap pieces</a>
       <a href="#free" hidden>Free</a>
       <a href="#creators-disclosure">Creators</a>
@@ -52,7 +53,7 @@
       <span>Instant download</span>
     </div>
 
-  <div class="rail" id="rail" role="group" aria-label="Choose an industry"></div>
+  <div class="rail" id="rail" role="group" aria-label="Choose a style"></div>
 
   <div class="carousel" id="trio" aria-roledescription="carousel" aria-label="Templates">
     <div class="stage" id="stage">
@@ -83,7 +84,6 @@
   </div>
 
   <div class="pick" id="pick" aria-live="polite">
-    <span class="mono num" id="pickNum" hidden>02 / Front door</span>
     <span class="price" id="pickPrice">$79</span>
     <p class="line" id="pickLine">Give every visitor a clear next step.</p>
     <div class="row">
@@ -93,7 +93,13 @@
   </div>
 </section>
 
-<div style="max-width:440px;margin:16px auto 0;padding:0 20px;text-align:center"><a class="buy ghost" style="width:100%" href="library.html">Explore the Template Library →</a></div>
+<a class="library-entry" href="library.html">
+  <span>
+    <b>Template Library</b>
+    <small>Pick a product, then your style</small>
+  </span>
+  <i aria-hidden="true">→</i>
+</a>
 
 <section class="kit" aria-labelledby="kit-title" id="kit">
   <button type="button" class="kit-trio" id="kitTry" aria-label="Try the full Connect the Dots journey">
@@ -107,8 +113,8 @@
     <p class="line">All three, already linked together.</p>
     <div class="row">
       <span class="price" id="kitPrice">$199</span>
-      <a class="buy" id="kitBuy">Buy the kit</a>
-      <a class="peek" id="peek">See it live</a>
+      <a class="peek" id="peek">Try it live</a>
+      <a class="buy" id="kitBuy">Buy now</a>
     </div>
   </div>
 </section>
@@ -203,7 +209,7 @@
 </section>
 </details>
 
-<details class="store-disclosure" id="creators-disclosure"><summary>Collaboration</summary>
+<details class="store-disclosure" id="creators-disclosure"><summary>Collaborations</summary>
 <section class="band creators" aria-labelledby="creators-title" id="creators">
   <div class="band-head">
     <p class="mono">Creator Collective</p>
@@ -258,16 +264,15 @@
     <details><summary>Any monthly fees?</summary><p>None. Pay once and the files are yours.</p></details>
   </div>
   <div class="panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" tabindex="0">
-    <p class="contact-line">Email <a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a>, save <a href="nev-gonzalez.vcf">the contact card</a>, or share more in a <a href="project-inquiry.html">short</a> or <a href="client-intake.html">in-depth</a> intake form.</p>
+    <p class="contact-line">Email <a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a>, save <a href="tds-contact.vcf">the contact card</a>, or share more in a <a href="project-inquiry.html">short</a> or <a href="client-intake.html">in-depth</a> intake form.</p>
   </div>
 </section>
 
 <section class="band" aria-labelledby="site-title" id="website">
   <div class="sitepath">
     <div>
-      <p class="mono">The full Digital Side</p>
       <h2 id="site-title">Want the whole picture?</h2>
-      <p class="line">Products, tap pieces, answers and ways to reach us, all on the full website.</p>
+      <p class="line">Products, tap pieces and answers.</p>
     </div>
     <a class="buy" href="inside/">Visit the full website <span aria-hidden="true">→</span></a>
   </div>
@@ -293,10 +298,11 @@
   <p class="viewer-note mono" id="viewerNote"></p>
 </dialog>
 
-<footer><a href="index.html">← the digital side</a><a href="nev-gonzalez.vcf">Save contact</a><a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a></footer>
+<footer><a href="index.html">← the digital side</a><a href="tds-contact.vcf">Save contact</a><a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a></footer>
 
 <script src="referral.js?v=1"></script>
-<script src="storefront.js?v=4"></script>
+<script src="catalog.js?v=1"></script>
+<script src="storefront.js?v=5"></script>
 <script src="navigation-state.js"></script>
 </body>
 </html>
