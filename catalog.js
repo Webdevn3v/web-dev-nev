@@ -233,3 +233,15 @@ window.TDS_CATALOG = {
     }
   ]
 };
+
+/* PURCHASE HOLD (2026-12-22). A Buy button stays off while that product's download is known to be broken.
+   Held links are moved to `heldBuy` (kept, not deleted) so they can be switched back on by deleting the entry here.
+   Golden Hour card: Stripe after-payment address is http, not https (launch blocker 2).
+   Clearwater kit: Stripe has no after-payment address, so a buyer would never reach the download (blocker 1).
+   Release each one only after ChatGPT fixes the Stripe return page AND a $0 test order downloads. */
+window.TDS_CATALOG.hold = { 'golden-hour': ['card'], 'clearwater': ['kit'] };
+window.TDS_CATALOG.styles.forEach(function (s) {
+  var keys = window.TDS_CATALOG.hold[s.id] || [];
+  s.heldBuy = {};
+  keys.forEach(function (k) { s.heldBuy[k] = s.buy[k]; delete s.buy[k]; });
+});

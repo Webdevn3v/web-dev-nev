@@ -52,7 +52,7 @@ for (const s of styles) {
   if (s.added && Number.isNaN(Date.parse(s.added))) bad(`${s.id}: added must look like 2026-12-21`);
   shotsExist(s.shots, s.id);
   for (const key of KEYS) {
-    const url = s.buy?.[key];
+    const url = s.buy?.[key] ?? s.heldBuy?.[key];
     if (!/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(url || '')) bad(`${s.id}: ${key} has no valid Stripe link`);
     else if (links.has(url)) bad(`${s.id}: ${key} reuses the link from ${links.get(url)}`);
     else links.set(url, `${s.id} ${key}`);

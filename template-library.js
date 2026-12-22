@@ -49,7 +49,7 @@
       node.removeAttribute('href');
       node.setAttribute('aria-disabled', 'true');
     }
-    node.setAttribute('aria-label', 'Buy ' + product.name + ' in ' + style.name + ', $' + prices[product.key]);
+    node.setAttribute('aria-label', (okBuy(url) ? 'Buy ' : 'Not available yet: ') + product.name + ' in ' + style.name + ', $' + prices[product.key]);
     return node;
   }
 

@@ -533,3 +533,5 @@ footer a{min-width:44px}
 .tags span::before{margin-right:6px}
 .pick-wording{margin:8px 0 0;font-size:.95rem;color:var(--light);text-align:center}
 .pick-wording:empty{display:none}
+
+.ship-note{margin:4px 0 14px;max-width:60ch}
