@@ -1,5 +1,5 @@
 /* Mobilized Website: its own responsive layout (mobile stack, tablet 2-up, desktop split). Tokens match the live TDS brand. */
-:root{color-scheme:dark;--black:#080a0c;--ink:#0d1014;--line:rgba(255,255,255,.1);--accent:#a9b1a2;--white:#f4f4f1;--light:#c8c8cc;--muted:#8d8d96;--tone:#b9905d;
+:root{color-scheme:dark;--black:#080808;--ink:#14120F;--line:rgba(232,213,176,.2);--accent:#E8D5B0;--white:#FFF9F0;--light:#F5EBDD;--muted:rgba(232,213,176,.76);--tone:#C9A77E;
 --display:'Courier New',Courier,monospace;--heading:'Trebuchet MS','Segoe UI',Helvetica,sans-serif;--body:'Gill Sans','Gill Sans MT',Calibri,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:84px}
@@ -31,7 +31,7 @@ a{color:inherit}img{display:block;max-width:100%}h1,h2,h3,p,ul{margin:0}ul{list-
 .block{max-width:1240px;margin:auto;padding:56px 20px 0}
 .head h2{margin-top:8px;font:700 clamp(1.6rem,6vw,2.5rem)/1.05 var(--heading);letter-spacing:-.035em;color:var(--white)}
 .cards{display:grid;gap:12px;margin-top:24px}
-.card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.03)}
+.card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:22px;background:rgba(255,249,240,.03)}
 .card.feature{border-color:color-mix(in srgb,var(--tone) 55%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--tone) 12%,var(--ink)),var(--ink))}
 .card h3{font:700 1.25rem/1.1 var(--heading);letter-spacing:-.025em;color:var(--white)}
 .card .btn{margin-top:auto;align-self:flex-start}
@@ -63,3 +63,73 @@ a{color:inherit}img{display:block;max-width:100%}h1,h2,h3,p,ul{margin:0}ul{list-
   .faq{max-width:760px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Final storefront, 2026-12-21 ---------- */
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.brand::before{
+  content:"";
+  width:13px;
+  height:27px;
+  background:var(--white);
+  -webkit-mask:url("tds-mark.webp") center/contain no-repeat;
+  mask:url("tds-mark.webp") center/contain no-repeat;
+}
+/* phones: products and tap pieces sit two across instead of one long stack */
+@media(max-width:639px){
+  .intro{
+    padding-top:24px;
+  }
+  .block{
+    padding-top:40px;
+  }
+  .cards,
+  .cards.four{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:18px;
+  }
+  .card{
+    padding:14px;
+    border-radius:18px;
+  }
+  .card h3{
+    font-size:1.05rem;
+  }
+  .card>p:not(.price):not(.mono){
+    font-size:.92rem;
+    line-height:1.4;
+  }
+  .card .mono{
+    font-size:.58rem;
+    letter-spacing:.1em;
+  }
+  .card .price small{
+    display:block;
+    margin:2px 0 0;
+  }
+  .card .btn{
+    align-self:stretch;
+    padding:0 8px;
+    font-size:.84rem;
+    text-align:center;
+  }
+}
+@media(max-width:380px){
+  .top{
+    padding-inline:14px;
+    gap:8px;
+  }
+  .brand{
+    gap:7px;
+    font-size:.82rem;
+    letter-spacing:.02em;
+  }
+}
+
+/* the logo keeps its size; the tap area reaches 44px */
+.brand{position:relative}
+.brand::after{content:"";position:absolute;inset:-9px 0}
