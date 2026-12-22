@@ -207,6 +207,9 @@ nav.scrolled{
   gap:80px;align-items:center;
 }
 @media(max-width:768px){.about__grid{grid-template-columns:1fr;gap:48px}}
+.about__grid>*,.preplanning__inner>*{min-width:0}
+html{overflow-x:auto} body{overflow-x:clip} /* .reveal slide-in offsets must not widen the page */
+@media(max-width:768px){.about__grid [style*="display:flex;gap:40px"]{flex-wrap:wrap;gap:20px 32px!important}}
 .about__img{
   position:relative;
 }
