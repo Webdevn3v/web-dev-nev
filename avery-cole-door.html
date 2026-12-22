@@ -168,7 +168,7 @@ body.revealed .glint{animation:glintOnce 1.6s ease-in-out .5s 1 both}
 </div>
 <section class="stat-scroll" id="doorPaths" aria-label="Avery Cole Digital Door and property highlights">
   <span class="door-section-label">Digital Door</span>
-  <div class="stat-rotator" id="statRotator" aria-hidden="true"><i class="stat-mark">◆</i><strong class="stat-value" id="statValue">$40M+</strong><span class="stat-label" id="statLabel">Sold</span><i class="stat-mark">◆</i></div>
+  <div class="stat-rotator" id="statRotator" aria-hidden="true"><i class="stat-mark">◆</i><strong class="stat-value" id="statValue">Howard County</strong><span class="stat-label" id="statLabel">Local guidance</span><i class="stat-mark">◆</i></div>
 </section>
 <div class="actions-head"><span class="eyebrow">Where to next</span><h2>What can Avery help with?</h2></div>
 <section class="routes" id="routes">
@@ -233,7 +233,7 @@ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const statRotator=document.getElementById('statRotator');
 const statValue=document.getElementById('statValue');
 const statLabel=document.getElementById('statLabel');
-const statHighlights=[['$40M+','Sold'],['Top 1%','Howard County Agent'],['120+','Families Guided'],['2025','Rivermore Top Producer']];
+const statHighlights=[['Howard County','Local guidance'],['Buyers + Sellers','One agent, start to finish'],['Rivermore','Real Estate']];
 let statIndex=0;
 if(!reduceMotion){setInterval(()=>{
   statRotator.classList.add('changing');
