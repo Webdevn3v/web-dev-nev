@@ -1,1 +1,151 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soft Neutral | About Me</title><style>*{box-sizing:border-box}body{margin:0;background:#f9e9e8;color:#663d49;font:16px/1.5 system-ui,sans-serif}main{max-width:480px;margin:auto;padding:26px 20px}h1{font-size:clamp(42px,12vw,64px);line-height:1.05;margin:16px 0}h2{font-size:20px}small{letter-spacing:.1em;font-size:11px}details{border:1px solid currentColor;border-radius:12px;padding:12px;margin:10px 0}summary{cursor:pointer;font-weight:600}a{color:inherit}.cta{display:block;border:1px solid currentColor;border-radius:30px;padding:12px;text-align:center;text-decoration:none;margin-top:18px}footer{font-size:11px;margin-top:24px;opacity:.75}a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}.banner{height:110px;background:#dba9b5;border-radius:30px;display:grid;place-items:center;font-size:48px}.profile{text-align:center}.avatar{width:76px;height:76px;border:5px solid #f9e9e8;background:#fff;border-radius:50%;display:grid;place-items:center;margin:-35px auto 0}h1{font-size:32px}nav{display:flex;justify-content:space-around;background:#fff;border-radius:30px;padding:12px}section{padding:16px;background:#fff;border-radius:20px;margin-top:14px}</style></head><body><main><div class="banner">✳</div><div class="profile"><div class="avatar">YN</div><h1>Hey, I'm Your Name!</h1><p>Creator · Dreamer · Everyday inspiration</p></div><nav><a href="#about">About</a><a href="#favorites">Favorites</a><a href="#contact">Contact</a></nav><section id="about"><h2>My little corner</h2><p>Introduce yourself here.</p></section><details id="favorites"><summary>My current favorites ♡</summary><p>Share your favorite things.</p></details><a id="contact" class="cta" href="mailto:hello@example.com">Work with me</a><footer>Replace sample text and email with your own details before publishing.</footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About me</title>
+<style>
+:root{--bg:#f9e9e8;--text:#663d49;--accent:#dba9b5;--body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--body);overflow-wrap:anywhere}
+main{max-width:480px;margin:auto;padding:26px 20px 34px}h1{font-size:clamp(42px,12vw,64px);line-height:1.05;margin:16px 0}h2{font-size:20px;margin:0 0 8px}p{margin:0 0 12px}
+.kick{display:block;letter-spacing:.1em;font-size:12px;text-transform:uppercase}[hidden]{display:none!important}
+details{border:1px solid currentColor;border-radius:12px;padding:0 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font-weight:400;font-size:20px;line-height:1}details[open] summary:after{content:"\2212"}
+.body{padding:2px 0 10px}.body p:last-child{margin-bottom:0}.num{display:none}a{color:inherit;text-underline-offset:3px}
+.cta{display:flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:30px;padding:12px;min-height:48px;text-align:center;text-decoration:none;margin-top:18px;font-weight:600}
+#links{display:grid;gap:8px;margin-top:14px}#links a{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:8px 14px;border-radius:12px;text-decoration:none;background:color-mix(in srgb,currentColor 9%,transparent)}#links a:after{content:"\2197"}
+#social{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:18px}#social a{min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
+footer{font-size:13px;margin-top:22px}footer a{min-height:44px;display:inline-flex;align-items:center}
+a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}@media(max-width:350px){#sections{grid-template-columns:minmax(0,1fr)!important}}#photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+@media(prefers-reduced-motion:no-preference){a,summary{transition:opacity .2s}a:hover,summary:hover{opacity:.75}}
+.banner{height:128px;background:var(--accent);border-radius:30px;display:grid;place-items:start center;padding-top:16px;line-height:1;font-size:40px;color:var(--text)}.id{text-align:center}#photo{width:108px;height:108px;border:5px solid var(--bg);background:#fff;border-radius:50%;display:grid;place-items:center;margin:-54px auto 0;overflow:hidden;font-size:28px;position:relative}h1{font-size:32px;margin:12px 0 8px}.jump{display:flex;flex-wrap:wrap;justify-content:space-around;background:#fff;border-radius:30px;margin:16px 0 0}.jump a{min-height:46px;display:flex;align-items:center;padding:0 8px}#aboutbox{padding:18px;background:#fff;border-radius:20px;margin-top:14px}#about p:last-child{margin:0}.cta{background:var(--text);color:var(--bg);border-color:var(--text)}#links a{background:#fff;border-radius:30px;padding-inline:20px}#social{justify-content:center}footer{text-align:center}
+@media(min-width:900px){main{max-width:1080px;padding:44px 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start}.banner{height:260px;padding-top:60px;font-size:64px}#photo{width:160px;height:160px;margin-top:-80px}h1{font-size:44px}#aboutbox{margin-top:0;padding:28px}}
+</style>
+</head>
+<body>
+<main><div class="id"><div class="banner" aria-hidden="true">✳</div><div id="photo"></div><h1>Hey, I'm <span data-t="name"></span>!</h1><p data-t="title"></p><nav class="jump" aria-label="On this page"><a href="#aboutbox">About</a><a href="#sections">Favorites</a><a href="#cta">Contact</a></nav></div><div class="more"><section id="aboutbox"><h2 data-t="aboutHeading"></h2><div id="about"></div></section><div id="sections"></div><div id="links"></div><a id="cta" class="cta" href="#"></a><nav id="social" aria-label="Social and email"></nav><footer id="credit"><a href="https://thedigitalside.org/" target="_blank" rel="noopener">Free template by The Digital Side</a></footer></div></main>
+<script>
+/* YOUR SETTINGS. This is the only file you edit.
+   Change the words between the "quotes". Keep the quotes and the commas. */
+window.SETTINGS = {
+
+  // Your name
+  name: "June Okafor",
+  // One line about you
+  title: "Candle maker · Slow mornings · Good playlists",
+
+  // Your photo. Put it in the images folder and type its file name here, like "me.jpg".
+  // Use "" for no photo, and your initials show instead.
+  photo: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgOTAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjkwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9IiNkYmE5YjUiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI0MzAiIHI9IjMzMCIgZmlsbD0iI2YzY2ZkMyIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjE3MCIgcj0iMTEwIiBmaWxsPSIjMjMxNTE5Ii8+PGNpcmNsZSBjeD0iMjkwIiBjeT0iMjE1IiByPSI4MCIgZmlsbD0iIzIzMTUxOSIvPjxjaXJjbGUgY3g9IjUxMCIgY3k9IjIxNSIgcj0iODAiIGZpbGw9IiMyMzE1MTkiLz48Y2lyY2xlIGN4PSIyNDUiIGN5PSIzMTAiIHI9IjY2IiBmaWxsPSIjMjMxNTE5Ii8+PGNpcmNsZSBjeD0iNTU1IiBjeT0iMzEwIiByPSI2NiIgZmlsbD0iIzIzMTUxOSIvPjxjaXJjbGUgY3g9IjIzNSIgY3k9IjQwNSIgcj0iNTgiIGZpbGw9IiMyMzE1MTkiLz48Y2lyY2xlIGN4PSI1NjUiIGN5PSI0MDUiIHI9IjU4IiBmaWxsPSIjMjMxNTE5Ii8+PHBhdGggZD0iTTEyMCA5MDBjMC0yMjAgMTIwLTMyMCAyODAtMzIwczI4MCAxMDAgMjgwIDMyMHoiIGZpbGw9IiNmZmY0ZWUiLz48cGF0aCBkPSJNMzMwIDU4NXE3MCA5MCAxNDAgMGwtMTUtMjBoLTExMHoiIGZpbGw9IiM2ZjQ1MzQiLz48cGF0aCBkPSJNMzQ1IDQ3MGgxMTB2MTMwSDM0NXoiIGZpbGw9IiM2ZjQ1MzQiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMzYwIiByeD0iMTE4IiByeT0iMTUwIiBmaWxsPSIjNmY0NTM0Ii8+PHBhdGggZD0iTTI4MiAzMzBjMTAtOTAgNjAtMTMwIDExOC0xMzBzMTA4IDQwIDExOCAxMzBjLTUwLTcwLTkwLTcwLTEyMC03NC00MCA2LTgwIDE2LTExNiA3NHoiIGZpbGw9IiMyMzE1MTkiLz48ZyBzdHJva2U9IiMyYTFjMTciIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj48cGF0aCBkPSJNMzM2IDM2MnExNi0xNCAzMiAwTTQzMiAzNjJxMTYtMTQgMzIgMCIvPjxwYXRoIGQ9Ik0zNjIgNDQwcTM4IDMwIDc2IDAiLz48L2c+PC9zdmc+",
+  // Describe the photo for people who cannot see it
+  photoDescription: "Illustrated portrait of June Okafor",
+  // Heading above your introduction
+  aboutHeading: "My little corner",
+
+  // Your introduction. One line of quotes per paragraph.
+  about: [
+    "I pour soy candles in small batches at my kitchen table.",
+    "This is where I keep my latest scents, the things I'm into and the easiest way to reach me."
+  ],
+
+  // Tap-to-open sections. Copy a line to add one, delete a line to remove one.
+  // For a list, use [ "Bold words.", "the rest of the line" ].
+  sections: [
+    { title: "My current favorites ♡", text: ["Fig and black tea. Rain sounds. Anything with a wooden lid."] },
+    { title: "What I do", text: [["Candles.", "Small batches, poured monthly."], ["Custom scents.", "For gifts and events."], ["Workshops.", "Pour your own, take it home."]] }
+  ],
+
+  // Up to 5 buttons: what it says, then where it goes. Use [] for none.
+  links: [
+    ["Shop this month's scents", "https://example.com/shop"],
+    ["My candle playlist", "https://example.com/playlist"]
+  ],
+
+  // Main button. It opens an email to you, or buttonLink if you fill that in.
+  buttonText: "Work with me",
+  // Optional web address for the main button
+  buttonLink: "",
+
+  // Your email and socials. Use "" to hide any of them.
+  email: "hello@example.com",
+  // Just your username
+  instagram: "",
+  // Just your username
+  tiktok: "",
+  // Just the last part of your profile address
+  linkedin: "",
+
+  // Colors. Use 6-digit color codes. Keep text dark on light, or light on dark.
+  colors: { bg: "#f9e9e8", text: "#663d49", accent: "#dba9b5" },
+
+  // Change to false to hide the small line at the bottom
+  showCredit: true
+};
+</script>
+<script>
+/* Shared page builder. You do not need to edit anything here: edit settings.js. */
+var S = window.SETTINGS || null;
+function $(q){ return document.querySelector(q); }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function clean(v){ return String(v == null ? '' : v).trim(); }
+/* Only ordinary web, email and phone links are allowed. */
+function link(u){ u = clean(u); if (!u) return ''; if (/^(https?:|mailto:|tel:)/i.test(u)) return u; if (/^[^\s\/@]+@[^\s\/@]+\.[^\s\/@]+$/.test(u)) return 'mailto:' + u; if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return ''; return /^[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/|$|[?#])/i.test(u) && !/^[\w-]+\.html?($|[?#])/i.test(u) ? 'https://' + u : u; }
+/* A bare file name is looked for in the images folder. */
+function pic(v){ v = clean(v); return v && !/[\/:]/.test(v) ? 'images/' + v : v; }
+function social(kind, v){ v = clean(v); if (!v) return ''; if (/^https?:/i.test(v)) return v; if (/\.com\//i.test(v)) return 'https://' + v; v = v.replace(/^@/, ''); return { instagram: 'https://www.instagram.com/' + v, tiktok: 'https://www.tiktok.com/@' + v, linkedin: 'https://www.linkedin.com/in/' + v }[kind]; }
+function lum(h){ var m = /^#?([0-9a-f]{6})$/i.exec(clean(h)); if (!m) return null; var n = parseInt(m[1], 16); return [n >> 16, n >> 8 & 255, n & 255].map(function(c){ c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }).reduce(function(a, c, i){ return a + c * [.2126, .7152, .0722][i]; }, 0); }
+function colors(){ var c = S.colors || {}, r = document.documentElement.style; ['bg', 'text', 'accent'].forEach(function(k){ if (lum(c[k]) != null) r.setProperty('--' + k, c[k]); }); var a = lum(c.accent); if (a != null) r.setProperty('--on-accent', 1.05 / (a + .05) >= 3.9 ? '#fff' : '#111'); }
+function fill(){ document.querySelectorAll('[data-t]').forEach(function(e){ var v = clean(S[e.dataset.t]); if (v) e.textContent = v; else e.hidden = true; }); }
+function initials(n){ return clean(n).split(/\s+/).map(function(w){ return w[0] || ''; }).join('').slice(0, 2).toUpperCase(); }
+function socials(box){ var list = [['Instagram', social('instagram', S.instagram)], ['TikTok', social('tiktok', S.tiktok)], ['LinkedIn', social('linkedin', S.linkedin)], [clean(S.email), clean(S.email) ? 'mailto:' + clean(S.email) : '']]; list.forEach(function(p){ if (!p[1]) return; var a = el('a', '', p[0]); a.href = p[1]; if (/^https/.test(p[1])) { a.target = '_blank'; a.rel = 'noopener'; } box.appendChild(a); }); box.hidden = !box.children.length; }
+function missing(){ document.body.textContent = 'Your settings file could not be read. Keep settings.js in the same folder as this page, and check for a missing quote or comma.'; document.body.style.padding = '24px'; }
+/* Shrinks a heading just enough that no word is cut in the middle. */
+function fit(h){
+  if (!h) return;
+  function go(){
+    h.style.fontSize = '';
+    var room = h.clientWidth, st = getComputedStyle(h), size = parseFloat(st.fontSize), m = el('span'), wide = 0;
+    m.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0;font:' + st.font + ';letter-spacing:' + st.letterSpacing + ';text-transform:' + st.textTransform;
+    document.body.appendChild(m);
+    Array.prototype.map.call(h.childNodes, function(n){ return n.textContent; }).join(' ').split(/\s+/).forEach(function(w){ m.textContent = w + (h.hasAttribute('data-dot') ? '.' : ''); wide = Math.max(wide, m.getBoundingClientRect().width); });
+    m.remove();
+    if (wide > room && room > 0) h.style.fontSize = Math.max(18, Math.floor(size * room / wide * .98)) + 'px';
+  }
+  go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+  var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(go, 80); });
+}
+(function(){
+  if (!S) { missing(); return; }
+  if (!clean(S.name)) S.name = 'Your name';
+  colors(); fill();
+  document.title = clean(S.name) + (clean(S.title) ? ' | ' + clean(S.title) : '');
+  var big = $('[data-name-stack]');
+  if (big) { big.textContent = ''; clean(S.name).split(/\s+/).forEach(function(w, i, all){ var s = el('span', '', w + (i === all.length - 1 ? '.' : '')); big.appendChild(s); big.appendChild(document.createTextNode(' ')); }); }
+  var ph = $('#photo');
+  if (clean(S.photo)) { var im = el('img'); im.src = pic(S.photo); im.alt = clean(S.photoDescription); im.onerror = function(){ ph.textContent = initials(S.name); }; ph.appendChild(im); }
+  else if (ph.dataset.empty === 'hide') ph.hidden = true;
+  else ph.textContent = initials(S.name);
+  (S.about || []).forEach(function(p){ if (clean(p)) $('#about').appendChild(el('p', '', p)); });
+  if (!$('#about').children.length) $('#aboutbox').hidden = true;
+  var n = +($('#sections').dataset.start || 1);
+  (S.sections || []).forEach(function(s){
+    if (!s || !clean(s.title)) return;
+    var d = el('details'), h = el('summary'), num = (n < 10 ? '0' : '') + n; n++;
+    h.appendChild(el('span', 'num', num)); h.appendChild(el('span', 'ttl', s.title)); d.appendChild(h);
+    var b = el('div', 'body');
+    (Array.isArray(s.text) ? s.text : [s.text]).forEach(function(t){
+      if (Array.isArray(t)) { var p = el('p'); p.appendChild(el('strong', '', t[0])); p.appendChild(document.createTextNode(' ' + clean(t[1]))); b.appendChild(p); }
+      else if (clean(t)) b.appendChild(el('p', '', t));
+    });
+    d.appendChild(b); $('#sections').appendChild(d);
+  });
+  (S.links || []).slice(0, 5).forEach(function(l){ var u = l && link(l[1]); if (!u || !clean(l[0])) return; var a = el('a', '', l[0]); a.href = u; if (/^https/.test(u)) { a.target = '_blank'; a.rel = 'noopener'; } $('#links').appendChild(a); });
+  $('#links').hidden = !$('#links').children.length;
+  var cta = $('#cta'), mail = clean(S.email);
+  if (clean(S.buttonText) && (clean(S.buttonLink) || mail)) { cta.textContent = S.buttonText; cta.href = link(S.buttonLink) || 'mailto:' + mail; } else cta.hidden = true;
+  socials($('#social'));
+  $('#credit').hidden = S.showCredit === false;
+  fit($('h1'));
+})();
+</script>
+<script src="../demo-label.js?v=1" defer></script></body>
+</html>
