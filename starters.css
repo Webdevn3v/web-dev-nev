@@ -20,3 +20,18 @@
 .book ul{padding-left:20px;color:#F5EBDD}
 @media(min-width:760px){.book{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px;align-items:start}}
 @media(min-width:1000px){.pick{flex-basis:300px}}
+
+/* free download */
+dialog.get{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:26px 24px 24px;border:1px solid var(--flan);border-radius:26px;background:#14120F;color:#F5EBDD;box-shadow:0 30px 80px #000}
+dialog.get::backdrop{background:rgba(8,8,8,.78)}
+.get h2{margin:0 48px 12px 0;font-size:1.6rem;color:#FFF9F0}
+.get p{margin:0 0 14px;color:#F5EBDD}
+.get .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:1px solid rgba(232,213,176,.4);border-radius:50%;background:none;color:#FFF9F0;font-size:1rem;cursor:pointer}
+.get .lab{display:block;margin-bottom:6px;font-weight:700;color:#FFF9F0}
+.get input[type=email]{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--flan);border-radius:14px;background:#080808;color:#FFF9F0;font:1rem/1.2 inherit;font-size:16px}
+.get .tick{display:flex;gap:12px;align-items:flex-start;margin:14px 0;padding:6px 0;cursor:pointer}
+.get .tick input{flex:none;width:24px;height:24px;margin:0;accent-color:#C9A77E}
+.get .button{width:100%;min-height:50px;justify-content:center;border:0;font-size:1rem;cursor:pointer}
+.get .msg{min-height:1.4em;margin:0 0 6px;color:#E8D5B0}
+.get .small{margin:14px 0 0;font-size:.92rem}
+.get [hidden]{display:none}

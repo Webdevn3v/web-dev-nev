@@ -1,14 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-GGMNTLZZ06"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-GGMNTLZZ06');
-</script>
+<script src="analytics.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Project Inquiry — The Digital Side</title>
@@ -54,6 +47,7 @@ button:hover{transform:translateY(-2px)}
   <div class="field"><label for="interest">What are you interested in?</label><div class="interest-picker"><select id="interest"><option value="Not sure yet" data-price="">Not sure yet</option><option value="Bag Charm" data-price="$35">Bag Charm</option><option value="Signature Tap Keychain" data-price="$45">Signature Tap Keychain</option><option value="Signature Tap Bracelet" data-price="$65">Signature Tap Bracelet</option><option value="Signature Duo" data-price="$85">Signature Duo</option><option value="Digital Business Card" data-price="$100">Digital Business Card</option><option value="Digital Door" data-price="From $250">Digital Door</option><option value="Mobilized Website" data-price="From $300">Mobilized Website</option><option value="Connect the Dots" data-price="Kit $199">Connect the Dots</option><option value="Set of Keys" data-price="Custom quote">Set of Keys</option><option value="Custom Tap Product" data-price="Custom quote">Custom Tap Product</option><option value="Team project" data-price="Custom quote">Team project</option></select><output id="interestPrice" for="interest" aria-live="polite"></output></div></div>
   <div class="field"><label for="message">What would you like help with?</label><textarea id="message" required placeholder="Tell us about your business, your idea, or what you would like to improve."></textarea></div>
   <button type="submit" id="sendBtn">Send inquiry</button>
+  <p style="margin:14px 0 0;font-size:.9rem">We use this to answer you. <a href="privacy.html">Privacy</a></p>
 </form><p id="sendError" role="alert" hidden>That did not go through. Your details are still here. <a id="emailFallback" href="mailto:handled@thedigitalside.org">Send by email instead →</a></p>
 <div class="success" id="success"><div class="success-mark">✓</div><h2>Thanks—it’s sent.</h2><p>Your request is in. You’ll hear back soon.</p></div>
 <a class="full" href="https://thedigitalside.org/client-intake.html">Ready to share more? <span>Share project details</span></a>

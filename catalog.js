@@ -234,14 +234,13 @@ window.TDS_CATALOG = {
   ]
 };
 
-/* PURCHASE HOLD (2026-12-22). A Buy button stays off while that product's download is known to be broken.
-   Held links are moved to `heldBuy` (kept, not deleted) so they can be switched back on by deleting the entry here.
-   Golden Hour card: Stripe after-payment address is http, not https (launch blocker 2).
-   Clearwater kit: Stripe has no after-payment address, so a buyer would never reach the download (blocker 1).
-   Release each one only after ChatGPT fixes the Stripe return page AND a $0 test order downloads. */
-/* copper-line: held 2026-12-22 because the uploaded downloads have links to missing pages.
-   Remove that entry once the four corrected zips are in storage and one test order has downloaded. */
-window.TDS_CATALOG.hold = { 'golden-hour': ['card'], 'clearwater': ['kit'], 'copper-line': ['card', 'door', 'website', 'kit'] };
+/* PURCHASE HOLD (updated 2026-12-22, evening). A Buy button stays off until that product's delivery is proven.
+   Held links are moved to `heldBuy` (kept, not deleted). Delete the entry here to switch one back on.
+   Golden Hour card: RELEASED. Stripe now returns buyers over https and a $0 order opened its download.
+   Clearwater kit: Stripe's return page is now right. Waiting on one $0 test order.
+   Copper Line (all four): corrected files are in storage and checked. Waiting on one $0 test order.
+   $0 orders need promotion codes switched on for those links in Stripe. */
+window.TDS_CATALOG.hold = { 'clearwater': ['kit'], 'copper-line': ['card', 'door', 'website', 'kit'] };
 window.TDS_CATALOG.styles.forEach(function (s) {
   var keys = window.TDS_CATALOG.hold[s.id] || [];
   s.heldBuy = {};
