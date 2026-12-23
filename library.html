@@ -15,7 +15,8 @@
 <title>Template Library | The Digital Side</title>
 <link rel="canonical" href="https://thedigitalside.org/library.html">
 <link rel="stylesheet" href="storefront.css?v=12">
-<link rel="stylesheet" href="template-library.css?v=3">
+<link rel="stylesheet" href="template-library.css?v=4">
+<link rel="stylesheet" href="depth.css?v=1">
 </head>
 <body class="library">
 <header class="bar">
@@ -76,15 +77,15 @@
     </div>
   </section>
 
-  <details class="store-disclosure more-library" id="more">
-    <summary>More from the library</summary>
+  <section class="starts" id="more" aria-labelledby="starts-title">
+    <h2 id="starts-title">Start small</h2>
     <ul>
-      <li><a href="about-me.html"><b>About Me Templates</b><span>Free · Preview</span></a></li>
-      <li><a href="request-forms.html"><b>Request Form Templates</b><span>$2 · Coming soon</span></a></li>
-      <li><a href="founders-library.html"><b>The Founder’s Library</b><span>Coming soon</span></a></li>
-      <li><a href="business-portfolios.html"><b>Digital Business Portfolios</b><span>Coming soon</span></a></li>
+      <li><a class="start about" data-name="About Me" href="about-me.html"><span class="deck" aria-hidden="true"><img src="starters/about-me-soft-neutral.webp" alt="" loading="lazy" width="560" height="1120"><img src="starters/about-me-nocturne.webp" alt="" loading="lazy" width="560" height="1120"><img src="starters/about-me-classic.webp" alt="" loading="lazy" width="560" height="1120"></span><span><span class="cost">Free</span><b>About Me pages</b><span>Five one-page introductions. Preview all five; downloads open soon.</span></span></a></li>
+      <li><a class="start forms" data-name="Request Forms" href="request-forms.html"><span class="deck" aria-hidden="true"><img src="starters/request-form-bold-block.webp" alt="" loading="lazy" width="560" height="1120"><img src="starters/request-form-garden.webp" alt="" loading="lazy" width="560" height="1120"><img src="starters/request-form-soft-studio.webp" alt="" loading="lazy" width="560" height="1120"></span><span><span class="cost">$2 each</span><b>Request Forms</b><span>Five pages that ask the right questions. Try them now; checkout opens soon.</span></span></a></li>
+      <li><a class="start books" data-name="Founder's Library" href="founders-library.html"><span class="deck" aria-hidden="true"><img src="starters/fl-002.webp" alt="" loading="lazy" width="720" height="932"><img src="starters/fl-005.webp" alt="" loading="lazy" width="720" height="932"><img src="starters/fl-001.webp" alt="" loading="lazy" width="720" height="932"></span><span><span class="cost">From $9</span><b>Founder’s Library</b><span>Five practical guides. Look inside each one; checkout opens soon.</span></span></a></li>
     </ul>
-  </details>
+    <p class="helpline"><a href="help.html">Help and guides</a></p>
+  </section>
 
   <noscript>
     <p class="none">The library needs JavaScript to load. Email <a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a> and ask for the template you want.</p>
@@ -109,5 +110,6 @@
 <script src="referral.js?v=1"></script>
 <script src="catalog.js?v=1"></script>
 <script src="template-library.js?v=2"></script>
+<script src="depth.js?v=1"></script>
 </body>
 </html>

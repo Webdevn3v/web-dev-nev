@@ -1,0 +1,114 @@
+/* Depth layer. Loads last on the store pages. Adds light, shadow and touch
+   feedback to the approved layout. No layout, wording or color-role changes.
+   Remove this one file to go back to the flat look. */
+:root{
+  --lit:inset 0 1px 0 rgba(255,249,240,.1);
+  --lift-1:0 1px 2px rgba(0,0,0,.6),0 10px 24px -14px rgba(0,0,0,.9);
+  --lift-2:0 2px 4px rgba(0,0,0,.55),0 26px 44px -20px #000;
+  --spring:cubic-bezier(.2,.8,.2,1);
+}
+/* surfaces */
+.tiles a,.style-card,.item,.store-disclosure>summary,.kit,.sitepath{
+  background-color:#0D0B09;
+  background-image:linear-gradient(180deg,rgba(255,249,240,.065),rgba(255,249,240,.012) 42%);
+  box-shadow:var(--lit),var(--lift-1);
+}
+.kit{background-image:radial-gradient(120% 120% at 0 0,rgba(201,167,126,.2),transparent 65%)}
+.sitepath{background-image:linear-gradient(160deg,rgba(201,167,126,.2),rgba(20,18,15,0) 70%)}
+.shot,.item .drop-photo{box-shadow:0 0 0 1px rgba(255,249,240,.05),0 14px 22px -16px #000}
+/* each product keeps one quiet color of its own */
+.tiles li:nth-child(1){--cat:#C9A77E}
+.tiles li:nth-child(2){--cat:#E8D5B0}
+.tiles li:nth-child(3){--cat:#F5EBDD}
+.tiles li:nth-child(4){--cat:#FFF9F0}
+.tiles a::after{
+  content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:2px;border-radius:2px;
+  background:var(--cat);opacity:.75;transition:left .35s var(--spring),right .35s var(--spring);
+}
+/* buttons that press */
+.buy,.arrow,.chip,.hero .pick .peek,.kit .row .peek,.button,.library-entry{
+  transition:transform .16s var(--spring),box-shadow .2s,background .25s,border-color .25s;
+}
+.buy:not(.ghost):not([aria-disabled=true]){
+  background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(201,167,126,.16));
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(201,167,126,.5),0 8px 16px -8px rgba(0,0,0,.9);
+}
+.library-entry{
+  background-image:linear-gradient(180deg,rgba(255,249,240,.28),rgba(8,8,8,.07));
+  box-shadow:inset 0 1px 0 rgba(255,249,240,.6),inset 0 -2px 0 rgba(8,8,8,.18),var(--lift-1);
+}
+.arrow,.chip{box-shadow:var(--lit)}
+.chip[aria-pressed=true]{box-shadow:var(--lit),0 0 0 3px rgba(201,167,126,.12)}
+.buy:active,.arrow:active,.chip:active,.hero .pick .peek:active,.kit .row .peek:active,.library-entry:active,.button:active{
+  transform:translateY(1px) scale(.975);
+}
+/* phones stand on something */
+.hero .stage::after{
+  content:"";position:absolute;left:50%;bottom:-2px;width:min(72%,560px);height:26px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(201,167,126,.26),transparent);pointer-events:none;
+}
+.phone .screen::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.13),transparent 26%);
+}
+/* what is inside, before you open it */
+.sum-peek{display:flex;align-items:center;margin-left:auto;padding-right:14px;color:var(--muted);font:400 .88rem var(--body)}
+.sum-peek img{width:32px;height:32px;margin-left:-10px;border-radius:50%;object-fit:cover;border:2px solid #14120F;box-shadow:0 4px 8px -3px #000}
+.sum-peek span{margin-left:10px}
+/* the smaller collections, always in view */
+.starts{margin-top:34px}
+.starts>h2{margin:0 0 14px;color:var(--white);font:700 1.35rem/1.1 var(--heading);letter-spacing:-.03em;text-align:center}
+.starts ul{display:grid;gap:12px}
+.start{
+  position:relative;display:grid;grid-template-columns:128px 1fr;align-items:center;gap:16px;min-height:148px;height:100%;
+  padding:14px 18px 14px 14px;border-radius:22px;overflow:hidden;color:#080808;text-decoration:none;
+  background-color:var(--sheet);background-image:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 45%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),var(--lift-2);
+}
+.start.about{--sheet:#F5EBDD}.start.forms{--sheet:#E8D5B0}.start.books{--sheet:#C9A77E}
+.start .deck{position:relative;height:122px}
+.start .deck img{
+  position:absolute;top:50%;left:50%;width:58px;height:auto;border-radius:9px;
+  box-shadow:0 8px 14px -6px rgba(8,8,8,.55),0 0 0 1px rgba(8,8,8,.12);
+  transform:translate(-50%,-50%) rotate(var(--r,0deg)) translateX(var(--x,0));transition:transform .45s var(--spring);
+}
+.start.books .deck img{width:70px;border-radius:6px}
+.start .deck img:nth-child(1){--r:-9deg;--x:-32px}
+.start .deck img:nth-child(2){--r:9deg;--x:32px}
+.start b{display:block;font:700 1.15rem/1.12 var(--heading);letter-spacing:-.025em}
+.start span span{display:block;margin-top:4px;font-size:.95rem;line-height:1.35}
+.start .cost{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:999px;background:#080808;color:#FFF9F0;font:700 .78rem/1.2 var(--heading)}
+.start:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.helpline{margin-top:16px;text-align:center}
+.helpline a{display:inline-flex;align-items:center;min-height:44px;color:var(--light)}
+@media(min-width:760px){
+  .starts{margin-top:52px}
+  .starts ul{grid-template-columns:repeat(3,1fr);gap:16px}
+  .start{grid-template-columns:1fr;align-content:start;padding:20px 22px 24px}
+  .start .deck{height:176px}
+  .start .deck img{width:84px}
+  .start.books .deck img{width:104px}
+  .start .deck img:nth-child(1){--x:-54px}.start .deck img:nth-child(2){--x:54px}
+}
+/* starter and book pages */
+.pick img,.book>img{box-shadow:var(--lift-2)}
+.button.solid:not([aria-disabled=true]){box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 16px -8px #000}
+.pages img{box-shadow:0 10px 18px -10px #000;transition:transform .3s var(--spring)}
+/* movement only where there is a real pointer and the visitor allows it */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .tiles a,.style-card,.start,.book>img{
+    transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));
+    transition:transform .3s var(--spring),box-shadow .3s,border-color .2s;
+  }
+  .tiles a:hover,.style-card:hover,.start:hover{--ty:-4px;box-shadow:var(--lit),var(--lift-2)}
+  .tiles a:hover::after{left:8%;right:8%}
+  .start:hover .deck img:nth-child(1){--r:-14deg;--x:-40px}
+  .start:hover .deck img:nth-child(2){--r:14deg;--x:40px}
+  /* the picture scrolls the way the real page does */
+  .style-link .shot img.website,.style-link .shot img.card{transition:object-position 2.4s cubic-bezier(.45,0,.3,1)}
+  .style-link:hover .shot:not(.fan) img.website,.style-link:hover .shot:not(.fan) img.card{object-position:bottom}
+  .pages a:hover img{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .start .deck img,.pages img,.tiles a::after{transition:none}
+}

@@ -47,7 +47,8 @@ h1{font:400 clamp(1.9rem,7vw,2.5rem)/1.1 var(--heading);margin:16px 0 10px;lette
   <div id="ready" hidden>
     <ul class="products" id="products"></ul>
     <div class="downloads" id="downloads"></div>
-    <p class="next">Unzip the folder and open <strong>START-HERE.html</strong>. It walks you through adding your details and putting your page online.</p>
+    <p class="next" id="next">Unzip the folder and open <strong>START-HERE.html</strong>. It walks you through adding your details and putting your page online.</p>
+    <p class="next"><a href="help.html">See the step-by-step guide</a></p>
     <p class="note">Your download link works for 30 days. Bookmark this page to come back to it. <span id="receipt"></span></p>
   </div>
 
@@ -76,6 +77,8 @@ h1{font:400 clamp(1.9rem,7vw,2.5rem)/1.1 var(--heading);margin:16px 0 10px;lette
         if(!res.ok){
           // Stripe can take a few seconds to mark a brand-new payment as paid.
           if(res.status===402&&tries<4){tries++;setTimeout(load,2500);return;}
+          // Paid, but nothing to download: a tap piece.
+          if(res.body&&res.body.error==='no_downloads'){show('Payment confirmed','Thank you. Your order is in.','This order has no download. If you bought a tap piece, we’ll program it with the link you gave and get it ready to ship.');$('help').hidden=false;return;}
           fail(res.body&&res.body.message);return;
         }
         var b=res.body;
@@ -85,6 +88,7 @@ h1{font:400 clamp(1.9rem,7vw,2.5rem)/1.1 var(--heading);margin:16px 0 10px;lette
           var a=document.createElement('a');a.className='dl';a.href=f.url;a.setAttribute('download',f.name);
           var s=document.createElement('span');s.textContent=f.name;a.appendChild(s);$('downloads').appendChild(a);
         });
+        if(b.files.length&&b.files.every(function(f){return /^founders-library-/.test(f.name);}))$('next').textContent='Unzip the folder and open the PDF. The web version has copy buttons, and there is nothing to set up.';
         if(b.email)$('receipt').textContent='Your receipt went to '+b.email+'.';
         $('ready').hidden=false;
       })
