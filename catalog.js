@@ -239,7 +239,9 @@ window.TDS_CATALOG = {
    Golden Hour card: Stripe after-payment address is http, not https (launch blocker 2).
    Clearwater kit: Stripe has no after-payment address, so a buyer would never reach the download (blocker 1).
    Release each one only after ChatGPT fixes the Stripe return page AND a $0 test order downloads. */
-window.TDS_CATALOG.hold = { 'golden-hour': ['card'], 'clearwater': ['kit'] };
+/* copper-line: held 2026-12-22 because the uploaded downloads have links to missing pages.
+   Remove that entry once the four corrected zips are in storage and one test order has downloaded. */
+window.TDS_CATALOG.hold = { 'golden-hour': ['card'], 'clearwater': ['kit'], 'copper-line': ['card', 'door', 'website', 'kit'] };
 window.TDS_CATALOG.styles.forEach(function (s) {
   var keys = window.TDS_CATALOG.hold[s.id] || [];
   s.heldBuy = {};
