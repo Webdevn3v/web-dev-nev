@@ -1,6 +1,4 @@
 /* One page for every screen: folded on a phone, laid open on a computer. */
-.promise{margin:6px 0 0;text-align:center;font:500 clamp(1.05rem,4.4vw,1.5rem)/1.2 var(--heading);letter-spacing:-.02em;color:var(--accent)}
-.promise b{color:var(--white);font-weight:700}
 
 /* the journey: one phone, four moments */
 .journey{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:16px!important;overflow:hidden}
@@ -9,7 +7,7 @@
 .flip{position:relative;width:142px;aspect-ratio:1/2;transform-style:preserve-3d;transform:rotateY(var(--spin,-16deg)) rotateX(3deg);transition:transform .85s cubic-bezier(.2,.8,.2,1)}
 .face{position:absolute;inset:0;border-radius:20px;overflow:hidden;border:4px solid #0D0B09;background:#0b0a09;box-shadow:0 26px 34px -10px #000,0 0 0 1px rgba(232,213,176,.35);opacity:0;transition:opacity .3s .16s}
 .face img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.face.lock{display:grid;place-items:center}.face.lock img{width:38%;height:auto;object-fit:contain;opacity:.85}
+.face.lock{display:grid;place-items:center}.face.lock img{width:62%;height:auto;object-fit:contain}
 .journey[data-step=tap] .face:nth-child(1),.journey[data-step=card] .face:nth-child(2),.journey[data-step=door] .face:nth-child(3),.journey[data-step=website] .face:nth-child(4){opacity:1}
 .piece3{position:absolute;z-index:3;left:50%;bottom:26px;width:118px;height:118px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 18px 30px -8px #000;transform:translate(-150%,60px) rotate(-14deg);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .piece3 img{width:100%;height:100%;object-fit:contain}
@@ -31,7 +29,6 @@
 .qa{scroll-margin-top:20px}
 
 @media(min-width:860px){
-  .promise{margin-top:2px;font-size:1.7rem}
   .journey{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;gap:44px!important;align-items:center;padding:22px!important}
   .jstage{height:500px}.flip{width:216px}.face{border-radius:30px;border-width:6px}
   .piece3{width:176px;height:176px}.wave i{left:calc(50% - 78px);bottom:92px;width:78px;height:78px}
@@ -51,13 +48,3 @@
 .contact-btn{justify-self:center;display:grid;place-items:center;min-height:58px;padding:0 34px;font-size:1.08rem;scroll-margin-top:40px}
 @media(max-width:599px){.contact-btn{justify-self:stretch}}
 
-/* logo in the middle, two links on each side */
-.bar{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding-top:16px!important}
-.brand.logo{grid-column:2;display:block;padding:0;line-height:0}
-.brand.logo::before{display:none!important}
-.brand.logo img{display:block;width:auto;height:64px}
-.jump{gap:34px;font:600 1rem var(--heading);letter-spacing:0;text-transform:none;overflow:visible}
-.jump:first-child{grid-column:1;justify-content:flex-end;padding-right:46px}
-.jump:last-child{grid-column:3;justify-content:flex-start;padding-left:46px}
-.jump a{color:var(--light)}
-@media(min-width:860px){.brand.logo img{height:84px}}

@@ -87,7 +87,7 @@ def page(j):
 <meta property="og:title" content="{e(j["title"])}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="https://thedigitalside.org/og/the-digital-side.jpg">
+<meta property="og:image" content="https://thedigitalside.org/og/the-digital-side.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
 <link rel="stylesheet" href="storefront.css?v=12">
@@ -95,10 +95,13 @@ def page(j):
 <link rel="stylesheet" href="convert.css?v=3">
 <link rel="stylesheet" href="stage3d.css?v=1">
 <script type="application/ld+json">{ld}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="logo.css?v=1">
 </head>
 <body class="land" data-style="{j["style"]}" data-tint="{j["style"]}">
 <header class="bar">
-  <a class="brand" href="index.html">the digital side</a>
+  <a class="brand logo" href="index.html"><img src="tds-logo.svg?v=1" alt="the digital side" width="139" height="78"></a>
 </header>
 <main>
   <h1>{e(j["h1"])}</h1>

@@ -1,0 +1,19 @@
+/* The Digital Side logo, used in every store header. Loads last. */
+.brand.logo{display:inline-block;width:auto;min-height:0;padding:0;line-height:0;letter-spacing:0;border:0}
+.brand.logo::before{display:none}
+.brand.logo img{display:block;width:auto;height:62px;margin:0;border:0;border-radius:0;box-shadow:none}
+@media(min-width:860px){.brand.logo img{height:78px}}
+.top .brand.logo{margin-bottom:0}
+.top .brand.logo img{height:48px}
+/* home page: logo in the middle, two links on each side */
+.bar.split{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0;padding-top:16px}
+.bar.split .brand.logo{grid-column:2;margin-bottom:0}
+.bar.split .jump{gap:34px;font:600 1rem var(--heading);letter-spacing:0;text-transform:none;overflow:visible}
+.bar.split .jump:first-child{grid-column:1;justify-content:flex-end;padding-right:46px}
+.bar.split .jump:last-child{grid-column:3;justify-content:flex-start;padding-left:46px}
+.bar.split .jump a{color:var(--light)}
+.promise{margin:6px 0 0;text-align:center;font:500 clamp(1.05rem,4.4vw,1.5rem)/1.2 var(--heading);letter-spacing:-.02em;color:var(--accent)}
+.promise b{color:var(--white);font-weight:700}
+@media(min-width:860px){.promise{font-size:1.7rem}}
+.library .promise{margin:12px 0 0;font-size:clamp(1rem,3.8vw,1.25rem)}
+.land>.brand.logo,header .brand.logo{margin-bottom:10px}
