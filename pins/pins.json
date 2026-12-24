@@ -1,6 +1,6 @@
 {
   "_how": "One pin a day goes into pins.xml, in this order, starting on `start`. Pinterest reads pins.xml and posts what is new. Set `on` to false to stop. Skip a pin with \"skip\": true. Add new pins at the end.",
-  "on": false,
+  "on": true,
   "start": "2026-12-28",
   "pins": [
     {
