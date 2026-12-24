@@ -34,7 +34,9 @@
     const kit = product.key === 'kit';
     node.classList.toggle('fan', kit);
     node.replaceChildren(...(kit ? PARTS : [product.key]).map(k => {
-      const img = picture(base + k + '.webp', eager);
+      const portrait = k === 'card' && !kit && ({candlelight:'hallow-grace-owners.png','copper-line':'marsh-family-candid.png'})[style.id];
+      const img = picture(portrait || base + k + '.webp', eager);
+      if (k === 'card') img.dataset.portraitStyle = style.id;
       img.className = k;
       return img;
     }));
