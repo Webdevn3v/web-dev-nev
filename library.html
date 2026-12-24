@@ -19,6 +19,15 @@
 <link rel="stylesheet" href="storefront.css?v=12">
 <link rel="stylesheet" href="template-library.css?v=4">
 <link rel="stylesheet" href="depth.css?v=1">
+<style>
+.tiles .contact-tile{position:relative;min-width:0}
+.tiles .contact-tile > a .shot img{object-fit:cover;object-position:center}
+.tiles .tile-contacts{position:absolute;z-index:3;top:calc(8px + clamp(128px,24svh,190px) - 44px);left:12px;right:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.tiles .tile-contacts a{display:flex;align-items:center;justify-content:center;min-height:44px;height:auto;padding:0 2px;border:1px solid #bfa581;border-radius:7px;background:#191510;color:#fff5e5;font-size:clamp(10px,2.5vw,13px);line-height:1;text-decoration:none}
+.tiles .tile-contacts a:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(min-width:700px){.tiles .tile-contacts{top:248px;left:16px;right:16px}}
+@media(min-width:1000px){.tiles .tile-contacts{top:308px}}
+</style>
 </head>
 <body class="library">
 <header class="bar">
@@ -112,7 +121,7 @@
 
 <script src="referral.js?v=2"></script>
 <script src="catalog.js?v=3"></script>
-<script src="template-library.js?v=2"></script>
+<script src="template-library.js?v=3"></script>
 <script src="depth.js?v=1"></script>
 </body>
 </html>
