@@ -109,8 +109,7 @@
       const demo = style.demos[0];
       const link = make('a', { className: 'style-link', href: '#' + product.id + '/' + style.id },
         fillShot(make('span', { className: 'shot' }), style, product, null, i < 4),
-        make('b', {}, style.name),
-        make('small', {}, industryName(demo.industry) + ' Demo'));
+        make('b', {}, style.name));
       const tryIt = make('button', { type: 'button', className: 'buy ghost' }, 'Try');
       tryIt.setAttribute('aria-label', 'Try ' + product.name + ' in ' + style.name + ' live');
       tryIt.addEventListener('click', () => openDemo(style, product, demo));
