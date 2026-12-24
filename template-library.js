@@ -59,13 +59,23 @@
 
   /* ---------- 1. products ---------- */
   $('tiles').append(...products.map(product => {
-    const style = styles.find(s => s.id === product.tile) || styles[0];
+    const style = styles.find(s => s.id === (product.key === 'website' ? 'golden-hour' : product.tile)) || styles[0];
     const link = make('a', { href: '#' + product.id },
       fillShot(make('span', { className: 'shot' }), style, product, null, true),
       make('b', {}, product.short || product.name),
       make('span', { className: 'price' }, '$' + prices[product.key]));
     if (product.key === 'kit' && save > 0) link.append(make('span', { className: 'save' }, 'Save $' + save));
-    return make('li', { className: product.key === 'kit' ? 'is-kit' : '' }, link);
+    const tile = make('li', { className: product.key === 'kit' ? 'is-kit' : '' }, link);
+    if (product.key === 'card') {
+      tile.classList.add('contact-tile');
+      const contacts = make('div', { className: 'tile-contacts' }, ...[
+        ['Call', 'tel:+15555550142'], ['Text', 'sms:+15555550142'],
+        ['Email', 'mailto:avery@rivermorerealestate.com']
+      ].map(([label, href]) => make('a', { href, title: label + ' Avery (demo)' }, label)));
+      contacts.setAttribute('aria-label', 'Avery demo contact actions');
+      tile.append(contacts);
+    }
+    return tile;
   }));
 
   /* ---------- 2. styles ---------- */
