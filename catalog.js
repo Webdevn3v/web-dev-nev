@@ -89,7 +89,7 @@ window.TDS_CATALOG = {
       featured: true,
       added: '',
       shots: 'northline',
-      setWording: ["door", "website"],
+      setWording: [],
       buy: {
         card: "https://buy.stripe.com/00wfZh8Cw5q41xqf9x6oo0d",
         door: "https://buy.stripe.com/28E28r8Cw05K1xq6D16oo0e",
@@ -114,7 +114,7 @@ window.TDS_CATALOG = {
       featured: true,
       added: '',
       shots: 'marsh',
-      setWording: ["card", "door", "website"],
+      setWording: [],
       buy: {
         card: "https://buy.stripe.com/3cI5kDf0U3hWekc0eD6oo0l",
         door: "https://buy.stripe.com/3cIcN50605q41xq2mL6oo0m",
@@ -139,7 +139,7 @@ window.TDS_CATALOG = {
       featured: true,
       added: '',
       shots: 'atelier',
-      setWording: ["card", "door", "website"],
+      setWording: [],
       buy: {
         card: "https://buy.stripe.com/3cI9AT6uo5q47VO4uT6oo08",
         door: "https://buy.stripe.com/aFabJ1cSMf0Ea3W6D16oo0a",
@@ -164,7 +164,7 @@ window.TDS_CATALOG = {
       featured: true,
       added: '',
       shots: 'lumina',
-      setWording: ["card", "door"],
+      setWording: [],
       buy: {
         card: "https://buy.stripe.com/3cI4gz2e8g4IgskgdB6oo04",
         door: "https://buy.stripe.com/dRm5kD1a4aKo0tm6D16oo05",
@@ -214,7 +214,7 @@ window.TDS_CATALOG = {
       featured: true,
       added: '',
       shots: 'hallow',
-      setWording: ["card", "door", "website"],
+      setWording: [],
       buy: {
         card: "https://buy.stripe.com/7sY00jaKE05K4JC6D16oo0p",
         door: "https://buy.stripe.com/8x23cv4mgdWAgsk7H56oo0q",
