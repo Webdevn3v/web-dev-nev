@@ -48,3 +48,4 @@
 .contact-btn{justify-self:center;display:grid;place-items:center;min-height:58px;padding:0 34px;font-size:1.08rem;scroll-margin-top:40px}
 @media(max-width:599px){.contact-btn{justify-self:stretch}}
 
+.wrapup.asks{padding-bottom:10px}
