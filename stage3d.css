@@ -52,16 +52,12 @@
 .style-card{overflow:hidden}
 .style-card,.tiles a{border-color:color-mix(in srgb,var(--a) 34%,transparent)}
 .style-grid .style-card{background:linear-gradient(180deg,color-mix(in srgb,var(--b) 60%,#0D0B09),#0D0B09)}
-.tiles .contact-tile .shot.st{align-items:start;padding-top:14px;--w:76px}
-.tiles .contact-tile .tile-contacts{top:calc(8px + 216px - 48px)}
 @media(min-width:700px){
   .library .tiles .shot.st{height:320px;--w:138px}
   .library .style-link .shot.st{height:340px;--w:150px}
   .library .shot.st.fan{--w:92px}
   .library .detail-shot.st{width:400px;max-width:400px;height:520px;--w:228px}
   .library .detail-shot.st.fan{width:440px;max-width:440px;height:460px;--w:158px}
-  .tiles .contact-tile .shot.st{--w:122px;padding-top:18px}
-  .tiles .contact-tile .tile-contacts{top:calc(12px + 320px - 50px)}
 }
 @media(min-width:1000px){.library .detail{gap:72px}}
 
