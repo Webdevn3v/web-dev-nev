@@ -132,8 +132,9 @@
 .book3d .cover img,.book3d .cover i{width:100%;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .book3d .cover img{object-fit:cover}
 .book3d .cover i{background:linear-gradient(90deg,#E8D5B0,#F5EBDD 22%);transform:rotateY(180deg)}
-.book3d[aria-expanded=true] .volume{transform:translateX(24%) rotateY(-4deg) scale(.52)}
-.book3d[aria-expanded=true] .cover{transform:rotateY(-162deg)}
+.book3d[aria-expanded=true] .volume{transform:rotateY(0deg) scale(.96)}
+.book3d[aria-expanded=true] .cover{transform:rotateY(-162deg);opacity:0;transition:transform 1s cubic-bezier(.3,.7,.2,1),opacity .35s .45s}
+.book3d .leaf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border:0;border-radius:4px 16px 16px 4px;box-shadow:none;transform-origin:left center;opacity:0}
 .book3d:focus-visible{outline:2px solid var(--cream,#FFF9F0);outline-offset:6px;border-radius:12px}
 .book-hint{margin:10px 0 0;text-align:center;font-size:.95rem}
 .book{overflow-x:clip}
@@ -165,3 +166,4 @@
 .offers .wordnote:empty{display:block;min-height:1.35em}
 /* room above the front phone, so it never covers the line over it */
 @media(min-width:600px){.hero .stage{margin-top:26px}}
+.pages[hidden]{display:none}
