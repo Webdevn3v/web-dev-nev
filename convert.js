@@ -79,11 +79,11 @@
     }
   }
 
-  /* Founder's Library: tap a cover to open the book on a real sample page */
+  /* Founder's Library: tap the cover to open it, tap again to turn each sample page */
   document.querySelectorAll('.book').forEach(book => {
     const cover = book.querySelector(':scope > img');
-    const page = book.querySelector('.pages img');
-    if (!cover || !page) return;
+    const samples = [...book.querySelectorAll('.pages img')];
+    if (!cover || !samples.length) return;
     const title = book.querySelector('h2').textContent;
     const make = (tag, cls) => Object.assign(document.createElement(tag), { className: cls });
     const holder = document.createElement('div');
@@ -93,25 +93,38 @@
     const lid = make('span', 'cover');
     const hint = make('p', 'book-hint');
     const inside = new Image();
-    inside.alt = '';
+    const leaf = new Image();
+    let at = -1;
+    leaf.className = 'leaf';
+    leaf.alt = inside.alt = '';
     inside.loading = 'lazy';
-    inside.src = page.getAttribute('src');
+    inside.src = samples[0].getAttribute('src');
     button.type = 'button';
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-label', 'Open ' + title);
     hint.textContent = 'Tap the cover to open it';
     cover.before(holder);
     sheets.append(inside);
+    hint.setAttribute('aria-live', 'polite');
     lid.append(cover, document.createElement('i'));
-    volume.append(sheets, lid);
+    volume.append(sheets, leaf, lid);
     button.append(volume);
     holder.append(button, hint);
     button.addEventListener('click', () => {
-      const open = button.getAttribute('aria-expanded') !== 'true';
+      const from = at;
+      at = at + 1 < samples.length ? at + 1 : -1;
+      const open = at >= 0;
+      if (from >= 0 && open) {
+        leaf.src = samples[from].getAttribute('src');
+        if (!still && leaf.animate) leaf.animate([{ transform: 'rotateY(0)', opacity: 1 }, { transform: 'rotateY(-80deg)', opacity: 1, offset: .75 }, { transform: 'rotateY(-100deg)', opacity: 0 }], { duration: 650, easing: 'ease-in' });
+      }
+      if (open) inside.src = samples[at].getAttribute('src');
+      if (from === -1) samples.forEach(s => { new Image().src = s.getAttribute('src'); });
+      const last = at === samples.length - 1;
       button.setAttribute('aria-expanded', String(open));
-      button.setAttribute('aria-label', (open ? 'Close ' : 'Open ') + title);
-      hint.textContent = open ? 'Tap again to close it' : 'Tap the cover to open it';
-      if (open && typeof window.gtag === 'function') window.gtag('event', 'book_open', { item_name: title });
+      button.setAttribute('aria-label', !open ? 'Open ' + title : last ? 'Close ' + title : 'Next page of ' + title);
+      hint.textContent = !open ? 'Tap the cover to open it' : (at + 1) + ' of ' + samples.length + '. ' + (last ? 'Tap to close' : 'Tap to turn the page');
+      if (at === 0 && typeof window.gtag === 'function') window.gtag('event', 'book_open', { item_name: title });
     });
     if (!still) follow(button, volume, 20, -12);
   });
