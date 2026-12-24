@@ -17,3 +17,4 @@
 @media(min-width:860px){.promise{font-size:1.7rem}}
 .library .promise{margin:12px 0 0;font-size:clamp(1rem,3.8vw,1.25rem)}
 .land>.brand.logo,header .brand.logo{margin-bottom:10px}
+.promise b,.promise .pair{display:inline-block;white-space:nowrap}
