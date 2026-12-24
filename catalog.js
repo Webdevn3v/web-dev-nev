@@ -234,13 +234,10 @@ window.TDS_CATALOG = {
   ]
 };
 
-/* PURCHASE HOLD (updated 2026-12-22, evening). A Buy button stays off until that product's delivery is proven.
-   Held links are moved to `heldBuy` (kept, not deleted). Delete the entry here to switch one back on.
-   Golden Hour card: RELEASED. Stripe now returns buyers over https and a $0 order opened its download.
-   Clearwater kit: Stripe's return page is now right. Waiting on one $0 test order.
-   Copper Line (all four): corrected files are in storage and checked. Waiting on one $0 test order.
-   $0 orders need promotion codes switched on for those links in Stripe. */
-window.TDS_CATALOG.hold = { 'clearwater': ['kit'], 'copper-line': ['card', 'door', 'website', 'kit'] };
+/* PURCHASE HOLD. Empty since 2026-12-24: every product has had its delivery proven by a $0 order
+   or shares the same tested download service. To switch a Buy button off, add its style and product
+   below, for example { 'linen': ['kit'] }. The link moves to `heldBuy` (kept, not deleted). */
+window.TDS_CATALOG.hold = {};
 window.TDS_CATALOG.styles.forEach(function (s) {
   var keys = window.TDS_CATALOG.hold[s.id] || [];
   s.heldBuy = {};

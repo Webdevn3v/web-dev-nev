@@ -163,7 +163,7 @@ def page(j):
 </footer>
 <script src="referral.js?v=2"></script>
 <script src="stage3d.js?v=1"></script>
-<script src="catalog.js?v=3"></script>
+<script src="catalog.js?v=4"></script>
 <script src="industry.js?v=1"></script>
 <script src="depth.js?v=1"></script>
 <script src="convert.js?v=1"></script>
