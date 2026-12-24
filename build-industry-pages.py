@@ -92,7 +92,7 @@ def page(j):
 <link rel="canonical" href="{url}">
 <link rel="stylesheet" href="storefront.css?v=12">
 <link rel="stylesheet" href="depth.css?v=1">
-<link rel="stylesheet" href="convert.css?v=2">
+<link rel="stylesheet" href="convert.css?v=3">
 <link rel="stylesheet" href="stage3d.css?v=1">
 <script type="application/ld+json">{ld}</script>
 </head>
