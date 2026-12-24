@@ -21,18 +21,14 @@
 @keyframes tapwave{0%{transform:scale(.4);opacity:.9}70%,100%{transform:scale(2.5);opacity:0}}
 .jsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 16px;padding:0;list-style:none;width:100%}
 .jsteps button{display:grid;justify-items:center;gap:4px;width:100%;min-height:66px;padding:9px 2px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--muted);font:600 .82rem var(--heading);cursor:pointer;transition:.3s}
-.jsteps svg,.hello svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.jsteps svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .jsteps [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#080808}
-.jsteps button:focus-visible,.hello a:focus-visible{outline:2px solid #FFF9F0;outline-offset:2px}
+.jsteps button:focus-visible{outline:2px solid #FFF9F0;outline-offset:2px}
 
 /* answers and contact */
 .wrapup{display:grid;gap:34px;max-width:1180px;margin:44px auto 0;padding:0 20px 50px}
 .wrapup h2{margin:0 0 12px;font:700 1.5rem/1.1 var(--heading);letter-spacing:-.03em;color:var(--white)}
-.qa,.hello{scroll-margin-top:20px}
-.hello ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.hello a{display:grid;justify-items:center;align-content:center;gap:9px;min-height:112px;padding:14px 6px;text-align:center;border:1px solid var(--line);border-radius:18px;color:var(--white);text-decoration:none;background:linear-gradient(180deg,#1A1511,#0D0B09);transition:.25s}
-.hello a:hover{border-color:var(--accent);transform:translateY(-3px)}
-.hello svg{width:30px;height:30px;color:var(--accent)}.hello b{font:600 .92rem/1.15 var(--heading)}
+.qa{scroll-margin-top:20px}
 
 @media(min-width:860px){
   .promise{margin-top:2px;font-size:1.7rem}
@@ -42,8 +38,8 @@
   .jsteps{gap:10px;margin-bottom:26px}.jsteps button{min-height:84px;font-size:.95rem}.jsteps svg{width:30px;height:30px}
   /* on a computer nothing is folded away */
   .store-disclosure.laid>summary{display:none}
-  .wrapup{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;padding:0 32px 70px}
-  .wrapup h2{font-size:2rem;margin-bottom:18px}.hello a{min-height:190px}.hello svg{width:42px;height:42px}
+  .wrapup{padding:0 32px 70px;max-width:860px}
+  .wrapup h2{font-size:2rem;margin-bottom:18px;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.flip,.face,.piece3{transition:none}.wave i{animation:none;opacity:.5}}
 .journey .kit-copy{display:block!important;width:100%;min-width:0;padding:0!important;text-align:left}
@@ -52,3 +48,5 @@
 .journey .kit-copy .price{flex:0 0 100%}
 .journey .kit-copy .row a{flex:1 1 0;text-align:center}
 @media(min-width:860px){.journey .kit-copy h2{font-size:2.3rem}.journey .kit-copy{padding-right:14px!important}}
+.contact-btn{justify-self:center;display:grid;place-items:center;min-height:58px;padding:0 34px;font-size:1.08rem;scroll-margin-top:40px}
+@media(max-width:599px){.contact-btn{justify-self:stretch}}
