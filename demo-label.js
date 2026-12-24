@@ -54,13 +54,13 @@
 
   /* stay clear of a demo's own bottom bar */
   function place() {
-    var lift = 0;
+    var lift = 0, me = d.getBoundingClientRect();
     document.querySelectorAll('nav,div,a,footer,section').forEach(function (n) {
       if (n === d || d.contains(n)) return;
       var c = getComputedStyle(n);
-      if (c.position !== 'fixed' || c.visibility === 'hidden' || c.display === 'none' || +c.opacity === 0) return;
+      if ((c.position !== 'fixed' && c.position !== 'sticky') || c.visibility === 'hidden' || c.display === 'none' || +c.opacity === 0) return;
       var b = n.getBoundingClientRect();
-      if (b.height > 30 && b.height < 130 && b.width > innerWidth * .5 && b.bottom > innerHeight - 40 && b.top < innerHeight - 20) lift = Math.max(lift, innerHeight - b.top);
+      if (b.height > 30 && b.height < 130 && b.width > 60 && b.right > me.left && b.left < me.right && b.bottom > innerHeight - 40 && b.top < innerHeight - 20) lift = Math.max(lift, innerHeight - b.top);
     });
     d.style.bottom = lift + 8 + 'px';
   }
