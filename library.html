@@ -28,6 +28,12 @@
 @media(min-width:700px){.tiles .tile-contacts{top:248px;left:16px;right:16px}}
 @media(min-width:1000px){.tiles .tile-contacts{top:308px}}
 .tiles .shot img.website{object-position:center 85%}
+.tiles .is-kit .shot.fan{position:relative;display:block}
+.tiles .is-kit .shot.fan img{position:absolute;width:57%;max-width:none;height:auto;aspect-ratio:1/2;object-fit:cover;box-shadow:0 6px 16px #0009}
+.tiles .is-kit .shot.fan img:nth-child(1){left:4%;top:13%;transform:rotate(-9deg);z-index:1}
+.tiles .is-kit .shot.fan img:nth-child(2){left:22%;top:24%;transform:none;z-index:3}
+.tiles .is-kit .shot.fan img:nth-child(3){right:4%;top:9%;transform:rotate(9deg);z-index:2}
+@media(max-width:699px){.tiles .is-kit .shot.fan img{width:48%;height:72%;aspect-ratio:auto}.tiles .is-kit .shot.fan img:nth-child(2){left:26%}}
 </style>
 </head>
 <body class="library">
