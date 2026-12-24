@@ -1,6 +1,6 @@
 /* =====================================================================
    THE DIGITAL SIDE: PRODUCT CATALOG
-   One list, used by the Digital Door (index.html, door.html) and the
+   One list, used by the Digital Door (index.html) and the
    Template Library (library.html). Add products here and nowhere else.
 
    Shopping order:  PRODUCT  >  STYLE  >  INDUSTRY (optional)

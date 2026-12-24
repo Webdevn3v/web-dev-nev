@@ -1,0 +1,50 @@
+/* One page for every screen: folded on a phone, laid open on a computer. */
+
+/* the journey: one phone, four moments */
+.journey{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:16px!important;overflow:hidden}
+.jstage{position:relative;display:grid;place-items:center;width:100%;height:330px;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;perspective:1100px;
+  background:radial-gradient(60% 50% at 50% 42%,rgba(216,147,58,.55),transparent),linear-gradient(180deg,#2E1A08,#120B05 74%,#070605 74.2%)}
+.flip{position:relative;width:142px;aspect-ratio:1/2;transform-style:preserve-3d;transform:rotateY(var(--spin,-16deg)) rotateX(3deg);transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+.face{position:absolute;inset:0;border-radius:20px;overflow:hidden;border:4px solid #0D0B09;background:#0b0a09;box-shadow:0 26px 34px -10px #000,0 0 0 1px rgba(232,213,176,.35);opacity:0;transition:opacity .3s .16s}
+.face img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.face.lock{display:grid;place-items:center}.face.lock img{width:62%;height:auto;object-fit:contain}
+.journey[data-step=tap] .face:nth-child(1),.journey[data-step=card] .face:nth-child(2),.journey[data-step=door] .face:nth-child(3),.journey[data-step=website] .face:nth-child(4){opacity:1}
+.piece3{position:absolute;z-index:3;left:50%;bottom:26px;width:118px;height:118px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 18px 30px -8px #000;transform:translate(-150%,60px) rotate(-14deg);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.piece3 img{width:100%;height:100%;object-fit:contain}
+.journey[data-step=tap] .piece3{opacity:1;transform:translate(-118%,0) rotate(0)}
+.wave{position:absolute;inset:0;pointer-events:none;opacity:0}
+.journey[data-step=tap] .wave{opacity:1}
+.wave i{position:absolute;left:calc(50% - 50px);bottom:60px;width:54px;height:54px;border:2px solid #E8D5B0;border-radius:50%;opacity:0;animation:tapwave 2s infinite}
+.wave i:nth-child(2){animation-delay:.35s}.wave i:nth-child(3){animation-delay:.7s}
+@keyframes tapwave{0%{transform:scale(.4);opacity:.9}70%,100%{transform:scale(2.5);opacity:0}}
+.jsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 16px;padding:0;list-style:none;width:100%}
+.jsteps button{display:grid;justify-items:center;gap:4px;width:100%;min-height:66px;padding:9px 2px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--muted);font:600 .82rem var(--heading);cursor:pointer;transition:.3s}
+.jsteps svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.jsteps [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#080808}
+.jsteps button:focus-visible{outline:2px solid #FFF9F0;outline-offset:2px}
+
+/* answers and contact */
+.wrapup{display:grid;gap:34px;max-width:1180px;margin:44px auto 0;padding:0 20px 50px}
+.wrapup h2{margin:0 0 12px;font:700 1.5rem/1.1 var(--heading);letter-spacing:-.03em;color:var(--white)}
+.qa{scroll-margin-top:20px}
+
+@media(min-width:860px){
+  .journey{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;gap:44px!important;align-items:center;padding:22px!important}
+  .jstage{height:500px}.flip{width:216px}.face{border-radius:30px;border-width:6px}
+  .piece3{width:176px;height:176px}.wave i{left:calc(50% - 78px);bottom:92px;width:78px;height:78px}
+  .jsteps{gap:10px;margin-bottom:26px}.jsteps button{min-height:84px;font-size:.95rem}.jsteps svg{width:30px;height:30px}
+  /* on a computer nothing is folded away */
+  .store-disclosure.laid>summary{display:none}
+  .wrapup{padding:0 32px 70px;max-width:860px}
+  .wrapup h2{font-size:2rem;margin-bottom:18px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.flip,.face,.piece3{transition:none}.wave i{animation:none;opacity:.5}}
+.journey .kit-copy{display:block!important;width:100%;min-width:0;padding:0!important;text-align:left}
+.journey .kit-copy .save{display:inline-block;margin:0 0 10px}
+.journey .kit-copy .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.journey .kit-copy .price{flex:0 0 100%}
+.journey .kit-copy .row a{flex:1 1 0;text-align:center}
+@media(min-width:860px){.journey .kit-copy h2{font-size:2.3rem}.journey .kit-copy{padding-right:14px!important}}
+.contact-btn{justify-self:center;display:grid;place-items:center;min-height:58px;padding:0 34px;font-size:1.08rem;scroll-margin-top:40px}
+@media(max-width:599px){.contact-btn{justify-self:stretch}}
+

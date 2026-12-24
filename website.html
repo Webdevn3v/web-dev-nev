@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Digital Side: Full website</title>
-<link rel="canonical" href="https://thedigitalside.org/inside/">
-<meta http-equiv="refresh" content="0; url=inside/">
-<script>location.replace('inside/' + location.search + location.hash);</script>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080808;color:#F5EBDD;font:1rem 'Gill Sans',Calibri,sans-serif}a{color:#FFF9F0}</style>
+<title>The Digital Side</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://thedigitalside.org/">
+<script>location.replace('./'+location.search+({'#faq':'#questions','#products':'#demos','#tap':'#shop','#start-small':'#minis-title'}[location.hash]||location.hash));</script>
+<noscript><meta http-equiv="refresh" content="0; url=./"></noscript>
 </head>
-<body><p>Taking you to the full website. <a href="inside/">Continue to /inside</a></p></body>
+<body><p><a href="./">The Digital Side</a></p></body>
 </html>
