@@ -32,14 +32,19 @@
   function fillShot(node, style, product, demo, eager) {
     const base = 'shop/' + ((demo && demo.shots) || style.shots) + '-';
     const kit = product.key === 'kit';
+    node.classList.add('st');
     node.classList.toggle('fan', kit);
-    node.replaceChildren(...(kit ? PARTS : [product.key]).map(k => {
-      const portrait = k === 'card' && !kit && ({candlelight:'hallow-grace-owners.png','copper-line':'marsh-family-candid.png'})[style.id];
-      const img = picture(portrait || base + k + '.webp', eager);
-      if (k === 'card') img.dataset.portraitStyle = style.id;
-      img.className = k;
-      return img;
-    }));
+    node.dataset.tint = style.id;
+    node.style.removeProperty('--turn');
+    const parts = (kit ? PARTS : [product.key]).map(k => window.TDS3D.phone(base + k + '.webp', eager));
+    /* the people behind two styles whose card has no portrait of its own */
+    const people = product.key === 'card' && ({ candlelight: 'shop/hallow-portrait.webp', 'copper-line': 'shop/marsh-portrait.webp' })[style.id];
+    if (people) {
+      const back = picture(people, eager);
+      back.className = 'behind';
+      parts.unshift(back);
+    }
+    node.replaceChildren(...parts);
     return node;
   }
   function setBuy(node, style, product) {
@@ -115,6 +120,7 @@
       tryIt.addEventListener('click', () => openDemo(style, product, demo));
       const card = make('li', { className: 'style-card' }, link,
         make('div', { className: 'actions' }, tryIt, setBuy(make('a', { className: 'buy' }, 'Buy'), style, product)));
+      card.dataset.tint = style.id;
       if (isNew(style)) card.append(make('span', { className: 'save' }, 'New'));
       return card;
     }));
@@ -156,9 +162,13 @@
       });
       return chip;
     }));
-    $('same').replaceChildren(...products.filter(p => p !== product).map(p =>
-      make('li', {}, make('a', { href: '#' + p.id + '/' + style.id },
-        make('span', {}, p.name), make('b', {}, '$' + prices[p.key])))));
+    $('same').replaceChildren(...products.filter(p => p !== product).map(p => {
+      const link = make('a', { href: '#' + p.id + '/' + style.id },
+        fillShot(make('span'), style, p, null, false),
+        make('b', {}, p.short || p.name, make('span', {}, '$' + prices[p.key])));
+      link.dataset.tint = style.id;
+      return make('li', {}, link);
+    }));
   }
   $('detail-try').addEventListener('click', () => openDemo(current.style, current.product, current.demo));
   $('detail-shot').addEventListener('click', () => openDemo(current.style, current.product, current.demo));
@@ -175,6 +185,7 @@
     const step = style ? 'detail' : product ? 'style' : 'product';
     if (style) showDetail(product, style, style.demos.find(d => d.industry === industryId) || style.demos[0]);
     else if (product) showStyles(product);
+    if (style) document.body.dataset.tint = style.id; else delete document.body.dataset.tint;
     $('step-product').hidden = step !== 'product';
     $('step-style').hidden = step !== 'style';
     $('step-detail').hidden = step !== 'detail';

@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://thedigitalside.org/library.html">
 <link rel="stylesheet" href="storefront.css?v=12">
-<link rel="stylesheet" href="template-library.css?v=4">
+<link rel="stylesheet" href="template-library.css?v=5">
 <link rel="stylesheet" href="depth.css?v=1">
 <style>
 .tiles .contact-tile{position:relative;min-width:0}
@@ -27,19 +27,10 @@
 .tiles .tile-contacts a:focus-visible{outline:2px solid white;outline-offset:2px}
 @media(min-width:700px){.tiles .tile-contacts{top:248px;left:16px;right:16px}}
 @media(min-width:1000px){.tiles .tile-contacts{top:308px}}
-.tiles .shot img.website{object-position:center 85%}
-.tiles .is-kit .shot.fan{position:relative;display:block}
-.tiles .is-kit .shot.fan img{position:absolute;width:57%;max-width:none;height:auto;aspect-ratio:1/2;object-fit:cover;box-shadow:0 6px 16px #0009}
-.tiles .is-kit .shot.fan img:nth-child(1){left:4%;top:13%;transform:rotate(-9deg);z-index:1}
-.tiles .is-kit .shot.fan img:nth-child(2){left:22%;top:24%;transform:none;z-index:3}
-.tiles .is-kit .shot.fan img:nth-child(3){right:4%;top:9%;transform:rotate(9deg);z-index:2}
-@media(max-width:699px){.tiles .is-kit .shot.fan img{width:48%;height:72%;aspect-ratio:auto}.tiles .is-kit .shot.fan img:nth-child(2){left:26%}}
-.style-grid .shot img[data-portrait-style]{object-position:center 25%}
-.style-grid .shot img[data-portrait-style="linen"],.style-grid .shot img[data-portrait-style="clearwater"]{filter:brightness(.86) saturate(.85) sepia(.12)}
-.style-grid .shot img[data-portrait-style="candlelight"],.style-grid .shot img[data-portrait-style="copper-line"]{object-position:center;filter:brightness(.9) saturate(.9)}
 .style-grid .style-link b{margin-bottom:12px}
 </style>
-<link rel="stylesheet" href="convert.css?v=1">
+<link rel="stylesheet" href="convert.css?v=2">
+<link rel="stylesheet" href="stage3d.css?v=1">
 </head>
 <body class="library">
 <header class="bar">
@@ -96,7 +87,7 @@
           <h2>Industry demos <span>Optional</span></h2>
           <div class="chips" id="industries" role="group" aria-label="Industry demos"></div>
         </div>
-        <div class="same">
+        <div class="same jobs">
           <h2>Also in this style</h2>
           <ul id="same"></ul>
         </div>
@@ -114,17 +105,17 @@
     <p class="helpline"><a href="find-your-style.html">Not sure? Find your style</a></p>
   </section>
 
-<section class="byjob" aria-labelledby="byjob-title">
+<section class="jobs" aria-labelledby="byjob-title">
   <h2 id="byjob-title">Templates by business</h2>
-  <div>
-    <a href="realtor-website-template.html">Real estate</a>
-    <a href="roofing-website-template.html">Roofing</a>
-    <a href="hvac-website-template.html">Heating and cooling</a>
-    <a href="interior-designer-website-template.html">Interior design</a>
-    <a href="dentist-website-template.html">Dental</a>
-    <a href="law-firm-website-template.html">Law</a>
-    <a href="funeral-home-website-template.html">Funeral homes</a>
-  </div>
+  <ul>
+    <li><a data-tint="golden-hour" href="realtor-website-template.html"><span class="st"><img src="shop/rivermore-card.webp" alt="" loading="lazy" width="420" height="840"></span><b>Real estate</b></a></li>
+    <li><a data-tint="high-vis" href="roofing-website-template.html"><span class="st"><img src="shop/northline-website.webp" alt="" loading="lazy" width="420" height="840"></span><b>Roofing</b></a></li>
+    <li><a data-tint="copper-line" href="hvac-website-template.html"><span class="st"><img src="shop/marsh-website.webp" alt="" loading="lazy" width="420" height="840"></span><b>Heating and cooling</b></a></li>
+    <li><a data-tint="linen" href="interior-designer-website-template.html"><span class="st"><img src="shop/atelier-website.webp" alt="" loading="lazy" width="420" height="840"></span><b>Interior design</b></a></li>
+    <li><a data-tint="clearwater" href="dentist-website-template.html"><span class="st"><img src="shop/lumina-card.webp" alt="" loading="lazy" width="420" height="840"></span><b>Dental</b></a></li>
+    <li><a data-tint="brass-seal" href="law-firm-website-template.html"><span class="st"><img src="shop/frederick-card.webp" alt="" loading="lazy" width="420" height="840"></span><b>Law</b></a></li>
+    <li><a data-tint="candlelight" href="funeral-home-website-template.html"><span class="st"><img src="shop/hallow-card.webp" alt="" loading="lazy" width="420" height="840"></span><b>Funeral homes</b></a></li>
+  </ul>
 </section>
 
     <p class="helpline"><a href="help.html">Help and guides</a></p>
@@ -151,8 +142,9 @@
 </footer>
 
 <script src="referral.js?v=2"></script>
+<script src="stage3d.js?v=1"></script>
 <script src="catalog.js?v=3"></script>
-<script src="template-library.js?v=7"></script>
+<script src="template-library.js?v=8"></script>
 <script src="depth.js?v=1"></script>
 <script src="convert.js?v=1"></script>
 </body>

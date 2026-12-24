@@ -272,20 +272,6 @@
   justify-content:center;
   gap:8px;
 }
-.same li a{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  min-height:48px;
-  padding:0 6px;
-  border-top:1px solid var(--line);
-  color:var(--light);
-  text-decoration:none;
-}
-.same li a:hover,
-.same li b{
-  color:var(--white);
-}
 
 .library footer{
   margin-top:28px;

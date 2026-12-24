@@ -44,13 +44,20 @@ JOBS = [
 PRODUCTS = [('card','digital-business-card','Digital Business Card','Call, text, email, save.'),('door','digital-door','Digital Door','Gives each visitor a next step.'),('website','mobilized-website','Mobilized Website','Services, about and contact.'),('kit','connect-the-dots','Connect the Dots Kit','All three, already linked.')]
 FALLBACK = dict(card=29, door=79, website=149, kit=199)
 
+TILE = dict(realtor='card', roofing='website', hvac='website', dentist='card')
 def by_job(cur):
-    return ''.join(f'      <a href="{j["slug"]}-website-template.html"{" aria-current=" + chr(34) + "page" + chr(34) if j["slug"] == cur else ""}>{e(j["nav"])}</a>\n' for j in JOBS)
+    return ''.join(f'''      <li><a data-tint="{j["style"]}" href="{j["slug"]}-website-template.html"><span class="st"><img src="shop/{j["shots"]}-{TILE.get(j["slug"], "card" if j["slug"] != "interior-designer" else "website")}.webp" alt="" loading="lazy" width="420" height="840"></span><b>{e(j["nav"])}</b></a></li>
+''' for j in JOBS if j["slug"] != cur)
+
+def stage(j, key):
+    keys = ['card', 'door', 'website'] if key == 'kit' else [key]
+    return f'<span class="st{" fan" if key == "kit" else ""}">' + ''.join(f'<img src="shop/{j["shots"]}-{k}.webp" alt="" loading="lazy" width="420" height="840">' for k in keys) + '</span>'
 
 def page(j):
     url = f'https://thedigitalside.org/{j["slug"]}-website-template.html'
     desc = f'{j["lede"]} Try the live sample, then make it yours. One-time purchase.'
     offers = ''.join(f'''    <li data-offer="{k}"{' class="is-kit"' if k == 'kit' else ''}>
+      {stage(j, k)}
       <h3>{n}</h3>
       <p>{l}</p>
       <span class="price">${FALLBACK[k]}</span>
@@ -85,10 +92,11 @@ def page(j):
 <link rel="canonical" href="{url}">
 <link rel="stylesheet" href="storefront.css?v=12">
 <link rel="stylesheet" href="depth.css?v=1">
-<link rel="stylesheet" href="convert.css?v=1">
+<link rel="stylesheet" href="convert.css?v=2">
+<link rel="stylesheet" href="stage3d.css?v=1">
 <script type="application/ld+json">{ld}</script>
 </head>
-<body class="land" data-style="{j["style"]}">
+<body class="land" data-style="{j["style"]}" data-tint="{j["style"]}">
 <header class="bar">
   <a class="brand" href="index.html">the digital side</a>
 </header>
@@ -110,8 +118,11 @@ def page(j):
 
   <section aria-labelledby="does-title">
     <h2 id="does-title">What your visitor does</h2>
-    <ul class="does">
-{"".join(f"      <li><b>{e(a)}</b><span>{e(b)}</span></li>{chr(10)}" for a, b in j["does"])}    </ul>
+    <div class="scene">
+      {stage(j, "door")}
+      <ol>
+{"".join(f"        <li><b>{e(a)}</b><span class={chr(34)}then{chr(34)}>{e(b)}</span></li>{chr(10)}" for a, b in j["does"])}      </ol>
+    </div>
   </section>
 
   <section id="pick" aria-labelledby="pick-title">
@@ -137,11 +148,11 @@ def page(j):
 {"".join(f"      <details><summary>{e(q)}</summary><p>{e(a)}</p></details>{chr(10)}" for q, a in faq)}    </div>
   </section>
 
-  <section class="byjob" aria-labelledby="byjob-title">
-    <h2 id="byjob-title">Templates by business</h2>
-    <div>
-{by_job(j["slug"])}      <a href="find-your-style.html">Something else</a>
-    </div>
+  <section class="jobs" aria-labelledby="byjob-title">
+    <h2 id="byjob-title">Another kind of business?</h2>
+    <ul style="--cols:6">
+{by_job(j["slug"])}    </ul>
+    <div class="cta"><a class="buy ghost" href="find-your-style.html">Find your style</a></div>
   </section>
 </main>
 <footer>
@@ -151,6 +162,7 @@ def page(j):
   <a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a>
 </footer>
 <script src="referral.js?v=2"></script>
+<script src="stage3d.js?v=1"></script>
 <script src="catalog.js?v=3"></script>
 <script src="industry.js?v=1"></script>
 <script src="depth.js?v=1"></script>

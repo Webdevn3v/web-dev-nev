@@ -16,10 +16,11 @@
 <link rel="canonical" href="https://thedigitalside.org/hvac-website-template.html">
 <link rel="stylesheet" href="storefront.css?v=12">
 <link rel="stylesheet" href="depth.css?v=1">
-<link rel="stylesheet" href="convert.css?v=1">
+<link rel="stylesheet" href="convert.css?v=2">
+<link rel="stylesheet" href="stage3d.css?v=1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Template Library", "item": "https://thedigitalside.org/library.html"}, {"@type": "ListItem", "position": 2, "name": "HVAC website template for heating and cooling companies", "item": "https://thedigitalside.org/hvac-website-template.html"}]}</script>
 </head>
-<body class="land" data-style="copper-line">
+<body class="land" data-style="copper-line" data-tint="copper-line">
 <header class="bar">
   <a class="brand" href="index.html">the digital side</a>
 </header>
@@ -41,17 +42,21 @@
 
   <section aria-labelledby="does-title">
     <h2 id="does-title">What your visitor does</h2>
-    <ul class="does">
-      <li><b>Has no heat or air</b><span>Taps once to call or request service</span></li>
-      <li><b>Wants to know who is coming</b><span>Meets the family and saves a contact</span></li>
-      <li><b>Is comparing companies</b><span>Reads services and your story</span></li>
-    </ul>
+    <div class="scene">
+      <span class="st"><img src="shop/marsh-door.webp" alt="" loading="lazy" width="420" height="840"></span>
+      <ol>
+        <li><b>Has no heat or air</b><span class="then">Taps once to call or request service</span></li>
+        <li><b>Wants to know who is coming</b><span class="then">Meets the family and saves a contact</span></li>
+        <li><b>Is comparing companies</b><span class="then">Reads services and your story</span></li>
+      </ol>
+    </div>
   </section>
 
   <section id="pick" aria-labelledby="pick-title">
     <h2 id="pick-title">Pick one, or take all three</h2>
     <ul class="offers">
     <li data-offer="card">
+      <span class="st"><img src="shop/marsh-card.webp" alt="" loading="lazy" width="420" height="840"></span>
       <h3>Digital Business Card</h3>
       <p>Call, text, email, save.</p>
       <span class="price">$29</span>
@@ -62,6 +67,7 @@
       <p class="wordnote"></p>
     </li>
     <li data-offer="door">
+      <span class="st"><img src="shop/marsh-door.webp" alt="" loading="lazy" width="420" height="840"></span>
       <h3>Digital Door</h3>
       <p>Gives each visitor a next step.</p>
       <span class="price">$79</span>
@@ -72,6 +78,7 @@
       <p class="wordnote"></p>
     </li>
     <li data-offer="website">
+      <span class="st"><img src="shop/marsh-website.webp" alt="" loading="lazy" width="420" height="840"></span>
       <h3>Mobilized Website</h3>
       <p>Services, about and contact.</p>
       <span class="price">$149</span>
@@ -82,6 +89,7 @@
       <p class="wordnote"></p>
     </li>
     <li data-offer="kit" class="is-kit">
+      <span class="st fan"><img src="shop/marsh-card.webp" alt="" loading="lazy" width="420" height="840"><img src="shop/marsh-door.webp" alt="" loading="lazy" width="420" height="840"><img src="shop/marsh-website.webp" alt="" loading="lazy" width="420" height="840"></span>
       <h3>Connect the Dots Kit</h3>
       <p>All three, already linked.</p>
       <span class="price">$199</span>
@@ -115,18 +123,17 @@
     </div>
   </section>
 
-  <section class="byjob" aria-labelledby="byjob-title">
-    <h2 id="byjob-title">Templates by business</h2>
-    <div>
-      <a href="realtor-website-template.html">Real estate</a>
-      <a href="roofing-website-template.html">Roofing</a>
-      <a href="hvac-website-template.html" aria-current="page">Heating and cooling</a>
-      <a href="interior-designer-website-template.html">Interior design</a>
-      <a href="dentist-website-template.html">Dental</a>
-      <a href="law-firm-website-template.html">Law</a>
-      <a href="funeral-home-website-template.html">Funeral homes</a>
-      <a href="find-your-style.html">Something else</a>
-    </div>
+  <section class="jobs" aria-labelledby="byjob-title">
+    <h2 id="byjob-title">Another kind of business?</h2>
+    <ul style="--cols:6">
+      <li><a data-tint="golden-hour" href="realtor-website-template.html"><span class="st"><img src="shop/rivermore-card.webp" alt="" loading="lazy" width="420" height="840"></span><b>Real estate</b></a></li>
+      <li><a data-tint="high-vis" href="roofing-website-template.html"><span class="st"><img src="shop/northline-website.webp" alt="" loading="lazy" width="420" height="840"></span><b>Roofing</b></a></li>
+      <li><a data-tint="linen" href="interior-designer-website-template.html"><span class="st"><img src="shop/atelier-website.webp" alt="" loading="lazy" width="420" height="840"></span><b>Interior design</b></a></li>
+      <li><a data-tint="clearwater" href="dentist-website-template.html"><span class="st"><img src="shop/lumina-card.webp" alt="" loading="lazy" width="420" height="840"></span><b>Dental</b></a></li>
+      <li><a data-tint="brass-seal" href="law-firm-website-template.html"><span class="st"><img src="shop/frederick-card.webp" alt="" loading="lazy" width="420" height="840"></span><b>Law</b></a></li>
+      <li><a data-tint="candlelight" href="funeral-home-website-template.html"><span class="st"><img src="shop/hallow-card.webp" alt="" loading="lazy" width="420" height="840"></span><b>Funeral homes</b></a></li>
+    </ul>
+    <div class="cta"><a class="buy ghost" href="find-your-style.html">Find your style</a></div>
   </section>
 </main>
 <footer>
@@ -136,6 +143,7 @@
   <a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a>
 </footer>
 <script src="referral.js?v=2"></script>
+<script src="stage3d.js?v=1"></script>
 <script src="catalog.js?v=3"></script>
 <script src="industry.js?v=1"></script>
 <script src="depth.js?v=1"></script>
