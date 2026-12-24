@@ -1,0 +1,27 @@
+# Adds the next approved pin to pins.xml each morning. Pinterest reads that file and posts it.
+# Off switch: "on": false in pins/pins.json. Uses no paid service and no secret keys.
+name: Daily pin
+on:
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 pins/build-feed.py
+      - name: Save the feed if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add pins.xml
+          if git diff --cached --quiet; then echo "nothing new today"; exit 0; fi
+          git config user.name "daily-pin"
+          git config user.email "handled@thedigitalside.org"
+          git commit -m "Daily pin"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

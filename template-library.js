@@ -121,6 +121,15 @@
     filterStyles();
   }
 
+  /* what is in the zip: matches build.py in the templates repository */
+  const INCLUDED = {
+    card: ['Your digital business card page', 'Call, text, email and save-contact buttons'],
+    door: ['Your Digital Door page, from entrance to next step', 'Buttons that take each visitor to their next step'],
+    website: ['Your one-page mobile website', 'Sections for services, about and contact'],
+    kit: ['All three pages: card, Digital Door and website', 'Already linked to each other']
+  };
+  const ALWAYS = ['One settings file for your words, colors, photos and links', 'A START-HERE guide, from first edit to online', 'For one published website'];
+
   /* ---------- 3. one style, optional industry demos ---------- */
   let current = null;
   function showDetail(product, style, demo) {
@@ -136,6 +145,7 @@
     setBuy($('detail-buy'), style, product);
     $('detail-wording').textContent = wordingNote(style, product);
     $('detail-wording').hidden = !$('detail-wording').textContent;
+    $('detail-included').replaceChildren(...[...INCLUDED[product.key], ...ALWAYS].map(line => make('li', {}, line)));
     $('industries').replaceChildren(...style.demos.map(d => {
       const chip = make('button', { type: 'button', className: 'chip' }, industryName(d.industry));
       chip.setAttribute('aria-pressed', String(d === demo));

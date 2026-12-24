@@ -18,6 +18,7 @@
 <link rel="canonical" href="https://thedigitalside.org/">
 <link rel="stylesheet" href="storefront.css?v=12">
 <link rel="stylesheet" href="depth.css?v=1">
+<link rel="stylesheet" href="convert.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thedigitalside.org/#org","name":"The Digital Side","url":"https://thedigitalside.org/","logo":"https://thedigitalside.org/tds-logo.webp","email":"handled@thedigitalside.org"},{"@type":"WebSite","@id":"https://thedigitalside.org/#site","name":"The Digital Side","url":"https://thedigitalside.org/","publisher":{"@id":"https://thedigitalside.org/#org"}}]}</script>
 </head>
 <body>
@@ -99,6 +100,7 @@
   </div>
 </section>
 
+<div class="entries">
 <a class="library-entry" href="library.html">
   <span>
     <b>Template Library</b>
@@ -106,6 +108,14 @@
   </span>
   <i aria-hidden="true">→</i>
 </a>
+<a class="library-entry finder" href="find-your-style.html">
+  <span>
+    <b>Find your style</b>
+    <small>Three taps, one match</small>
+  </span>
+  <i aria-hidden="true">→</i>
+</a>
+</div>
 
 <section class="kit" aria-labelledby="kit-title" id="kit">
   <button type="button" class="kit-trio" id="kitTry" aria-label="Try the full Connect the Dots journey">
@@ -124,6 +134,15 @@
     </div>
     <p class="pick-wording" id="kitWording"></p>
   </div>
+</section>
+
+<section class="minis" aria-labelledby="minis-title">
+  <h2 id="minis-title">Start small</h2>
+  <ul>
+    <li><a href="about-me.html"><img src="starters/about-me-classic.webp" alt="" width="560" height="1120" loading="lazy"><b>About Me pages</b><span>Free</span></a></li>
+    <li><a href="request-forms.html"><img src="starters/request-form-soft-studio.webp" alt="" width="560" height="1120" loading="lazy"><b>Request Forms</b><span>$2 each</span></a></li>
+    <li><a href="founders-library.html"><img src="starters/fl-001.webp" alt="" width="720" height="932" loading="lazy"><b>Founder’s Library</b><span>From $9</span></a></li>
+  </ul>
 </section>
 
 <!-- TEMPORARILY HIDDEN 2026-12-21 (storefront readiness). Kept in source; remove the hidden attribute to restore. -->
@@ -302,6 +321,7 @@
 </dialog>
 
 <dialog class="viewer" id="viewer" aria-label="Live demo">
+  <a class="buy viewer-buy" id="viewerBuy"></a>
   <button type="button" class="viewer-close" id="viewerClose" aria-label="Close demo">✕</button>
   <div class="viewer-phone"><div class="viewer-screen"><iframe id="viewerFrame" title="Live demo"></iframe></div></div>
   <p class="viewer-note mono" id="viewerNote"></p>
@@ -311,8 +331,9 @@
 
 <script src="referral.js?v=2"></script>
 <script src="catalog.js?v=3"></script>
-<script src="storefront.js?v=6"></script>
+<script src="storefront.js?v=7"></script>
 <script src="navigation-state.js"></script>
 <script src="depth.js?v=1"></script>
+<script src="convert.js?v=1"></script>
 </body>
 </html>

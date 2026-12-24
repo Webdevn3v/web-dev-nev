@@ -39,6 +39,7 @@
 .style-grid .shot img[data-portrait-style="candlelight"],.style-grid .shot img[data-portrait-style="copper-line"]{object-position:center;filter:brightness(.9) saturate(.9)}
 .style-grid .style-link b{margin-bottom:12px}
 </style>
+<link rel="stylesheet" href="convert.css?v=1">
 </head>
 <body class="library">
 <header class="bar">
@@ -87,6 +88,10 @@
           <a class="buy" id="detail-buy">Buy now</a>
         </div>
         <p class="wording" id="detail-wording" hidden></p>
+        <div class="included">
+          <h2>What’s included</h2>
+          <ul id="detail-included"></ul>
+        </div>
         <div class="industries">
           <h2>Industry demos <span>Optional</span></h2>
           <div class="chips" id="industries" role="group" aria-label="Industry demos"></div>
@@ -106,8 +111,23 @@
       <li><a class="start forms" data-name="Request Forms" href="request-forms.html"><span class="deck" aria-hidden="true"><img src="starters/request-form-bold-block.webp" alt="" loading="lazy" width="560" height="1120"><img src="starters/request-form-garden.webp" alt="" loading="lazy" width="560" height="1120"><img src="starters/request-form-soft-studio.webp" alt="" loading="lazy" width="560" height="1120"></span><span><span class="cost">$2 each</span><b>Request Forms</b><span>Five pages that ask the right questions. Try them now; checkout opens soon.</span></span></a></li>
       <li><a class="start books" data-name="Founder's Library" href="founders-library.html"><span class="deck" aria-hidden="true"><img src="starters/fl-002.webp" alt="" loading="lazy" width="720" height="932"><img src="starters/fl-005.webp" alt="" loading="lazy" width="720" height="932"><img src="starters/fl-001.webp" alt="" loading="lazy" width="720" height="932"></span><span><span class="cost">From $9</span><b>Founder’s Library</b><span>Five practical guides. Look inside each one; checkout opens soon.</span></span></a></li>
     </ul>
-    <p class="helpline"><a href="help.html">Help and guides</a></p>
+    <p class="helpline"><a href="find-your-style.html">Not sure? Find your style</a></p>
   </section>
+
+<section class="byjob" aria-labelledby="byjob-title">
+  <h2 id="byjob-title">Templates by business</h2>
+  <div>
+    <a href="realtor-website-template.html">Real estate</a>
+    <a href="roofing-website-template.html">Roofing</a>
+    <a href="hvac-website-template.html">Heating and cooling</a>
+    <a href="interior-designer-website-template.html">Interior design</a>
+    <a href="dentist-website-template.html">Dental</a>
+    <a href="law-firm-website-template.html">Law</a>
+    <a href="funeral-home-website-template.html">Funeral homes</a>
+  </div>
+</section>
+
+    <p class="helpline"><a href="help.html">Help and guides</a></p>
 
   <noscript>
     <p class="none">The library needs JavaScript to load. Email <a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a> and ask for the template you want.</p>
@@ -132,7 +152,8 @@
 
 <script src="referral.js?v=2"></script>
 <script src="catalog.js?v=3"></script>
-<script src="template-library.js?v=6"></script>
+<script src="template-library.js?v=7"></script>
 <script src="depth.js?v=1"></script>
+<script src="convert.js?v=1"></script>
 </body>
 </html>

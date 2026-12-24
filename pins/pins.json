@@ -1,0 +1,84 @@
+{
+  "_how": "One pin a day goes into pins.xml, in this order, starting on `start`. Pinterest reads pins.xml and posts what is new. Set `on` to false to stop. Skip a pin with \"skip\": true. Add new pins at the end.",
+  "on": false,
+  "start": "2026-12-28",
+  "pins": [
+    {
+      "id": "ht-p01",
+      "image": "pins/ht-p01-free-about-me-pages.jpg",
+      "title": "Free About Me Page Templates: 5 One-Page Designs",
+      "description": "Five free one-page About Me website templates for freelancers, creators and small business owners. Add your photo or initials, a short introduction, your links and your socials. Try all five on your phone, then enter your email to download the one you like. Every download has a step-by-step guide.",
+      "link": "https://thedigitalside.org/about-me.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p01"
+    },
+    {
+      "id": "ht-p02",
+      "image": "pins/ht-p02-realtor-kit.jpg",
+      "title": "Realtor Website Template, Digital Card and Landing Page",
+      "description": "A digital business card, a landing page and a mobile website for real estate agents, designed as one set and already linked together. Golden Hour style, with a warm portrait and soft gold. Change your details in one settings file. $199, one-time purchase. Try the live demo first. Sample business shown.",
+      "link": "https://thedigitalside.org/realtor-website-template.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p02"
+    },
+    {
+      "id": "ht-p10",
+      "image": "pins/ht-p10-find-your-style.jpg",
+      "title": "Which Website Style Fits Your Business? Free Style Finder",
+      "description": "Answer three quick questions and see a matching template style for your business card, landing page or website. For realtors, contractors, designers, dental and law practices, and anyone else. Free, no email needed. Sample businesses shown.",
+      "link": "https://thedigitalside.org/find-your-style.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p10"
+    },
+    {
+      "id": "ht-p04",
+      "image": "pins/ht-p04-roofing-website.jpg",
+      "title": "Roofing Website Template for Contractors, Built for Phones",
+      "description": "A mobile website template for roofers and exterior contractors: services, about your crew, proof of your work and one clear next step. High Vis style, black with one bright signal. Try the live demo on your phone. $149, one-time purchase. Sample business shown.",
+      "link": "https://thedigitalside.org/roofing-website-template.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p04"
+    },
+    {
+      "id": "ht-p11",
+      "image": "pins/ht-p11-card-door-or-website.jpg",
+      "title": "Digital Business Card, Landing Page or Website: Which First?",
+      "description": "Start with how people find you. If you meet them in person, begin with a digital business card. If you share one link, begin with a landing page that guides them. If they look you up first, begin with a mobile website. Templates from $29, one-time purchase. Sample business shown.",
+      "link": "https://thedigitalside.org/library.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p11"
+    },
+    {
+      "id": "ht-p06",
+      "image": "pins/ht-p06-interior-designer-website.jpg",
+      "title": "Interior Designer Website Template in Cream and Clay",
+      "description": "A mobile website template for interior designers and studios, with large rooms, quiet type and a clear way to start a project. Linen style in cream and clay. Try the live demo on your phone. $149, one-time purchase. Sample business shown.",
+      "link": "https://thedigitalside.org/interior-designer-website-template.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p06"
+    },
+    {
+      "id": "ht-p05",
+      "image": "pins/ht-p05-put-your-page-online.jpg",
+      "title": "How to Put Your Website Online: 5 Simple Steps",
+      "description": "Have a website template and not sure what comes next? Unzip it, change the words, sign in to Netlify, drag the whole folder in and test it in a private window. Free step-by-step guide with fixes for the most common problems.",
+      "link": "https://thedigitalside.org/help.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p05#online"
+    },
+    {
+      "id": "ht-p08",
+      "image": "pins/ht-p08-law-firm-website.jpg",
+      "title": "Law Firm Website Template for Small Practices",
+      "description": "Website, landing page and digital business card templates for small law practices. Clients choose the situation they are in, then see a next step. Brass Seal style with serif type. From $29, one-time purchase. Try the live demo first. Sample business shown.",
+      "link": "https://thedigitalside.org/law-firm-website-template.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p08"
+    },
+    {
+      "id": "ht-p03",
+      "image": "pins/ht-p03-digital-business-cards.jpg",
+      "title": "Digital Business Card Ideas for Small Business",
+      "description": "Digital business card templates that open on any phone. People can tap to call, text, email or save your contact. Compare styles for contractors, designers, law offices and dental practices, then try each one live. $29 each, one-time purchase. Sample businesses shown.",
+      "link": "https://thedigitalside.org/library.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p03#digital-business-card"
+    },
+    {
+      "id": "ht-p07",
+      "image": "pins/ht-p07-dental-website.jpg",
+      "title": "Dental Website Template and Digital Business Card",
+      "description": "Website and digital business card templates for dental practices, in clean white and deep teal. Help visitors find a next step, see what a first visit is like and get directions. From $29, one-time purchase. Try the live demo first. Sample business shown.",
+      "link": "https://thedigitalside.org/dentist-website-template.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p07"
+    },
+    {
+      "id": "ht-p09",
+      "image": "pins/ht-p09-funeral-home-website.jpg",
+      "title": "Funeral Home Website Template with a Calm Layout",
+      "description": "A mobile website template for funeral homes, with large type, soft gold on black and one step at a time. Includes services, pre-planning and a clear way to reach a person. Candlelight style. $149, one-time purchase. Sample business shown.",
+      "link": "https://thedigitalside.org/funeral-home-website-template.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p09"
+    }
+  ]
+}

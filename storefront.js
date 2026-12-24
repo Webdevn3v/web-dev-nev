@@ -170,6 +170,9 @@ function fitFrame() {
 function openDemo(key) {
   frame.src = DEMO_PAGES[current][key];
   note.textContent = LOOKS[current].tag + ' · ' + LOOKS[current].industry + ' demo · ' + NOTES[key];
+  const chosen = key === 'kit' ? 'Connect the Dots Kit' : PRODUCTS.find(p => p.key === key).name;
+  $('viewerBuy').textContent = 'Buy ' + money(PRICES[key]);
+  setBuy($('viewerBuy'), BUY_LINKS[current][key], chosen);
   viewer.showModal();
   document.body.style.overflow = 'hidden';
   fitFrame();
