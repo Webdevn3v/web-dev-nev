@@ -1,113 +1,219 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head><meta name="robots" content="noindex">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lumina Dental Studio — Mobile Full Site</title>
-<meta name="theme-color" content="#1c2330">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumina Dental Studio | It’s been a while. That’s okay.</title>
+<meta name="theme-color" content="#0B6B66">
 <style>
-:root{
- --white:#fff;--off:#f8f9fb;--fog:#f0f3f7;--mint:#d6ede8;--mint2:#a8d5cc;--teal:#1a8a78;--tealD:#136659;--tealL:#2ab09a;--ink:#1c2330;--slate:#4a5568;--muted:#8a9ab0;--line:rgba(28,35,48,.11);
- --serif:Georgia,"Times New Roman",serif;--sans:"Gill Sans","Gill Sans MT",Calibri,system-ui,sans-serif;--mono:"Courier New",monospace
+@font-face{font-family:"Gabarito";src:url("gabarito-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
+:root{--teal:#0B6B66;--deep:#053B3A;--mint:#BDF0E2;--pink:#FF8E9E;--white:#FFFFFF}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--deep);font:450 1.14rem/1.45 Gabarito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2{font-weight:850;letter-spacing:-.035em;line-height:.94;text-wrap:balance}
+h2{font-size:clamp(2.7rem,12vw,5rem)}
+.in{width:min(1120px,100%);margin:auto;padding:0 20px}
+:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border:0;border-radius:18px;background:var(--pink);color:var(--deep);font:750 1.16rem/1 Gabarito,sans-serif;text-decoration:none;cursor:pointer}
+
+.hero{position:relative;background:var(--teal);color:#fff;overflow:hidden;padding-bottom:104px}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.bar b{font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
+.bar a{min-height:44px;display:inline-flex;align-items:center;font-weight:650}
+.hero h1{margin-top:14px;font-size:clamp(4rem,19.5vw,9.4rem);line-height:.84;letter-spacing:-.05em}
+.hero p{max-width:30ch;margin-top:18px;font-size:1.25rem}
+.hero .btn{margin-top:22px}
+.tooth{display:block;width:min(118%,560px);margin:26px 0 0 -9%;overflow:visible}
+.paste{position:absolute;left:-20px;right:-20px;bottom:-6px;width:calc(100% + 40px);height:112px;z-index:3}
+
+.feel{padding:64px 0 70px;background:var(--bg,#FFD9DE);transition:background .35s}
+.mouth{display:block;width:min(420px,100%);margin:18px auto 0}
+.feel output{display:block;margin-top:4px;text-align:center;font-weight:850;font-size:clamp(1.9rem,8.4vw,3rem);line-height:1;letter-spacing:-.03em;min-height:2.1em}
+.feel input{appearance:none;-webkit-appearance:none;display:block;width:100%;max-width:560px;height:60px;margin:8px auto 0;background:none;cursor:grab}
+.feel input::-webkit-slider-runnable-track{height:22px;border-radius:11px;background:#fff}
+.feel input::-moz-range-track{height:22px;border-radius:11px;background:#fff}
+.feel input::-webkit-slider-thumb{-webkit-appearance:none;width:58px;height:58px;margin-top:-18px;border-radius:50%;background:var(--teal);border:7px solid #fff;box-shadow:0 5px 0 rgba(5,59,58,.25)}
+.feel input::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--teal);border:7px solid #fff}
+.reply{max-width:34ch;min-height:6.2em;margin:16px auto 0;text-align:center;font-size:1.24rem}
+.feel .go{text-align:center}
+
+.time{padding:76px 0 70px}
+.time p{max-width:34ch;margin-top:16px}
+.tubes{margin:34px 0 0;padding:0;list-style:none;display:grid;gap:20px}
+.tubes li{position:relative}
+.tubes span{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:1.2rem}
+.tubes i{display:block;height:34px;margin-top:7px;width:var(--w);border-radius:8px 17px 17px 8px;background:linear-gradient(var(--teal) 0 30%,#fff 30% 36%,var(--mint) 36% 64%,#fff 64% 70%,var(--pink) 70%);box-shadow:inset 0 5px 5px rgba(255,255,255,.4),inset 0 -5px 6px rgba(5,59,58,.2),0 4px 0 #dcefeb}
+
+.stop{padding:70px 0 0;background:var(--pink);text-align:center;overflow:clip}
+.stop p{max-width:32ch;margin:16px auto 0;font-size:1.22rem}
+.hand{display:block;width:min(330px,82vw);margin:18px auto -34px;padding:0;border:0;background:none;color:inherit;cursor:pointer;transform:translateY(74px);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
+.hand svg{display:block;width:100%;overflow:visible}
+.hand[aria-pressed=true]{transform:translateY(6px)}
+.said{min-height:1.2em;margin-top:18px!important;font-weight:850;font-size:1.8rem!important;letter-spacing:-.02em}
+
+.ask{padding:74px 0}
+.ask details{border-top:3px solid var(--deep)}
+.ask details:last-child{border-bottom:3px solid var(--deep)}
+.ask summary{padding:20px 44px 20px 0;position:relative;font-weight:750;font-size:1.36rem;line-height:1.12;letter-spacing:-.015em;cursor:pointer;list-style:none}
+.ask summary::-webkit-details-marker{display:none}
+.ask summary::after{content:"";position:absolute;right:4px;top:26px;width:14px;height:14px;border:solid var(--teal);border-width:0 5px 5px 0;border-radius:2px;rotate:45deg;transition:rotate .2s}
+.ask [open] summary::after{rotate:225deg;top:34px}
+.ask details p{padding:0 30px 24px 0;max-width:52ch}
+.ask .list{margin-top:30px}
+
+.end{background:var(--deep);color:#fff;padding:72px 0 120px}
+.tel{display:block;margin-top:14px;font-weight:850;font-size:clamp(3rem,15.4vw,7rem);line-height:.95;letter-spacing:-.05em;color:var(--mint);text-decoration:none}
+.week{margin:32px 0 0;padding:0;list-style:none;max-width:460px}
+.week li{display:flex;justify-content:space-between;padding:9px 14px;border-radius:12px}
+.week .today{background:var(--teal);font-weight:750}
+.end p{margin-top:24px;max-width:36ch}
+
+@media(min-width:900px){
+  .hero{padding-bottom:130px}
+  .hero .cols{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:20px}
+  .tooth{width:100%;margin:0}
+  .time .in,.ask .in,.end .in{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:start}
+  .time .tubes,.ask .list{margin-top:0}
+  .tel{font-size:clamp(3rem,6.6vw,5.4rem);white-space:nowrap}
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--off);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}
-.page{max-width:620px;margin:auto;background:white;min-height:100dvh;overflow:hidden}
-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:rgba(255,255,255,.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(28,35,48,.06)}
-.logo{display:flex;gap:10px;align-items:center;font:400 1rem var(--serif)}.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--teal);color:white}.doorlink{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--teal)}
-.hero{background:var(--ink);color:white;padding:62px 22px 34px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;inset:auto -90px -150px auto;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(42,176,154,.2),transparent 66%)}
-.kicker{font:.65rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tealL)}h1{font:400 clamp(3.1rem,14vw,5rem)/.95 var(--serif);letter-spacing:-.05em;margin:18px 0}.hero em{color:var(--tealL);font-weight:400}.hero p{color:rgba(255,255,255,.62);line-height:1.7;max-width:480px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:14px 18px;border-radius:999px;background:var(--teal);color:white;font-weight:700;font-size:.84rem}.btn.ghost{border:1px solid rgba(255,255,255,.22);background:transparent}
-.snapshot{display:grid;grid-template-columns:repeat(3,1fr);background:var(--teal);color:white}.snap{padding:20px 14px;border-right:1px solid rgba(255,255,255,.15)}.snap:last-child{border:0}.snap b{display:block;font:400 1.45rem var(--serif)}.snap span{font-size:.65rem;line-height:1.2;color:rgba(255,255,255,.7)}
-.section{padding:34px 20px}.section.fog{background:var(--off)}.section.dark{background:var(--ink);color:white}.label{font:.64rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}.dark .label{color:var(--tealL)}h2{font:400 2rem/1.03 var(--serif);letter-spacing:-.03em;margin:0 0 12px}.lead{color:var(--slate);line-height:1.65;margin:0 0 20px;font-size:.92rem}.dark .lead{color:rgba(255,255,255,.62)}
-.hscroll{display:flex;gap:12px;overflow:auto;scroll-snap-type:x mandatory;padding:2px 0 10px;scrollbar-width:none}.card{flex:0 0 78%;scroll-snap-align:start;border:1px solid var(--line);border-radius:20px;padding:20px;background:white}.card .num{font:.62rem var(--mono);color:var(--teal)}.card h3{margin:18px 0 8px;font-size:1.06rem}.card p{margin:0;color:var(--slate);font-size:.84rem;line-height:1.55}
-details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{list-style:none;padding:17px 2px;display:flex;justify-content:space-between;gap:20px;font-weight:700;cursor:pointer}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--teal)}details[open] summary:after{content:"−"}details p{margin:-5px 0 18px;color:var(--slate);font-size:.88rem;line-height:1.6}
-.first{background:var(--mint);border-radius:24px;padding:22px}.first ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:s}.first li{counter-increment:s;padding:15px 0 15px 40px;position:relative;border-top:1px solid rgba(19,102,89,.14)}.first li:before{content:counter(s);position:absolute;left:0;top:14px;width:25px;height:25px;border-radius:50%;background:var(--teal);color:white;display:grid;place-items:center;font-size:.72rem}.first b{display:block}.first span{display:block;color:var(--slate);font-size:.82rem;margin-top:3px}
-.quote{border-left:2px solid var(--teal);padding-left:18px;margin:18px 0;color:var(--slate);font:italic 1.04rem/1.6 var(--serif)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.contact{padding:16px;border-radius:16px;background:var(--fog)}.contact small{display:block;color:var(--muted);margin-bottom:5px}.contact b{font-size:.86rem}
-.loop{padding:38px 20px 48px;background:var(--teal);color:white}.loop h2{font-size:2.25rem}.loop p{color:rgba(255,255,255,.72);line-height:1.55}.loop a{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-top:1px solid rgba(255,255,255,.22);font-weight:700}
-.note{font-size:.7rem;color:var(--muted);line-height:1.5;margin-top:14px}
-@media(min-width:700px){body{background:#e9eef0}.page{box-shadow:0 18px 70px rgba(28,35,48,.12)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hand,.feel,.ask summary::after{transition:none}}
 </style>
-<style>h1{font-family:system-ui,sans-serif;font-weight:650;letter-spacing:-.045em;font-size:clamp(2.1rem,6vw,4rem);line-height:1.05}</style></head>
+</head>
 <body>
-<main class="page">
-<nav><div class="logo"><span class="mark">✦</span>Lumina Dental Studio</div><a class="doorlink" href="./lumina-door.html">Faster way →</a></nav>
+<header class="hero">
+  <div class="in">
+    <div class="bar"><b>Lumina Dental Studio</b><a href="tel:+15555550177">Call us</a></div>
+    <div class="cols">
+      <div>
+        <h1>It’s been a while. That’s okay.</h1>
+        <p>Dr. Elias Morgan won’t lecture you. He’ll just take a look and tell you what he sees.</p>
+        <a class="btn" href="#feel">Find your kind of visit</a>
+      </div>
+      <svg class="tooth" viewBox="0 0 500 540" role="img" aria-label="Dr. Elias Morgan at Lumina Dental Studio">
+        <defs><clipPath id="m"><path d="M250 62C205 20 60-6 22 96c-28 76 6 150 30 214 24 66 22 216 82 222 62 6 50-150 116-150s54 156 116 150c60-6 58-156 82-222 24-64 58-138 30-214C440-6 295 20 250 62z"/></clipPath></defs>
+        <g clip-path="url(#m)"><rect width="500" height="540" fill="#BDF0E2"/><image href="dental-elias.jpg" x="-32" y="-34" width="560" height="667" preserveAspectRatio="xMidYMin slice"/></g>
+      </svg>
+    </div>
+  </div>
+  <svg class="paste" viewBox="0 0 800 112" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-10 74C90 18 150 116 270 70S430 22 540 66s150 42 280-4V130H-10z" fill="#FFD9DE" id="under"/>
+    <g fill="none" stroke-linecap="round"><path d="M-10 62C90 6 150 104 270 58S430 10 540 54s150 42 280-4" stroke="#fff" stroke-width="38"/><path d="M-10 52C90-4 150 94 270 48S430 0 540 44s150 42 280-4" stroke="#FF8E9E" stroke-width="9"/><path d="M-10 71C90 15 150 113 270 67S430 19 540 63s150 42 280-4" stroke="#35B8A8" stroke-width="9"/></g>
+  </svg>
+</header>
 
-<section class="hero">
- <div class="kicker">Welcome to Lumina</div>
- <h1>Dental care at your pace.</h1>
- <p>Advanced dental technology, a calm modern space, and a care team that genuinely listens — so every visit feels different.</p>
- <div class="hero-actions"><a class="btn" href="#book">Plan your visit →</a><a class="btn ghost" href="tel:+15555550177">Call Lumina</a></div>
+<section class="feel" id="feel">
+  <div class="in">
+    <h2>How do you feel about the dentist?</h2>
+    <svg class="mouth" viewBox="0 0 400 190" aria-hidden="true"><path id="lip" fill="#053B3A"/><path id="teeth" fill="#fff"/><path id="gap" stroke="#053B3A" stroke-width="3" fill="none"/></svg>
+    <output id="mood" for="how"></output>
+    <input id="how" type="range" min="0" max="100" value="12" aria-label="How do you feel about the dentist?">
+    <p class="reply" id="reply" aria-live="polite"></p>
+    <p class="go"><a class="btn" href="tel:+15555550177">Call and book it</a></p>
+  </div>
 </section>
 
-<div class="snapshot" aria-label="Explore the practice">
- <div class="snap"><b>Explore</b><span>Care options</span></div>
- <div class="snap"><b>Prepare</b><span>For your visit</span></div>
- <div class="snap"><b>Connect</b><span>With the team</span></div>
-</div>
-
-<section class="section" id="services">
- <div class="label">What we offer</div><h2>Care for every stage of life.</h2><p class="lead">Explore care options and find the information that matters to you.</p>
- <div class="hscroll">
-  <article class="card"><span class="num">01</span><h3>General Dentistry</h3><p>Cleanings, digital X-rays, fillings, and comprehensive exams.</p></article>
-  <article class="card"><span class="num">02</span><h3>Teeth Whitening</h3><p>In-office whitening and custom take-home trays tailored to sensitivity.</p></article>
-  <article class="card"><span class="num">03</span><h3>Veneers + Cosmetics</h3><p>Porcelain veneers, composite bonding, and precision smile makeovers.</p></article>
-  <article class="card"><span class="num">04</span><h3>Clear Aligners</h3><p>Invisalign and comparable systems for discreet orthodontic treatment.</p></article>
-  <article class="card"><span class="num">05</span><h3>Dental Implants</h3><p>Single-tooth and full-arch options with guided surgery technology.</p></article>
-  <article class="card"><span class="num">06</span><h3>Sedation Dentistry</h3><p>Nitrous oxide and oral conscious sedation options for anxious patients.</p></article>
- </div>
+<section class="time">
+  <div class="in">
+    <div><h2>How long will this take?</h2><p>Real chair time, squeezed out to scale, so you know what to tell your boss.</p></div>
+    <ul class="tubes">
+      <li><span>Kid’s first visit <b>25 min</b></span><i style="--w:28%"></i></li>
+      <li><span>Filling <b>40 min</b></span><i style="--w:44%"></i></li>
+      <li><span>Checkup and cleaning <b>50 min</b></span><i style="--w:56%"></i></li>
+      <li><span>Whitening <b>60 min</b></span><i style="--w:67%"></i></li>
+      <li><span>Crown <b>90 min</b></span><i style="--w:100%"></i></li>
+    </ul>
+  </div>
 </section>
 
-<section class="section fog">
- <div class="label">The practice</div><h2>Meet the team</h2>
- <p class="lead">Dr. Elias Morgan believes that great dentistry should feel personal, clear, and comfortable.</p>
- <details><summary>Thoughtful dentistry</summary><p>Explore treatment options and ask about the technology or approach that fits your needs.</p></details>
- <details><summary>Questions about costs?</summary><p>Contact the practice to discuss treatment estimates, insurance, and payment options.</p></details>
- <details><summary>Plan around your day</summary><p>Ask the team about current appointment times and availability.</p></details>
+<section class="stop">
+  <div class="in">
+    <h2>Left hand up means stop.</h2>
+    <p>Any time, any reason. Everything comes out of your mouth and nobody asks why. Try it.</p>
+    <p class="said" id="said" aria-live="polite"></p>
+    <button class="hand" id="hand" type="button" aria-pressed="false" aria-label="Raise your hand">
+      <svg viewBox="0 0 300 330" aria-hidden="true"><path d="M92 330V214C70 190 40 158 26 138c-10-15 8-32 24-20l44 38V52c0-24 34-24 34 0v72-96c0-25 36-25 36 0v96-84c0-24 34-24 34 0v92-58c0-23 32-23 32 0v136c0 40-14 58-22 74v46z" fill="#fff" stroke="#053B3A" stroke-width="9" stroke-linejoin="round"/><path d="M128 124v26M164 124v26M198 132v20" stroke="#053B3A" stroke-width="7" stroke-linecap="round"/><path d="M84 288h132v52H84z" fill="#0B6B66" stroke="#053B3A" stroke-width="9" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
 </section>
 
-<section class="section">
- <div class="first" id="book"><div class="label">First visit</div><h2>Your first visit</h2>
-  <ol>
-   <li><b>Ask about availability</b><span>Connect with the practice to find an appointment time.</span></li>
-   <li><b>Get ready</b><span>Complete any forms provided before your appointment.</span></li>
-   <li><b>Your visit</b><span>Discuss your needs, ask questions, and learn what to expect.</span></li>
-   <li><b>Your next steps</b><span>Talk through appropriate options, timing, and costs.</span></li>
-  </ol>
- </div>
+<section class="ask">
+  <div class="in">
+    <h2>Asked at the front desk</h2>
+    <div class="list">
+      <details><summary>Will it be expensive?</summary><p>You get the price in writing before anything starts. If it can wait, Dr. Morgan will say so.</p></details>
+      <details><summary>Do you take my insurance?</summary><p>Read us the name on your card when you call. We’ll check it while you’re on the phone.</p></details>
+      <details><summary>Something hurts right now.</summary><p>Call, don’t email. We keep time open every day for pain and broken teeth.</p></details>
+      <details><summary>Can I bring my kid along?</summary><p>Yes. There’s a corner with books and a fish named Floss.</p></details>
+    </div>
+  </div>
 </section>
 
-<section class="section dark">
- <div class="label">Comfort matters</div><h2>If dental visits make you nervous</h2>
- <p class="lead">If past experiences or anxiety have kept you away, start with a conversation about what could help.</p>
- <div class="quote">Your comfort matters. Questions are welcome.</div>
- <a class="btn" href="./lumina-door.html">Take the anxiety-friendly path →</a>
+<section class="end" id="book">
+  <div class="in">
+    <div><h2>Ready when you are.</h2><a class="tel" href="tel:+15555550177">555 555 0177</a><p>Suite 140, with free parking right out front.</p></div>
+    <div>
+      <ul class="week" id="week">
+        <li data-d="1"><span>Monday</span><span>7 am to 4 pm</span></li>
+        <li data-d="2"><span>Tuesday</span><span>7 am to 4 pm</span></li>
+        <li data-d="3"><span>Wednesday</span><span>10 am to 7 pm</span></li>
+        <li data-d="4"><span>Thursday</span><span>7 am to 4 pm</span></li>
+        <li data-d="5"><span>Friday</span><span>7 am to 1 pm</span></li>
+        <li data-d="6"><span>Saturday</span><span>Closed</span></li>
+        <li data-d="0"><span>Sunday</span><span>Closed</span></li>
+      </ul>
+      <p><a href="lumina-door.html?view=paths">Open the Digital Door</a></p>
+    </div>
+  </div>
 </section>
 
-<section class="section" id="faq">
- <div class="label">Good to know</div><h2>Answers to common questions.</h2>
- <details><summary>Do you accept insurance?</summary><p>Contact the office with your plan details to ask about current coverage and payment options.</p></details>
- <details><summary>What if I haven’t been in years?</summary><p>You will not be judged. The team will meet you where you are and create a realistic plan.</p></details>
- <details><summary>How long is a new patient visit?</summary><p>Appointment length depends on your needs. The team can help you plan your visit.</p></details>
- <details><summary>Do you see children?</summary><p>Ask the team about available appointments and care for younger patients.</p></details>
- <details><summary>What payment options are available?</summary><p>Reach out to discuss payment methods and potential financing.</p></details>
- <details><summary>How do I handle a dental emergency?</summary><p>Call the office for guidance. For severe or life-threatening symptoms, seek urgent medical care.</p></details>
-</section>
+<script>
+(() => {
+  const el = (id) => document.getElementById(id);
+  const moods = [
+    [22, 'Haven’t been in years.', 'Then we start small. The first visit is a chat, X-rays and a look around. No drilling that day.', '#FFD9DE'],
+    [48, 'I get really nervous.', 'Ask for the first slot so you’re not sitting there waiting. Bring headphones. You can stop him any time.', '#FFE7DA'],
+    [76, 'It’s fine, I guess.', 'Good news: a checkup is 50 minutes. We’ll text you when it’s time to head over.', '#DDF4EE'],
+    [101, 'I kind of love it.', 'You’re our favorite kind of strange. We open at 7, and yes, you can pick your toothbrush color.', '#BDF0E2']
+  ];
+  const draw = () => {
+    const v = +el('how').value;
+    const k = (v - 50) / 50;            /* -1 frown to 1 grin */
+    const open = 16 + Math.max(0, k) * 74;
+    const y = 92 - k * 34;
+    const c = y + k * 118;
+    el('lip').setAttribute('d', `M34 ${y}Q200 ${c - open * 0.5} 366 ${y}Q200 ${c + open * 1.5} 34 ${y}z`);
+    const show = Math.max(0, k);
+    el('teeth').setAttribute('d', show > 0.12 ? `M62 ${y + 9 * show}Q200 ${c - open * 0.5 + 9} 338 ${y + 9 * show}Q200 ${c + open * 0.62} 62 ${y + 9 * show}z` : '');
+    el('gap').setAttribute('d', show > 0.3 ? [130, 165, 200, 235, 270].map((x) => {
+      const t = (x - 34) / 332;
+      const top = (1 - t) ** 2 * y + 2 * t * (1 - t) * (c - open * 0.5) + t * t * y;
+      return `M${x} ${top + 5}V${top + open * 0.5 * 4 * t * (1 - t)}`;
+    }).join('') : '');
+    const m = moods.find((x) => v < x[0]);
+    if (el('mood').textContent !== m[1]) {
+      el('mood').textContent = m[1];
+      el('reply').textContent = m[2];
+      el('feel').style.setProperty('--bg', m[3]);
+      el('under').setAttribute('fill', m[3]);
+    }
+  };
+  el('how').addEventListener('input', draw);
+  draw();
 
-<section class="section fog" id="visit">
- <div class="label">Visit Lumina</div><h2>Everything you need before you go.</h2>
- <div class="contact-grid">
-  <div class="contact"><small>Appointments</small><b>Find a time that works</b></div>
-  <div class="contact"><small>Questions</small><b>Get in touch with our team</b></div>
-  <div class="contact"><small>Before you visit</small><b>Review your confirmation</b></div>
-  <div class="contact"><small>Getting here</small><b>Confirm the address and arrival details with the office</b></div>
- </div>
-</section>
+  el('hand').addEventListener('click', () => {
+    const up = el('hand').getAttribute('aria-pressed') !== 'true';
+    el('hand').setAttribute('aria-pressed', String(up));
+    el('said').textContent = up ? 'Stopped. Take your time.' : '';
+  });
 
-<section class="loop">
- <div class="label" style="color:#d6ede8">The faster loop</div>
- <h2>Know what you came for?</h2><p>Go straight to what matters to you.</p>
- <a href="./lumina-door.html?view=paths"><span>Explore your care options</span><span>→</span></a>
-</section>
-</main>
-<script src="navigation-state.js"></script><script src="demo-label.js?v=9" defer></script></body>
+  const now = document.querySelector(`#week [data-d="${new Date().getDay()}"]`);
+  if (now) now.className = 'today';
+})();
+</script>
+<script src="navigation-state.js"></script>
+<script src="demo-label.js?v=9" defer></script>
+</body>
 </html>
