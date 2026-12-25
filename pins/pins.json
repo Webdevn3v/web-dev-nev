@@ -8,14 +8,8 @@
       "image": "pins/ht-p01-free-about-me-pages.jpg",
       "title": "Free About Me Page Templates: 5 One-Page Designs",
       "description": "Five free one-page About Me website templates for freelancers, creators and small business owners. Add your photo or initials, a short introduction, your links and your socials. Try all five on your phone, then enter your email to download the one you like. Every download has a step-by-step guide.",
-      "link": "https://thedigitalside.org/about-me.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p01"
-    },
-    {
-      "id": "ht-p02",
-      "image": "pins/ht-p02-realtor-kit.jpg",
-      "title": "Realtor Website Template, Digital Card and Landing Page",
-      "description": "A digital business card, a landing page and a mobile website for real estate agents, designed as one set and already linked together. Golden Hour style, with a warm portrait and soft gold. Change your details in one settings file. $199, one-time purchase. Try the live demo first. Sample business shown.",
-      "link": "https://thedigitalside.org/realtor-website-template.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p02"
+      "link": "https://thedigitalside.org/about-me.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p01",
+      "skip": true
     },
     {
       "id": "ht-p10",
@@ -23,6 +17,13 @@
       "title": "Which Website Style Fits Your Business? Free Style Finder",
       "description": "Answer three quick questions and see a matching template style for your business card, landing page or website. For realtors, contractors, designers, dental and law practices, and anyone else. Free, no email needed. Sample businesses shown.",
       "link": "https://thedigitalside.org/find-your-style.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p10"
+    },
+    {
+      "id": "ht-p02",
+      "image": "pins/ht-p02-realtor-kit.jpg",
+      "title": "Realtor Website Template, Digital Card and Landing Page",
+      "description": "A digital business card, a landing page and a mobile website for real estate agents, designed as one set and already linked together. Golden Hour style, with a warm portrait and soft gold. Change your details in one settings file. $199, one-time purchase. Try the live demo first. Sample business shown.",
+      "link": "https://thedigitalside.org/realtor-website-template.html?utm_source=pinterest&utm_medium=social&utm_campaign=honey-trap&utm_content=ht-p02"
     },
     {
       "id": "ht-p04",
