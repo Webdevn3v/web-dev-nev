@@ -1,11 +1,12 @@
-/* Marks fictional-business demo pages as demonstration content (2026-12-21).
+/* Credits template previews to The Digital Side.
    When a demo is opened on its own, for example from a pin or a shared link, it also
    offers the way back to the template (2026-12-23). Inside the shop's demo window it
-   shows the label only, because that window has its own Buy button. */
+   shows nothing, because that window has its own Buy button. */
 (function () {
   if (document.getElementById('tds-demo-label')) return;
   var alone = false;
   try { alone = window.top === window.self; } catch (e) { alone = false; }
+  if (!alone) return;
 
   /* start of the file name -> style in the Template Library */
   var STYLES = [
@@ -36,21 +37,17 @@
   var d = document.createElement('div');
   d.id = 'tds-demo-label';
   d.setAttribute('role', 'note');
-  if (alone) {
-    d.className = 'shop';
-    var t = document.createElement('span');
-    t.textContent = 'Fictional business';
-    /* a card fills the whole screen with buttons at the bottom, so its bar goes on top */
-    if (product === 'digital-business-card') d.classList.add('top');
-    var a = document.createElement('a');
-    a.href = shop;
-    a.textContent = match ? 'Get this template' : 'See templates';
-    d.append(t, a);
-  } else {
-    d.textContent = 'Demonstration content. Fictional business, example details.';
-  }
+  d.className = 'shop';
+  var t = document.createElement('span');
+  t.textContent = 'Template by The Digital Side';
+  /* a card fills the whole screen with buttons at the bottom, so its bar goes on top */
+  if (product === 'digital-business-card') d.classList.add('top');
+  var a = document.createElement('a');
+  a.href = shop;
+  a.textContent = match ? 'Get this template' : 'See templates';
+  d.append(t, a);
   document.body.appendChild(d);
-  if (!alone || d.classList.contains('top')) return;
+  if (d.classList.contains('top')) return;
 
   /* stay clear of a demo's own bottom bar */
   function place() {

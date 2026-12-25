@@ -68,7 +68,7 @@ for (const style of styles) {
   b.type = 'button';
   b.className = 'chip';
   b.setAttribute('aria-pressed', 'false');
-  /* shoppers see the style name, never the sample business name */
+  /* shoppers see the style name, never the business name in the preview */
   b.textContent = LOOKS[style].tag;
   b.addEventListener('click', () => pick(style, true));
   rail.append(b);
