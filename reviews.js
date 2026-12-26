@@ -1,7 +1,7 @@
 /* Customer reviews. Only real ones, in the customer's own words, with their OK.
    To add one, copy this line into REVIEWS below. The review email gives you item and pick.
-   { name: 'First name L.', business: 'What they do', item: 'bracelet', pick: 'white', stars: 5, words: 'Exactly what they wrote.', free: false },
-   The picture comes from item and pick. free: true shows "Got it free", which has to be said when someone didn't pay. */
+   { name: 'First name L.', business: 'What they do', item: 'bracelet', pick: 'white', stars: 5, words: 'Exactly what they wrote.', free: false, photo: '' },
+   The picture comes from item and pick, unless photo names their own picture, like 'reviews/anna.webp'. free: true shows "Got it free", which has to be said when someone didn't pay. */
 const REVIEWS = [];
 
 const REVIEW_ITEMS = (() => {
@@ -33,7 +33,7 @@ const REVIEW_ITEMS = (() => {
   };
   const add = (parent, tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; parent.append(e); return e; };
   const photo = (parent, got) => {
-    const box = add(parent, 'span', '', 'pic' + (got.pieces ? ' whole' : got.top ? ' top' : ''));
+    const box = add(parent, 'span', '', 'pic' + (got.mine ? ' mine' : got.pieces ? ' whole' : got.top ? ' top' : ''));
     const img = add(box, 'img');
     img.src = got.image; img.alt = got.name + ', ' + got.pick; img.loading = 'lazy';
     return box;
@@ -41,21 +41,22 @@ const REVIEW_ITEMS = (() => {
 
   const row = document.getElementById('reviewRow');
   if (row) {
-    /* open spots: each one asks a question and opens the form with that product chosen */
+    /* what the shop says about each piece. A real review of a piece takes its spot. */
     const OPEN = [
-      ['bracelet', 'white', 'What do people say when you tap it?'],
-      ['door', 'golden-hour', 'What makes yours different?'],
-      ['website', 'clearwater', 'How easy was it to make it yours?'],
-      ['keychain', 'white', 'Where do you wear yours?'],
-      ['free', 'soft-neutral', 'What did you make with it?'],
-      ['card', 'high-vis', 'Who did you share it with first?']
+      ['bracelet', 'white', 'Made by hand, so it looks like jewelry, not tech. One tap opens your page.'],
+      ['door', 'golden-hour', 'Most links drop people on a list. This one greets them, then shows them where to go.'],
+      ['website', 'clearwater', 'Change the words, photos and colors yourself. No code. No monthly fee to The Digital Side.'],
+      ['keychain', 'white', 'Clip it on your bag. No more digging around for a paper card.'],
+      ['free', 'soft-neutral', 'Make it on your phone and keep it. Yes, really free.'],
+      ['card', 'high-vis', 'Everything someone needs to reach you, in one place.']
     ];
     window.showReviews = list => {
       row.textContent = '';
+      document.getElementById('reviews-title').textContent = list.length ? 'Reviews' : 'Why it’s different';
       list.forEach(r => {
         const got = find(r.item, r.pick);
         const li = add(row, 'li', '', 'review');
-        if (got) photo(li, got);
+        if (got) photo(li, r.photo ? { ...got, image: r.photo, pieces: false, top: false } : got);
         const stars = add(li, 'span', '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars), 'stars');
         stars.setAttribute('role', 'img');
         stars.setAttribute('aria-label', r.stars + ' out of 5 stars');
@@ -71,11 +72,10 @@ const REVIEW_ITEMS = (() => {
         a.href = 'review.html?item=' + item + '&pick=' + pick;
         const got = find(item, pick);
         photo(a, got).firstChild.alt = '';
-        add(a, 'span', '☆☆☆☆☆', 'stars').setAttribute('aria-hidden', 'true');
         add(a, 'p', ask);
         const who = add(a, 'div');
         add(who, 'b', got.name);
-        add(who, 'span', 'Got one? Leave a review →', 'got');
+        add(who, 'span', 'Got yours? Leave a review →', 'got');
       });
     };
     window.showReviews(REVIEWS);
@@ -85,11 +85,44 @@ const REVIEW_ITEMS = (() => {
   if (!form) return;
   const f = form.elements;
   const seen = document.getElementById('rSeen');
+  let own = '', ownSent = false;
+  const PIECES = ['bracelet', 'keychain', 'charm', 'duo'];
+  const pieceNow = () => PIECES.includes(f.thing.value);
   const show = () => {
     const got = find(f.thing.value, f.pick.value);
+    const mine = own && pieceNow();
     seen.textContent = '';
-    if (got) photo(seen, got);
+    if (got) photo(seen, mine ? { ...got, image: 'data:image/jpeg;base64,' + own, pieces: false, top: false, mine: true } : got);
+    document.getElementById('rPhotoBox').hidden = !pieceNow();
+    document.getElementById('rPhotoText').textContent = mine ? 'Change photo' : 'Add your own photo';
+    document.getElementById('rPhotoDrop').hidden = !mine;
   };
+  /* shrink the photo and redraw it, which also removes hidden details like where it was taken */
+  const file = document.getElementById('rPhoto');
+  file.addEventListener('change', async () => {
+    const msg = form.querySelector('.form-msg');
+    const chosen = file.files[0];
+    file.value = '';
+    if (!chosen) return;
+    const url = URL.createObjectURL(chosen);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const size = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * size); c.height = Math.round(img.naturalHeight * size);
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, 0, 0, c.width, c.height);
+      own = c.toDataURL('image/jpeg', .84).split(',')[1];
+      ownSent = false;
+      msg.textContent = '';
+      show();
+    } catch { msg.textContent = 'That photo didn’t open. Try another one.'; }
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById('rPhotoDrop').addEventListener('click', () => { own = ''; show(); });
   const fill = pick => {
     const kind = REVIEW_ITEMS[f.thing.value];
     document.getElementById('rPickBox').hidden = !kind;
@@ -118,10 +151,22 @@ const REVIEW_ITEMS = (() => {
     button.disabled = true;
     msg.textContent = 'Sending…';
     const got = find(f.thing.value, f.pick.value);
+    const mine = own && pieceNow();
+    if (mine && !ownSent) {
+      try {
+        const p = await fetch('https://tds-hq.app.n8n.cloud/webhook/tds-review-photo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ photo: own, name: f.name.value.trim(), email: f.email.value.trim(), got: got.name + ', ' + got.pick, trap: f._gotcha.value }) });
+        if (!p.ok || !(await p.json()).sent) throw 0;
+        ownSent = true;
+      } catch {
+        button.disabled = false;
+        msg.textContent = 'Your photo didn’t send. Try again, or remove it and send just your words.';
+        return;
+      }
+    }
     try {
       const r = await fetch('https://formspree.io/f/mjyvrdnj', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({
         form: 'Review', got: got.name + ', ' + got.pick, stars: f.stars.value, words: f.words.value.trim(), name: f.name.value.trim(), business: f.business.value.trim(),
-        got_it_free: f.free.checked ? 'yes' : 'no', ok_to_publish: 'yes', email: f.email.value.trim(), item: f.thing.value, pick: f.pick.value,
+        got_it_free: f.free.checked ? 'yes' : 'no', photo: mine ? 'yes, in a separate email' : 'no', ok_to_publish: 'yes', email: f.email.value.trim(), item: f.thing.value, pick: f.pick.value,
         _replyto: f.email.value.trim(), _subject: 'New review: ' + f.stars.value + ' stars, ' + got.name + ', from ' + f.name.value.trim() }) });
       if (!r.ok) throw 0;
       const done = document.createElement('div');

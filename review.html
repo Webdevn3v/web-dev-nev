@@ -23,6 +23,7 @@
 <div class="field"><label for="rItem">What did you get?</label><select id="rItem" name="thing"><option value="">Choose one</option></select></div>
 <div class="field" id="rPickBox" hidden><label for="rPick" id="rPickLabel">Which style?</label><select id="rPick" name="pick"></select></div>
 <div class="review-seen" id="rSeen"></div>
+<div class="photo-row" id="rPhotoBox" hidden><label class="photo-add"><input type="file" id="rPhoto" accept="image/*"><span id="rPhotoText">Add your own photo</span></label><button type="button" id="rPhotoDrop" hidden>Remove</button></div>
 <fieldset><legend class="sr-only">Stars</legend><label class="pick-star"><input type="radio" name="stars" value="5" aria-label="5 stars"><span aria-hidden="true">★</span></label><label class="pick-star"><input type="radio" name="stars" value="4" aria-label="4 stars"><span aria-hidden="true">★</span></label><label class="pick-star"><input type="radio" name="stars" value="3" aria-label="3 stars"><span aria-hidden="true">★</span></label><label class="pick-star"><input type="radio" name="stars" value="2" aria-label="2 stars"><span aria-hidden="true">★</span></label><label class="pick-star"><input type="radio" name="stars" value="1" aria-label="1 star"><span aria-hidden="true">★</span></label></fieldset>
 <div class="field"><label for="rWords">Your review</label><textarea id="rWords" name="words" rows="4" maxlength="400"></textarea></div>
 <div class="field"><label for="rName">Name to show</label><input id="rName" name="name" autocomplete="name" maxlength="60"></div>
@@ -30,7 +31,7 @@
 <div class="field"><label for="rEmail">Email (never shown)</label><input id="rEmail" name="email" type="email" autocomplete="email" required></div>
 <div class="sr-trap" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off"></div>
 <label class="tick"><input type="checkbox" name="free">I got it free</label>
-<label class="tick"><input type="checkbox" name="ok">My review and name can be shown online</label>
+<label class="tick"><input type="checkbox" name="ok">My review, name and photo can be shown online</label>
 <p class="form-msg" role="status"></p>
 <button type="submit" class="buy">Send review</button>
 <p class="fine"><a href="privacy.html">Privacy</a></p>
