@@ -72,7 +72,7 @@
 .jobs li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
 .jobs a[aria-current]{outline:2px solid var(--a);outline-offset:2px}
 .jobs a:focus-visible{outline:2px solid #FFF9F0;outline-offset:3px}
-@media(min-width:860px){.jobs ul{grid-template-columns:repeat(var(--cols,7),1fr);gap:12px}.jobs a{height:230px}.jobs .st{--w:96px}.jobs li:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch}}
+@media(min-width:860px){.jobs ul{grid-template-columns:repeat(var(--cols,8),1fr);gap:12px}.jobs a{height:230px}.jobs .st{--w:96px}.jobs li:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch}}
 
 /* ---------- business pages ---------- */
 .land[data-tint]::before,.finder-page::before{content:"";position:absolute;inset:0 0 auto;height:820px;z-index:-1;background:radial-gradient(75% 48% at 50% 44%,color-mix(in srgb,var(--a) 34%,transparent),transparent),linear-gradient(180deg,color-mix(in srgb,var(--b) 70%,#080808),#080808);transition:background .8s}

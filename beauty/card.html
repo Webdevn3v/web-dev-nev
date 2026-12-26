@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Digital Business Card</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<!-- Everything you need to change lives in settings.js. You do not need to edit this file. -->
+<script src="settings.js"></script>
+<style>
+:root{--ink:#17110d;--paper:#fbf7f0;--gold:#b9905d;--gold-light:#e1c79e;--display:'Bodoni Moda',Georgia,serif;--sans:'Karla',Arial,sans-serif;--ease-out:cubic-bezier(.23,1,.32,1);--photo:none}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#1a120c;color:#fff;font-family:var(--sans);overflow:hidden}
+a{text-decoration:none;color:inherit}
+.card{position:relative;height:100dvh;min-height:100vh;background:#1a120c var(--photo) center 12%/cover no-repeat;display:flex;align-items:flex-end}
+@supports (height:100dvh){.card{min-height:0}}
+.card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,7,5,0) 28%,rgba(10,7,5,.38) 57%,rgba(10,7,5,.94) 100%)}
+.glint{position:absolute;width:9px;height:9px;border-radius:50%;left:73%;top:38%;background:radial-gradient(circle,rgba(255,248,232,.95) 0%,rgba(255,240,208,.4) 45%,transparent 75%);opacity:0;filter:blur(1px);pointer-events:none;z-index:1;animation:glintOnce 1.6s ease-in-out .6s 1 both}
+@keyframes glintOnce{0%{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(1.15) translateX(4px)}55%{opacity:.8;transform:scale(1) translateX(11px)}100%{opacity:0;transform:scale(.7) translateX(17px)}}
+.identity{position:relative;z-index:2;width:100%;max-width:640px;margin:0 auto;padding:0 24px max(22px,env(safe-area-inset-bottom));text-align:center;text-shadow:0 2px 10px #000}
+.business{font-size:.6875rem;letter-spacing:.22em;text-transform:uppercase;color:#fff}
+h1{font:400 clamp(2.6rem,10vw,4.5rem)/.95 var(--display);letter-spacing:.05em;margin:10px 0}
+.meta{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.8}
+.actions{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.ha{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 13px;border:1px solid #bfbab3;border-radius:999px;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);color:#fff;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;flex:1 1 0;max-width:118px;white-space:nowrap;text-shadow:none;transition:transform 140ms var(--ease-out),background-color 140ms var(--ease-out)}
+.ha span{font-size:.8rem;line-height:1}
+.ha:active{transform:scale(.96);background-color:rgba(12,9,6,.85)}
+.utility{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:13px}
+.utility a{font-size:.65rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.55);padding:2px 2px 3px}
+.notice{padding:24px;font:16px/1.5 Arial,sans-serif;color:#fff}
+@media(max-height:620px){h1{font-size:2rem}.utility{gap:3px;margin-top:6px}.ha{padding:8px}}
+@media(prefers-reduced-motion:reduce){.glint{display:none}}
+</style>
+</head>
+<body>
+<main class="card" id="card" role="img" aria-label="">
+  <span class="glint" aria-hidden="true"></span>
+  <div class="identity">
+    <div class="business" id="business"></div>
+    <h1 id="name"></h1>
+    <div class="meta" id="meta"></div>
+    <div class="actions" id="actions"></div>
+    <div class="utility" id="utility"></div>
+  </div>
+</main>
+<script>
+(function(){
+  var S=window.SETTINGS;
+  if(!S){document.body.innerHTML='<p class="notice">Your settings file could not be found. Keep settings.js in the same folder as this page.</p>';return;}
+  var L=S.links||{};
+  function $(id){return document.getElementById(id);}
+  function tel(){return String(S.phone||'').replace(/[^\d+]/g,'');}
+  function addr(){var a=S.address||{};return [a.street,a.suite,a.city,a.state,a.zip].filter(Boolean).join(', ');}
+  function setText(e,t){e.textContent='';String(t==null?'':t).split('\n').forEach(function(line,i){if(i)e.appendChild(document.createElement('br'));e.appendChild(document.createTextNode(line));});}
+  function vEsc(v){return String(v||'').replace(/([\\,;])/g,'\\$1');}
+  function vcard(){
+    var a=S.address||{},site=/^https?:/.test(L.website||'')?L.website:'';
+    var lines=['BEGIN:VCARD','VERSION:3.0','FN:'+vEsc(S.name),'ORG:'+vEsc(S.business),'TITLE:'+vEsc(S.role)];
+    if(tel())lines.push('TEL;TYPE=CELL,VOICE:'+tel());
+    if(S.email)lines.push('EMAIL;TYPE=WORK:'+S.email);
+    if(addr())lines.push('ADR;TYPE=WORK:;'+vEsc(a.suite)+';'+vEsc(a.street)+';'+vEsc(a.city)+';'+vEsc(a.state)+';'+vEsc(a.zip)+';');
+    if(site)lines.push('URL:'+site);
+    lines.push('END:VCARD');return lines.join('\r\n');
+  }
+  function link(parent,cls,label,url,icon){
+    if(!url)return;
+    var a=document.createElement('a');a.className=cls||'';a.href=url;
+    if(icon){var s=document.createElement('span');s.textContent=icon;a.appendChild(s);}
+    a.appendChild(document.createTextNode(label));
+    if(/^https?:/.test(url)){a.target='_blank';a.rel='noopener';}
+    parent.appendChild(a);return a;
+  }
+  var c=S.colors||{};
+  if(c.accent)document.documentElement.style.setProperty('--gold',c.accent);
+  if(c.accentLight)document.documentElement.style.setProperty('--gold-light',c.accentLight);
+  var photo=(S.photos||{}).portrait;
+  if(photo)$('card').style.setProperty('--photo','url("'+photo+'")');
+  $('card').setAttribute('aria-label',[S.name,S.role].filter(Boolean).join(', '));
+  document.title=(S.name||'')+' | '+(S.business||'Digital Business Card');
+  setText($('business'),S.business);
+  setText($('name'),S.name);
+  setText($('meta'),[S.role,S.area].filter(Boolean).join(' · '));
+  var acts=$('actions');
+  link(acts,'ha','Call',tel()?'tel:'+tel():'','☎');
+  link(acts,'ha','Text',tel()?'sms:'+tel():'','✉');
+  link(acts,'ha','Email',S.email?'mailto:'+S.email:'','✉');
+  var util=$('utility');
+  var save=link(util,'','Save Contact','#');
+  save.href=URL.createObjectURL(new Blob([vcard()],{type:'text/vcard'}));
+  save.download=(String(S.name||'contact').replace(/[^\w ]/g,'').trim().replace(/ +/g,'-')||'contact')+'.vcf';
+  link(util,'','View Full Website',L.website||'');
+  link(util,'','Get Directions',addr()?'https://maps.google.com/?q='+encodeURIComponent(addr()):'');
+})();
+</script>
+</body>
+</html>

@@ -141,7 +141,8 @@
     $('detail-shot').setAttribute('aria-label', 'Try ' + product.name + ' in ' + style.name + ' live');
     setBuy($('detail-buy'), style, product);
     $('detail-setup').hidden = product.key !== 'card';
-    $('detail-wording').textContent = wordingNote(style, product);
+    $('detail-wording').textContent = demo === style.demos[0] ? wordingNote(style, product)
+      : 'Your download starts with ' + industryName(style.demos[0].industry).toLowerCase() + ' words and photos. Swap in your own.';
     $('detail-wording').hidden = !$('detail-wording').textContent;
     $('detail-included').replaceChildren(...[...INCLUDED[product.key], ...ALWAYS].map(line => make('li', {}, line)));
     $('industries').replaceChildren(...style.demos.map(d => {

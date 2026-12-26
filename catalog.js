@@ -47,6 +47,7 @@ window.TDS_CATALOG = {
 
   industries: [
     { id: 'real-estate', name: 'Real Estate' },
+    { id: 'beauty', name: 'Beauty' },
     { id: 'roofing', name: 'Roofing' },
     { id: 'hvac', name: 'HVAC' },
     { id: 'interior-design', name: 'Interior Design' },
@@ -78,6 +79,14 @@ window.TDS_CATALOG = {
           door: "avery-cole-door.html?view=paths",
           website: "avery-mobile-site.html",
           kit: "avery-cole-door.html"
+        },
+        {
+          industry: 'beauty',
+          shots: 'beauty',
+          card: "beauty/card.html",
+          door: "beauty/door.html",
+          website: "beauty/website.html",
+          kit: "beauty/door.html"
         }
       ]
     },

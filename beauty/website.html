@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<!-- Everything you need to change lives in settings.js. You do not need to edit this file. -->
+<script src="settings.js"></script>
+<style>
+:root{--gold:#b9905d;--gold-light:#e1c79e;--sand:#c9b988;--cream:#f6ead7;--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--photo:none;--about:none;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#07101a;color:#fff;font-family:'Karla',Arial,sans-serif}a{text-decoration:none;color:inherit}
+.hero{position:relative;overflow:hidden;min-height:100svh;background:#0b1017 var(--photo) center 14%/cover no-repeat;display:flex;flex-direction:column}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:var(--grain),linear-gradient(180deg,rgba(4,10,16,.08) 0%,rgba(4,10,16,.1) 40%,rgba(4,10,16,.86) 80%,rgba(4,10,16,.96) 100%);background-size:140px 140px,auto}
+@supports (animation-timeline: scroll()){.hero{animation:heroParallax linear;animation-timeline:scroll(root);animation-range:0 70vh}@keyframes heroParallax{from{background-position:center 14%}to{background-position:center 26%}}}
+.nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 5vw;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:10px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;max-width:220px}
+.mark{flex:none;width:32px;height:26px;border:2px solid #fff;border-top:0;transform:skewY(-10deg)}
+.navlinks{display:flex;gap:24px;font-size:.6875rem;text-transform:uppercase;letter-spacing:.1em}
+.navbtn{flex:none;background:var(--cream);color:#15110d;padding:12px 22px;border-radius:9px;font-size:.6875rem;font-weight:800;text-transform:uppercase;transition:transform 140ms var(--ease-out)}
+.navbtn:active{transform:scale(.96)}
+.hero-copy{position:relative;z-index:1;margin-top:auto;padding:0 5vw 30px;max-width:620px}
+.business-line{font-size:.6875rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light)}
+.hero h1{font:400 clamp(2.8rem,6.4vw,5.2rem)/.94 'Bodoni Moda',Georgia,serif;letter-spacing:-.03em;margin:.16em 0 .1em}
+.role-line{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.place-line{font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);margin-top:5px}
+.quick-row{display:flex;gap:9px;margin-top:24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.quick-row::-webkit-scrollbar{display:none}
+.qa{display:flex;align-items:center;gap:7px;padding:10px 15px;border:1px solid rgba(255,255,255,.34);border-radius:999px;font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(7,16,26,.32);backdrop-filter:blur(6px);flex:none;white-space:nowrap;scroll-snap-align:start;transition:transform 140ms var(--ease-out),background-color 140ms var(--ease-out)}
+.qa:active{transform:scale(.95);background-color:rgba(7,16,26,.5)}
+.explore-link{display:inline-block;margin-top:16px;font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75);border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px}
+.tagline{position:absolute;z-index:1;right:7vw;bottom:30%;font:italic 1rem 'Bodoni Moda',Georgia,serif;max-width:180px;letter-spacing:.06em}
+.tagline strong{display:block;font-style:normal;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+.featurebar{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(4,9,15,.88);border-top:1px solid rgba(255,255,255,.11);backdrop-filter:blur(8px)}
+.featurebar a{padding:18px 12px;text-align:center;border-right:1px solid rgba(255,255,255,.12)}
+.featurebar b{display:block;font-size:.72rem;margin-top:5px}
+.featurebar small{display:block;color:#c8c3bb;margin-top:4px;font-size:.6875rem}
+.icon{font-size:1.2rem;color:#eadbc1}
+.stats{display:flex;justify-content:center;background:#0a141c;border-bottom:1px solid rgba(255,255,255,.08);padding:22px 5vw;flex-wrap:wrap}
+.stat{flex:1 1 140px;max-width:220px;text-align:center;padding:8px 14px;border-right:1px solid rgba(255,255,255,.1)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:400 1.6rem 'Bodoni Moda',Georgia,serif;color:var(--cream)}
+.stat span{display:block;margin-top:4px;font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sand)}
+.stories{background:#080d12;padding:26px 5vw 26px}
+.story{display:flex;gap:18px;max-width:1050px;margin:0 auto}
+.thumb{width:42%;min-height:150px;background-color:#1a2530;background-position:center;background-size:cover;border-radius:4px}
+.story h2{font:400 2rem/1 'Bodoni Moda',Georgia,serif;margin:6px 0}
+.story p{font-size:.72rem;color:#c9c3ba;line-height:1.5}
+.byline{font-size:.6875rem;letter-spacing:.06em;color:#f0e3cb;margin:10px 0}
+.mini-btn{display:inline-block;background:var(--cream);color:#17120e;padding:9px 14px;border-radius:6px;font-size:.6875rem;font-weight:800;text-transform:uppercase;transition:transform 140ms var(--ease-out)}
+.mini-btn:active{transform:scale(.96)}
+.featured{display:grid;grid-template-columns:1.3fr 1fr;background:#0a141c;border-top:1px solid rgba(255,255,255,.08)}
+.featured-media{position:relative;min-height:440px;perspective:1600px}
+.flip-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 520ms var(--ease-in-out)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;display:flex}
+.flip-front{background-color:#1a2530;background-position:center;background-size:cover}
+.flip-back{transform:rotateY(180deg);background:#1b120c;padding:36px;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.flip-back p{font:italic 400 1.25rem/1.5 'Bodoni Moda',Georgia,serif;color:var(--cream);margin:0 0 12px}
+.flip-back span{font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sand)}
+@media(hover:hover) and (pointer:fine){.featured-media:hover .flip-inner{transform:rotateY(180deg)}}
+.featured-copy{padding:52px 44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.kicker{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+.featured-copy h3{font:italic 400 clamp(2.1rem,4vw,3rem)/1.05 'Bodoni Moda',Georgia,serif;margin:12px 0 16px;color:var(--cream)}
+.featured-copy p{font-size:.8rem;line-height:1.7;color:#c9c3ba;margin:0 0 22px;max-width:46ch}
+.band{padding:64px 5vw;background:#0a141c}
+.band:nth-of-type(even){background:#070f16}
+.band .wrap{max-width:920px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.band.flip .media{order:-1}
+.band h2{font:400 clamp(1.9rem,4.2vw,2.7rem)/1.05 'Bodoni Moda',Georgia,serif;margin:8px 0 14px}
+.band p{font-size:.78rem;line-height:1.65;color:#c9c3ba;margin:0 0 20px}
+.media{min-height:220px;border-radius:10px;background-color:#1a2530;background-size:cover;background-position:center}
+.about{background:#efe4d5;color:#17110d;padding:72px 5vw}
+.about-wrap{max-width:1050px;margin:auto;display:grid;grid-template-columns:minmax(280px,.82fr) 1.18fr;gap:54px;align-items:center}
+.about-portrait{position:relative;overflow:hidden;min-height:620px;border-radius:18px;box-shadow:0 24px 70px rgba(28,18,10,.18);background:#d8c8b2 var(--about) center 22%/cover no-repeat}
+.about .kicker{color:#6e5636}
+.about h2{font:italic 400 clamp(2.8rem,5.5vw,5rem)/.92 'Bodoni Moda',Georgia,serif;letter-spacing:-.035em;margin:12px 0 20px}
+.about p{font-size:.84rem;line-height:1.75;color:#5e5145;max-width:570px;margin:0 0 14px}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.tags span{border:1px solid #cdb99e;border-radius:999px;padding:9px 13px;font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase}
+.about-cta{display:inline-block;background:#21150e;color:#f7eee2;padding:14px 20px;border-radius:999px;font-size:.6875rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:transform 140ms var(--ease-out)}
+.about-cta:active{transform:scale(.96)}
+.contact{background:#17120e;color:var(--cream);padding:64px 5vw 80px;text-align:center}
+.contact-wrap{max-width:620px;margin:auto}
+.contact h2{font:400 clamp(2rem,4.5vw,2.9rem)/1.05 'Bodoni Moda',Georgia,serif;margin:12px 0 14px}
+.contact p{font-size:.82rem;line-height:1.7;color:#d9d0c2;margin:0 0 26px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 22px;border-radius:8px;font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800;border:1px solid rgba(246,234,215,.4);transition:transform 140ms var(--ease-out)}
+.btn:active{transform:scale(.96)}
+.btn:first-child{background:var(--cream);color:#17120e;border-color:var(--cream)}
+.credit{background:#0e0b08;color:rgba(243,234,223,.6);text-align:center;font-size:.61rem;letter-spacing:.12em;text-transform:uppercase;padding:18px}
+.credit a{color:var(--cream)}
+.notice{padding:24px;font:16px/1.5 Arial,sans-serif}
+@media(max-width:800px){
+  .navlinks,.tagline{display:none}
+  .hero{background-position:center 8%}
+  .featurebar{grid-template-columns:repeat(2,1fr)}
+  .featurebar a:nth-child(5){grid-column:1/-1}
+  .stats{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .stats::-webkit-scrollbar{display:none}
+  .stat{flex:none;min-width:150px;scroll-snap-align:start}
+  .featured{grid-template-columns:1fr}
+  .featured-media{min-height:260px}
+  .featured-copy{padding:34px 22px}
+  .band .wrap{grid-template-columns:1fr}
+  .band .media{min-height:170px;order:-1}
+  .about{padding:48px 22px}
+  .about-wrap{grid-template-columns:1fr;gap:28px}
+  .about-portrait{min-height:400px}
+  .about h2{font-size:3.2rem}
+  .contact{padding:48px 22px 60px}
+  .buttons{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:26px -22px 0;padding:0 22px 4px}
+  .buttons::-webkit-scrollbar{display:none}
+  .btn{flex:none;white-space:nowrap;scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero{animation:none!important}.flip-inner{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="top">
+  <div class="nav">
+    <div class="brand"><div class="mark"></div><div id="brand"></div></div>
+    <nav class="navlinks" id="navlinks"></nav>
+    <a class="navbtn" id="navbtn" href="#contact"></a>
+  </div>
+  <div class="hero-copy">
+    <div class="business-line" id="heroBusiness"></div>
+    <h1 id="heroName"></h1>
+    <div class="role-line" id="heroRole"></div>
+    <div class="place-line" id="heroArea"></div>
+    <div class="quick-row" id="quick"></div>
+    <a class="explore-link" id="exploreDoor" href="#">Open the Digital Door</a>
+  </div>
+  <div class="tagline" id="tagline"></div>
+  <div class="featurebar" id="featurebar"></div>
+</section>
+<section class="stats" id="stats" aria-label="Highlights"></section>
+<section class="stories" id="properties">
+  <div class="story">
+    <div class="thumb" id="introImage"></div>
+    <div><h2 id="introTitle"></h2><p id="introText"></p><div class="byline" id="introByline"></div><a class="mini-btn" id="introBtn" href="#featured"></a></div>
+  </div>
+</section>
+<section class="featured" id="featured">
+  <div class="featured-media" role="group" aria-label="Featured">
+    <div class="flip-inner"><div class="flip-front" id="featuredImage"></div><div class="flip-back"><p id="featuredQuote"></p><span id="featuredBy"></span></div></div>
+  </div>
+  <div class="featured-copy"><div class="kicker" id="featuredKicker"></div><h3 id="featuredTitle"></h3><p id="featuredText"></p><span id="featuredBtn"></span></div>
+</section>
+<div id="bands"></div>
+<section class="about" id="about">
+  <div class="about-wrap">
+    <div class="about-portrait" id="aboutPhoto" role="img" aria-label=""></div>
+    <div><div class="kicker" id="aboutKicker"></div><h2 id="aboutTitle"></h2><div id="aboutText"></div><div class="tags" id="aboutTags"></div><a class="about-cta" id="aboutSave" href="#"></a></div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div class="contact-wrap"><div class="kicker" id="contactKicker"></div><h2 id="contactTitle"></h2><p id="contactText"></p><div class="buttons" id="contactButtons"></div></div>
+</section>
+<footer class="credit" id="credit">Built with <a href="https://thedigitalside.org/" target="_blank" rel="noopener">The Digital Side</a></footer>
+
+<script>
+(function(){
+  var S=window.SETTINGS;
+  if(!S){document.body.innerHTML='<p class="notice">Your settings file could not be found. Keep settings.js in the same folder as this page.</p>';return;}
+  var W=S.website||{},L=S.links||{};
+  function $(id){return document.getElementById(id);}
+  function tel(){return String(S.phone||'').replace(/[^\d+]/g,'');}
+  function addr(){var a=S.address||{};return [a.street,a.suite,a.city,a.state,a.zip].filter(Boolean).join(', ');}
+  function setText(e,t){e.textContent='';String(t==null?'':t).split('\n').forEach(function(line,i){if(i)e.appendChild(document.createElement('br'));e.appendChild(document.createTextNode(line));});}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null&&text!=='')setText(e,text);return e;}
+  function bg(e,url){if(url)e.style.backgroundImage='url("'+url+'")';}
+  function vEsc(v){return String(v||'').replace(/([\\,;])/g,'\\$1');}
+  function href(type,extra){
+    switch(type){
+      case 'call':return tel()?'tel:'+tel():'';
+      case 'text':return tel()?'sms:'+tel()+(extra?'?body='+encodeURIComponent(extra):''):'';
+      case 'email':return S.email?'mailto:'+S.email+(extra?'?subject='+encodeURIComponent(extra):''):'';
+      case 'directions':return addr()?'https://maps.google.com/?q='+encodeURIComponent(addr()):'';
+      case 'website':return extra||'#top';
+      case 'door':return L.door||'';
+      case 'card':return L.card||'';
+      default:return extra||'';
+    }
+  }
+  function anchor(cls,label,url){
+    if(!url)return null;
+    var a=el('a',cls,label);a.href=url;
+    if(/^https?:/.test(url)){a.target='_blank';a.rel='noopener';}
+    return a;
+  }
+  function action(cls,act){return act?anchor(cls,act[0],href(act[1],act[2])):null;}
+  function put(parent,node){if(node)parent.appendChild(node);}
+  function vcardUrl(){
+    var a=S.address||{},site=/^https?:/.test(L.website||'')?L.website:'';
+    var lines=['BEGIN:VCARD','VERSION:3.0','FN:'+vEsc(S.name),'ORG:'+vEsc(S.business),'TITLE:'+vEsc(S.role)];
+    if(tel())lines.push('TEL;TYPE=CELL,VOICE:'+tel());
+    if(S.email)lines.push('EMAIL;TYPE=WORK:'+S.email);
+    if(addr())lines.push('ADR;TYPE=WORK:;'+vEsc(a.suite)+';'+vEsc(a.street)+';'+vEsc(a.city)+';'+vEsc(a.state)+';'+vEsc(a.zip)+';');
+    if(site)lines.push('URL:'+site);
+    lines.push('END:VCARD');
+    return URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/vcard'}));
+  }
+  var vcfName=(String(S.name||'contact').replace(/[^\w ]/g,'').trim().replace(/ +/g,'-')||'contact')+'.vcf';
+  function saveLink(cls,label){var a=el('a',cls,label);a.href=vcardUrl();a.download=vcfName;return a;}
+
+  var c=S.colors||{},root=document.documentElement.style,P=S.photos||{};
+  if(c.accent)root.setProperty('--gold',c.accent);
+  if(c.accentLight)root.setProperty('--gold-light',c.accentLight);
+  if(P.portrait)root.setProperty('--photo','url("'+P.portrait+'")');
+  if(P.about)root.setProperty('--about','url("'+P.about+'")');
+  document.title=[S.business,[S.name,S.role].filter(Boolean).join(', ')].filter(Boolean).join(' | ');
+  var first=(S.name||'').split(' ')[0];
+
+  /* hero */
+  setText($('brand'),S.business||S.name);
+  var nav=[['Home','#top'],[W.introNavLabel||'Properties','#properties']];
+  (W.sections||[]).forEach(function(s){nav.push([s.kicker,'#'+s.id]);});
+  nav.push(['About','#about'],['Contact','#contact']);
+  nav.forEach(function(n){put($('navlinks'),anchor('',n[0],n[1]));});
+  setText($('navbtn'),W.menuButton||'Contact');
+  setText($('heroBusiness'),S.business);setText($('heroName'),S.name);setText($('heroRole'),S.role);setText($('heroArea'),S.area);
+  var q=$('quick');
+  put(q,anchor('qa','☎ Call',href('call')));put(q,anchor('qa','✉ Text',href('text')));put(q,anchor('qa','✉ Email',href('email')));put(q,anchor('qa','⌖ Directions',href('directions')));
+  q.appendChild(saveLink('qa','✓ Save'));
+  if(L.door)$('exploreDoor').href=L.door;else $('exploreDoor').style.display='none';
+  if(W.tagline){setText($('tagline'),W.tagline);$('tagline').appendChild(el('strong','',S.business));}
+  (W.shortcuts||[]).forEach(function(s){var a=el('a');a.href=s[3]||'#';a.appendChild(el('span','icon',s[0]));a.appendChild(el('b','',s[1]));a.appendChild(el('small','',s[2]));$('featurebar').appendChild(a);});
+  if(!(W.shortcuts||[]).length)$('featurebar').style.display='none';
+
+  /* stats */
+  (W.stats||[]).forEach(function(s){var d=el('div','stat');d.appendChild(el('b','',s[0]));d.appendChild(el('span','',s[1]));$('stats').appendChild(d);});
+  if(!(W.stats||[]).length)$('stats').style.display='none';
+
+  /* intro + featured */
+  var I=W.intro||{};bg($('introImage'),I.image);setText($('introTitle'),I.title);setText($('introText'),I.text);setText($('introByline'),I.byline);
+  if(I.button)setText($('introBtn'),I.button);else $('introBtn').style.display='none';
+  var F=W.featured;
+  if(F){bg($('featuredImage'),F.image);setText($('featuredQuote'),F.quote?'“'+F.quote+'”':'');setText($('featuredBy'),F.quoteBy?'— '+F.quoteBy:'');
+    setText($('featuredKicker'),F.kicker);setText($('featuredTitle'),F.title);setText($('featuredText'),F.text);
+    var fb=action('mini-btn',F.button);if(fb)$('featuredBtn').replaceWith(fb);
+  }else{$('featured').style.display='none';$('introBtn').style.display='none';}
+
+  /* side-by-side sections */
+  (W.sections||[]).forEach(function(s,i){
+    var sec=el('section','band'+(i%2?' flip':''));sec.id=s.id||'';
+    var wrap=el('div','wrap'),copy=el('div');
+    copy.appendChild(el('div','kicker',s.kicker));copy.appendChild(el('h2','',s.title));copy.appendChild(el('p','',s.text));
+    put(copy,action('mini-btn',s.button));
+    var media=el('div','media');bg(media,s.image);
+    wrap.appendChild(copy);wrap.appendChild(media);sec.appendChild(wrap);$('bands').appendChild(sec);
+  });
+
+  /* about */
+  var A=W.about||{};
+  $('aboutPhoto').setAttribute('aria-label',S.name||'');
+  setText($('aboutKicker'),A.kicker);setText($('aboutTitle'),A.title);
+  (A.paragraphs||[]).forEach(function(t){$('aboutText').appendChild(el('p','',t));});
+  (A.tags||[]).forEach(function(t){$('aboutTags').appendChild(el('span','',t));});
+  var save=$('aboutSave');setText(save,'Save '+first+'’s Contact');save.href=vcardUrl();save.download=vcfName;
+
+  /* contact */
+  var C=W.contact||{};
+  setText($('contactKicker'),C.kicker);setText($('contactTitle'),C.title);setText($('contactText'),C.text);
+  var cb=$('contactButtons');
+  put(cb,anchor('btn','☎ Call '+first,href('call')));put(cb,anchor('btn','✉ Text '+first,href('text')));put(cb,anchor('btn','✉ Email '+first,href('email')));put(cb,anchor('btn','⌖ Directions',href('directions')));
+  cb.appendChild(saveLink('btn','✓ Save Contact'));
+  if(S.showCredit===false)$('credit').style.display='none';
+})();
+</script>
+</body>
+</html>
