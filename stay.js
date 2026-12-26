@@ -53,7 +53,7 @@
 <p class="stay-line">Unzip it, then open START-HERE.</p>
 <a class="stay-go" download>Download my page ↓</a>
 <p class="stay-small" data-note role="status"></p>
-<p class="stay-small">On a phone? Save it now, and edit it later on a computer. <a href="help.html">See the steps</a></p>
+<p class="stay-small">Need a hand? <a href="help.html">See the steps</a></p>
 </div>
 <p class="stay-small"><a href="privacy.html">Privacy</a></p>
 </form>`;
