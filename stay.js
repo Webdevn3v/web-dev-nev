@@ -8,6 +8,15 @@
   'use strict';
   if (!window.HTMLDialogElement) return;
   const FORM = 'https://formspree.io/f/mjyvrdnj';
+  /* Emails the free page. Resolves true only when the email really went out. */
+  const MAIL = 'https://tds-hq.app.n8n.cloud/webhook/tds-free-page';
+  const mail = (to, id, yes, trap) => {
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
+    return fetch(MAIL, {
+      method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: to, style: id, consent: yes, trap })
+    }).then(r => r.ok ? r.json() : {}).then(d => d.sent === true).catch(() => false).finally(() => clearTimeout(t));
+  };
   const STYLES = [['Classic', 'classic'], ['Nocturne', 'nocturne'], ['Soft Neutral', 'soft-neutral'], ['Editorial', 'editorial'], ['Signature', 'signature']];
   const MONTH = 30 * 864e5;
   const preview = new URLSearchParams(location.search).get('stay') === 'preview';
@@ -43,7 +52,7 @@
 <h2 tabindex="-1">It’s yours.</h2>
 <p class="stay-line">Unzip it, then open START-HERE.</p>
 <a class="stay-go" download>Download my page ↓</a>
-<p class="stay-small" data-note></p>
+<p class="stay-small" data-note role="status"></p>
 <p class="stay-small">On a phone? Save it now, and edit it later on a computer. <a href="help.html">See the steps</a></p>
 </div>
 <p class="stay-small"><a href="privacy.html">Privacy</a></p>
@@ -75,6 +84,7 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) { msg.textContent = 'Add a valid email first.'; email.focus(); return; }
     const pick = $('input[name=style]:checked'), name = pick.dataset.name;
     go.disabled = true; go.textContent = 'One moment…';
+    const sending = mail(to, pick.value, $('#stayConsent').checked, form.elements._gotcha.value);
     let ok = false;
     try {
       const stop = new AbortController(), t = setTimeout(() => stop.abort(), 8000);
@@ -95,6 +105,7 @@
     go.disabled = false; go.textContent = 'Get my free page';
     $('a.stay-go').href = 'free-about/about-me-' + pick.value + '.zip';
     $('[data-note]').textContent = ok ? '' : 'Your email did not reach us, but the page is still yours.';
+    sending.then(sent => { if (sent) $('[data-note]').textContent = 'A copy is on its way to ' + to + '.'; });
     $('[data-ask]').hidden = true;
     $('[data-done]').hidden = false;
     $('[data-done] h2').focus();

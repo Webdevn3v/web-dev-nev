@@ -1,9 +1,19 @@
 /* Free About Me pages: email first, then the download opens on the page.
    The email goes to the same Formspree form as the rest of the site.
-   If that send fails, the visitor still gets the file. No copy is emailed: nothing here says it is. */
+   If that send fails, the visitor still gets the file.
+   A copy is also emailed (n8n: TDS 8). The page says so only after the email has gone out. */
 (() => {
   'use strict';
   const FORM = 'https://formspree.io/f/mjyvrdnj';
+  /* Emails the free page. Resolves true only when the email really went out. */
+  const MAIL = 'https://tds-hq.app.n8n.cloud/webhook/tds-free-page';
+  const mail = (to, id, yes, trap) => {
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
+    return fetch(MAIL, {
+      method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: to, style: id, consent: yes, trap })
+    }).then(r => r.ok ? r.json() : {}).then(d => d.sent === true).catch(() => false).finally(() => clearTimeout(t));
+  };
   const FILES = { 'ABT-CLASSIC': 'classic', 'ABT-NOCTURNE': 'nocturne', 'ABT-SOFT': 'soft-neutral', 'ABT-EDITORIAL': 'editorial', 'ABT-SIGNATURE': 'signature' };
   const box = document.getElementById('getFree');
   const form = document.getElementById('getForm');
@@ -39,6 +49,7 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) { msg.textContent = 'Add a valid email first.'; email.focus(); return; }
     send.disabled = true;
     send.textContent = 'One moment…';
+    const sending = mail(to, file.replace('free-about/about-me-', '').replace('.zip', ''), document.getElementById('getConsent').checked, form.elements._gotcha.value);
     let ok = false;
     try {
       const stop = new AbortController();
@@ -64,6 +75,7 @@
     link.href = file;
     link.setAttribute('download', '');
     document.getElementById('getNote').textContent = ok ? '' : 'Your email did not reach us, but the page is still yours.';
+    sending.then(sent => { if (sent) document.getElementById('getNote').textContent = 'A copy is on its way to ' + to + '.'; });
     ask.hidden = true;
     done.hidden = false;
     link.focus();
