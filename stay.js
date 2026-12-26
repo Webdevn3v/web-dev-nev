@@ -50,8 +50,9 @@
 </div>
 <div data-done hidden>
 <h2 tabindex="-1">It’s yours.</h2>
-<p class="stay-line">Unzip it, then open START-HERE.</p>
-<a class="stay-go" download>Download my page ↓</a>
+<p class="stay-line">Add your name, photo and links. No code.</p>
+<a class="stay-go" data-make>Make it mine →</a>
+<a class="stay-no" data-file download>Or download the files ↓</a>
 <p class="stay-small" data-note role="status"></p>
 <p class="stay-small">Need a hand? <a href="help.html">See the steps</a></p>
 </div>
@@ -103,7 +104,8 @@
       clearTimeout(t); ok = r.ok;
     } catch {}
     go.disabled = false; go.textContent = 'Get my free page';
-    $('a.stay-go').href = 'free-about/about-me-' + pick.value + '.zip';
+    $('[data-file]').href = 'free-about/about-me-' + pick.value + '.zip';
+    $('[data-make]').href = 'make-your-page.html?style=' + pick.value;
     $('[data-note]').textContent = ok ? '' : 'Your email did not reach us, but the page is still yours.';
     sending.then(sent => { if (sent) $('[data-note]').textContent = 'A copy is on its way to ' + to + '.'; });
     $('[data-ask]').hidden = true;
@@ -112,7 +114,7 @@
     set('tds-free-done', '1');
     count('free_signup', name + ' (before you go)');
   });
-  $('a.stay-go').addEventListener('click', () => count('free_download', $('input[name=style]:checked').dataset.name));
+  $('[data-file]').addEventListener('click', () => count('free_download', $('input[name=style]:checked').dataset.name));
 
   if (preview) { setTimeout(() => show('preview'), 300); return; }
   const start = Date.now();

@@ -73,12 +73,14 @@
     send.textContent = 'Get my download';
     const link = document.getElementById('getLink');
     link.href = file;
+    const make = document.getElementById('getMake');
+    make.href = 'make-your-page.html?style=' + file.replace('free-about/about-me-', '').replace('.zip', '');
     link.setAttribute('download', '');
     document.getElementById('getNote').textContent = ok ? '' : 'Your email did not reach us, but the page is still yours.';
     sending.then(sent => { if (sent) document.getElementById('getNote').textContent = 'A copy is on its way to ' + to + '.'; });
     ask.hidden = true;
     done.hidden = false;
-    link.focus();
+    make.focus();
     try { localStorage.setItem('tds-free-done', '1'); } catch {}
     count('free_signup', style);
   });

@@ -23,7 +23,7 @@ dialog.stay::backdrop{background:rgba(8,8,8,.8);backdrop-filter:blur(6px)}
 .stay-tick{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.88rem;line-height:1.35}
 .stay-tick input{flex:none;width:20px;height:20px;margin:0;accent-color:#C9A77E}
 .stay-go{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:50px;margin-top:14px;border:0;border-radius:99px;background:#F5EBDD;color:#080808;font:700 1rem 'Trebuchet MS','Segoe UI',sans-serif;text-decoration:none;cursor:pointer}
-.stay-no{display:block;min-height:44px;margin:4px auto 0;padding:0 16px;border:0;background:none;color:#E8D5B0;font:inherit;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.stay-no{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:44px;margin:4px auto 0;padding:0 16px;border:0;background:none;color:#E8D5B0;font:inherit;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .stay .stay-msg{margin-top:8px;color:#E8D5B0;font-size:.9rem}
 .stay-msg:empty{display:none}
 .stay .stay-small{margin-top:10px;font-size:.82rem;color:#E8D5B0}
