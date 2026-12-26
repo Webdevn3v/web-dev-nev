@@ -62,15 +62,25 @@ function setBuy(a, url, label) {
   }
 }
 
-/* ---------- style chips ---------- */
+/* ---------- style picker: one button that opens all the styles as pictures ---------- */
+const styleBox = $('styleBox');
+$('styleOpen').addEventListener('click', () => styleBox.showModal());
+$('styleClose').addEventListener('click', () => styleBox.close());
+styleBox.addEventListener('click', e => { if (e.target === styleBox) styleBox.close(); });
 for (const style of styles) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'chip';
   b.setAttribute('aria-pressed', 'false');
   /* shoppers see the style name, never the business name in the preview */
-  b.textContent = LOOKS[style].tag;
-  b.addEventListener('click', () => pick(style, true));
+  const shot = document.createElement('img');
+  shot.src = 'shop/' + LOOKS[style].img + '-card.webp';
+  shot.alt = '';
+  shot.width = 420;
+  shot.height = 840;
+  shot.loading = 'lazy';
+  b.append(shot, LOOKS[style].tag);
+  b.addEventListener('click', () => { styleBox.close(); pick(style, true); });
   rail.append(b);
 }
 setPrice($('kitPrice'), PRICES.kit);
@@ -137,6 +147,8 @@ $('peek').addEventListener('click', e => {
 function pick(style, animate) {
   current = style;
   const look = LOOKS[style];
+  $('styleNow').textContent = look.tag;
+  $('styleOpen').setAttribute('aria-label', 'Style: ' + look.tag + '. Change style');
   rail.querySelectorAll('.chip').forEach((c, i) => c.setAttribute('aria-pressed', String(styles[i] === style)));
   const apply = () => {
     document.querySelectorAll('img[data-shot]').forEach(img => {
