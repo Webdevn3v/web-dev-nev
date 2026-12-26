@@ -10,7 +10,7 @@ const REVIEWS = [];
   if (row) {
     const add = (parent, tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; parent.append(e); return e; };
     window.showReviews = list => {
-      row.querySelectorAll('.review:not(.ask)').forEach(e => e.remove());
+      row.querySelectorAll('.review:not(.ask,.talk)').forEach(e => e.remove());
       const ask = row.querySelector('.ask');
       list.forEach(r => {
         const li = document.createElement('li');
@@ -24,7 +24,12 @@ const REVIEWS = [];
         add(who, 'span', [r.business, r.item, r.free && 'Got it free'].filter(Boolean).join(' · '));
         ask.before(li);
       });
-      row.classList.toggle('has', list.length > 0);
+      /* once real reviews are in, they take over from the talking products */
+      if (list.length) {
+        row.querySelectorAll('.talk').forEach(e => e.remove());
+        document.getElementById('reviews-title').textContent = 'Reviews';
+        document.getElementById('reviewsNote').hidden = true;
+      }
       row.scrollLeft = 0;
     };
     window.showReviews(REVIEWS);
