@@ -67,6 +67,7 @@
     ask.hidden = true;
     done.hidden = false;
     link.focus();
+    try { localStorage.setItem('tds-free-done', '1'); } catch {}
     count('free_signup', style);
   });
   document.getElementById('getLink').addEventListener('click', () => count('free_download', style));

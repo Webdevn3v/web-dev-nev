@@ -320,8 +320,19 @@ $('creatorForm').addEventListener('submit', e => {
     audience: $('cNote').value.trim(),
     _subject: 'Creator Collective application from ' + name,
     _replyto: email
-  }, m => { m.textContent = 'Application sent. You will hear back by email.'; }, 'Creator Collective application');
+  }, m => thankCreator(f, name), 'Creator Collective application');
 });
+
+function thankCreator(f, name) {
+  const box = document.createElement('div');
+  box.className = 'creator-thanks';
+  box.tabIndex = -1;
+  box.setAttribute('role', 'status');
+  box.innerHTML = '<svg viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="26" stroke="#C9A77E" stroke-width="2"/><path d="m17 29 8 8 15-17" stroke="#FFF9F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3></h3><p>Your application is in. I read every one myself, and I’ll reply by email.</p><a href="library.html">Look around while you wait</a>';
+  box.querySelector('h3').textContent = 'Thank you, ' + name.split(/\s+/)[0] + '!';
+  f.replaceWith(box);
+  box.focus();
+}
 
 /* ---------- More tabs ---------- */
 const tabs = [...document.querySelectorAll('#moreTabs [role=tab]')];
