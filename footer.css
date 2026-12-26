@@ -1,0 +1,25 @@
+/* The shared footer. Markup comes from tools/build-footer.mjs */
+.tds-foot.tds-foot{display:block;max-width:none;margin:56px 0 0;padding:0;border:0;border-top:1px solid rgba(232,213,176,.2);background:#14120F;color:#E8D5B0;font:1rem/1.5 "Gill Sans","Gill Sans MT",Calibri,sans-serif;text-align:left}
+.tds-foot *{box-sizing:border-box}
+.tds-foot-in{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1180px;margin:0 auto;padding:26px 24px 14px}
+.tds-foot-brand{grid-column:1/-1;display:flex;align-items:center;gap:20px}
+.tds-foot-brand img{display:block;width:104px;height:auto}
+.tds-foot.tds-foot p{margin:0;color:#E8D5B0;font-size:1rem}
+.tds-foot.tds-foot .tds-foot-brand p{max-width:20ch;line-height:1.35}
+.tds-foot.tds-foot h2{margin:0 0 4px;font:700 1.02rem/1.3 "Trebuchet MS","Segoe UI",Helvetica,sans-serif;letter-spacing:-.01em;text-align:left;color:#FFF9F0}
+.tds-foot.tds-foot nav{display:block;margin:0;padding:0}
+.tds-foot.tds-foot a{display:flex;align-items:center;width:fit-content;min-height:40px;color:#E8D5B0;text-decoration:none;font-size:1rem}
+.tds-foot.tds-foot .tds-foot-brand a{display:block;min-height:0}
+.tds-foot.tds-foot a:hover{color:#FFF9F0;text-decoration:underline;text-underline-offset:4px}
+.tds-foot.tds-foot a:focus-visible{outline:2px solid #FFF9F0;outline-offset:3px;border-radius:4px}
+.tds-foot-legal{max-width:1180px;margin:0 auto;padding:8px 24px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(232,213,176,.14)}
+.tds-foot.tds-foot .tds-foot-legal p{line-height:1.4;font-size:.9rem;color:#C9A77E}
+.tds-foot.tds-foot .tds-foot-legal p+p{margin-top:4px}
+.tds-foot-legal div{display:flex;flex-wrap:wrap;gap:0 24px}
+@media(min-width:760px){
+  .tds-foot-in{grid-template-columns:2fr 1fr 1fr;gap:32px;padding:44px 32px 32px}
+  .tds-foot-brand{grid-column:auto;display:block}.tds-foot.tds-foot .tds-foot-brand p{margin-top:14px;max-width:28ch}.tds-foot-brand img{width:139px}
+  .tds-foot.tds-foot nav a{min-height:36px}
+  .tds-foot-legal{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:14px 32px 24px}
+  .tds-foot.tds-foot .tds-foot-legal p+p{margin:0}
+}
