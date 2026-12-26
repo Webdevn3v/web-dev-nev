@@ -43,7 +43,7 @@ const REVIEW_ITEMS = (() => {
   if (row) {
     /* what the shop says about each piece. A real review of a piece takes its spot. */
     const OPEN = [
-      ['bracelet', 'white', 'Made by hand, so it looks like jewelry, not tech. One tap opens your page.'],
+      ['bracelet', 'white', 'Looks like jewelry, not tech. One tap opens your page.'],
       ['door', 'golden-hour', 'Most links drop people on a list. This one greets them, then shows them where to go.'],
       ['website', 'clearwater', 'Change the words, photos and colors yourself. No code. No monthly fee to The Digital Side.'],
       ['keychain', 'white', 'Clip it on your bag. No more digging around for a paper card.'],
