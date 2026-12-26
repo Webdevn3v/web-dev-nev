@@ -91,6 +91,7 @@ h1{font:400 clamp(1.9rem,7vw,2.5rem)/1.1 var(--heading);margin:16px 0 10px;lette
           var s=document.createElement('span');s.textContent=f.name;a.appendChild(s);$('downloads').appendChild(a);
         });
         if(b.files.length&&b.files.every(function(f){return /^founders-library-/.test(f.name);}))$('next').textContent='Unzip the folder and open the PDF. The web version has copy buttons, and there is nothing to set up.';
+        if(b.bundle){$('next').textContent='Unzip the folder, open START-HERE.html and put your card online. Then reply to your order email with your card’s link, and your bracelet gets set to it.';}
         if(b.email)$('receipt').textContent='Your receipt went to '+b.email+'.';
         $('ready').hidden=false;
       })

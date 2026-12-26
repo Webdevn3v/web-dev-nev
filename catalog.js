@@ -83,6 +83,7 @@ window.TDS_CATALOG = {
         {
           industry: 'beauty',
           shots: 'beauty',
+          included: true,
           card: "beauty/card.html",
           door: "beauty/door.html",
           website: "beauty/website.html",

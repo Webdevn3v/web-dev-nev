@@ -142,6 +142,7 @@
     setBuy($('detail-buy'), style, product);
     $('detail-setup').hidden = product.key !== 'card';
     $('detail-wording').textContent = demo === style.demos[0] ? wordingNote(style, product)
+      : demo.included ? 'This version is in your download, ready for your words and photos.'
       : 'Your download starts with ' + industryName(style.demos[0].industry).toLowerCase() + ' words and photos. Swap in your own.';
     $('detail-wording').hidden = !$('detail-wording').textContent;
     $('detail-included').replaceChildren(...[...INCLUDED[product.key], ...ALWAYS].map(line => make('li', {}, line)));
