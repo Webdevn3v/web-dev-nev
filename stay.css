@@ -13,7 +13,8 @@ dialog.stay::backdrop{background:rgba(8,8,8,.8);backdrop-filter:blur(6px)}
 .stay .stay-line{margin-top:6px;color:#E8D5B0}
 .stay-pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;border:0}
 .stay-pick legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.stay-pick input{position:absolute;opacity:0}
+.stay-pick label{position:relative}
+.stay-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .stay-pick span{display:block;padding:10px 13px;border:1px solid rgba(232,213,176,.4);border-radius:99px;font-size:.9rem;line-height:1.1;cursor:pointer}
 .stay-pick input:checked+span{background:#F5EBDD;border-color:#F5EBDD;color:#080808}
 .stay-pick input:focus-visible+span,.stay :is(button,a,input):focus-visible{outline:2px solid #E8D5B0;outline-offset:3px}
