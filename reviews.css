@@ -8,7 +8,6 @@
 .reviews ul:focus-visible{outline:2px solid #FFF9F0;outline-offset:2px}
 .review{padding:0 0 18px;overflow:hidden}.review>p,.review>div,.review>.stars,.review a>p,.review a>div,.review a>.stars{padding:0 18px}
 .review .got{margin-top:2px;color:#7A5528;font-weight:700}
-.review.open a{flex:1;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}.review.open a:focus-visible{outline:3px solid #7A5528;outline-offset:-4px;border-radius:22px}
 .pic.whole{background:#fff!important}.pic.whole img{object-fit:contain!important;object-position:center!important}
 .review-seen:empty{display:none}.review-seen .pic{display:block;width:min(250px,70%);margin:0 auto;aspect-ratio:4/3;border-radius:18px;overflow:hidden}.review-seen img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .review .pic{display:grid;place-items:center;aspect-ratio:4/3;margin-bottom:4px;overflow:hidden;background:#080808;color:#C9A77E;font:700 4rem/1 var(--heading)}.review .pic s{text-decoration-thickness:5px;text-decoration-color:#F5EBDD}
@@ -35,3 +34,5 @@
 .photo-add input{position:absolute;inset:0;width:100%!important;min-height:0!important;opacity:0;cursor:pointer}.photo-add:focus-within{outline:2px solid #FFF9F0;outline-offset:3px}
 .photo-row button{min-height:44px;padding:0 10px;border:0;background:none;color:#E8D5B0;font:1rem var(--body);text-decoration:underline;cursor:pointer}
 .pic.mine{background:none!important}.review-seen .pic.mine img{object-fit:contain}
+.review.add{padding:0;background:none;border:1.5px dashed #C9A77E}.review.add a{flex:1;display:grid;place-content:center;justify-items:center;gap:8px;min-height:190px;padding:24px 18px;color:#FFF9F0;text-align:center;text-decoration:none}.review.add .stars{padding:0;font-size:1.9rem;color:#E8D5B0}.review.add b{font-size:1.2rem}.review.add a>span:last-child{color:#E8D5B0}.review.add a:hover b{text-decoration:underline;text-underline-offset:4px}.review.add a:focus-visible{outline:3px solid #FFF9F0;outline-offset:-6px;border-radius:22px}
+.reviews ul.one{justify-content:center}.reviews ul.one .review{flex:1 1 auto;max-width:560px}

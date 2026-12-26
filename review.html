@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="storefront.css?v=12">
 <link rel="stylesheet" href="depth.css?v=1">
 <link rel="stylesheet" href="logo.css?v=3">
-<link rel="stylesheet" href="reviews.css?v=1">
+<link rel="stylesheet" href="reviews.css?v=2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="footer.css?v=1">
@@ -23,7 +23,7 @@
 <div class="field"><label for="rItem">What did you get?</label><select id="rItem" name="thing"><option value="">Choose one</option></select></div>
 <div class="field" id="rPickBox" hidden><label for="rPick" id="rPickLabel">Which style?</label><select id="rPick" name="pick"></select></div>
 <div class="review-seen" id="rSeen"></div>
-<div class="photo-row" id="rPhotoBox" hidden><label class="photo-add"><input type="file" id="rPhoto" accept="image/*"><span id="rPhotoText">Add your own photo</span></label><button type="button" id="rPhotoDrop" hidden>Remove</button></div>
+<div class="photo-row" id="rPhotoBox"><label class="photo-add"><input type="file" id="rPhoto" accept="image/*"><span id="rPhotoText">Add your own photo</span></label><button type="button" id="rPhotoDrop" hidden>Remove</button></div>
 <fieldset><legend class="sr-only">Stars</legend><label class="pick-star"><input type="radio" name="stars" value="5" aria-label="5 stars"><span aria-hidden="true">★</span></label><label class="pick-star"><input type="radio" name="stars" value="4" aria-label="4 stars"><span aria-hidden="true">★</span></label><label class="pick-star"><input type="radio" name="stars" value="3" aria-label="3 stars"><span aria-hidden="true">★</span></label><label class="pick-star"><input type="radio" name="stars" value="2" aria-label="2 stars"><span aria-hidden="true">★</span></label><label class="pick-star"><input type="radio" name="stars" value="1" aria-label="1 star"><span aria-hidden="true">★</span></label></fieldset>
 <div class="field"><label for="rWords">Your review</label><textarea id="rWords" name="words" rows="4" maxlength="400"></textarea></div>
 <div class="field"><label for="rName">Name to show</label><input id="rName" name="name" autocomplete="name" maxlength="60"></div>
@@ -45,6 +45,6 @@
   </div>
   <div class="tds-foot-legal"><div><a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a><a href="tds-contact.vcf">Save contact</a></div><p>© 2026 The Digital Side™. All rights reserved.</p></div>
 </footer>
-<script src="reviews.js?v=1"></script>
+<script src="reviews.js?v=2"></script>
 </body>
 </html>
