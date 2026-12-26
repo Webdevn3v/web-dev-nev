@@ -5,7 +5,7 @@
   const { prices, products, industries, styles, hold } = window.TDS_CATALOG;
   const style = styles.find(s => s.id === document.body.dataset.style);
   if (!style) return;
-  const demo = style.demos[0];
+  const demo = style.demos.find(d => d.industry === document.body.dataset.industry) || style.demos[0];
   const ok = u => /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(u || '');
   document.querySelectorAll('[data-offer]').forEach(box => {
     const key = box.dataset.offer;

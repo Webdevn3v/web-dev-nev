@@ -65,14 +65,14 @@
 .jobs{max-width:1116px;margin:44px auto 0}
 .jobs h2{margin:0 0 16px;color:var(--white);font:700 1.5rem/1.1 var(--heading);letter-spacing:-.03em;text-align:center}
 .jobs ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}
-.jobs a{position:relative;display:block;height:168px;border-radius:20px;overflow:hidden;color:#FFF9F0;text-decoration:none;border:1px solid color-mix(in srgb,var(--a) 40%,transparent)}
+.jobs li a{position:relative;display:block;height:168px;border-radius:20px;overflow:hidden;color:#FFF9F0;text-decoration:none;border:1px solid color-mix(in srgb,var(--a) 40%,transparent)}
 .jobs .st{height:100%;border-radius:0;--w:86px;align-items:start;padding-top:16px}
 .jobs li:nth-child(even) .p3{--py:24deg}
 .jobs b{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 12px;background:linear-gradient(transparent,rgba(5,5,5,.94) 58%);font:700 1rem/1.15 var(--heading);letter-spacing:-.02em;text-align:center}
 .jobs li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
 .jobs a[aria-current]{outline:2px solid var(--a);outline-offset:2px}
 .jobs a:focus-visible{outline:2px solid #FFF9F0;outline-offset:3px}
-@media(min-width:860px){.jobs ul{grid-template-columns:repeat(var(--cols,8),1fr);gap:12px}.jobs a{height:230px}.jobs .st{--w:96px}.jobs li:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch}}
+@media(min-width:860px){.jobs ul{grid-template-columns:repeat(var(--cols,8),1fr);gap:12px}.jobs li a{height:230px}.jobs .st{--w:96px}.jobs li:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch}}
 
 /* ---------- business pages ---------- */
 .land[data-tint]::before,.finder-page::before{content:"";position:absolute;inset:0 0 auto;height:820px;z-index:-1;background:radial-gradient(75% 48% at 50% 44%,color-mix(in srgb,var(--a) 34%,transparent),transparent),linear-gradient(180deg,color-mix(in srgb,var(--b) 70%,#080808),#080808);transition:background .8s}
@@ -178,7 +178,7 @@
 .detail-copy .jobs{margin-top:26px}
 .detail-copy .jobs h2{margin:0 0 12px;font-size:1.15rem}
 .library .detail-copy .jobs ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.detail-copy .jobs a{height:178px}
+.detail-copy .jobs li a{height:178px}
 .detail-copy .jobs .st{--w:70px}
 .detail-copy .jobs .st.fan{--w:46px;padding-top:0;padding-bottom:50px}
 .detail-copy .jobs li:last-child:nth-child(odd){grid-column:auto;width:auto;justify-self:stretch}
