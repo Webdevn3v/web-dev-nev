@@ -100,6 +100,7 @@
     $('style-title').textContent = product.name;
     $('style-price').textContent = '$' + prices[product.key];
     $('style-line').textContent = product.line;
+    $('style-setup').hidden = product.key !== 'card';
     $('styles').replaceChildren(...styles.map((style, i) => {
       const demo = style.demos[0];
       const link = make('a', { className: 'style-link', href: '#' + product.id + '/' + style.id },
@@ -139,6 +140,7 @@
     fillShot($('detail-shot'), style, product, demo, true);
     $('detail-shot').setAttribute('aria-label', 'Try ' + product.name + ' in ' + style.name + ' live');
     setBuy($('detail-buy'), style, product);
+    $('detail-setup').hidden = product.key !== 'card';
     $('detail-wording').textContent = wordingNote(style, product);
     $('detail-wording').hidden = !$('detail-wording').textContent;
     $('detail-included').replaceChildren(...[...INCLUDED[product.key], ...ALWAYS].map(line => make('li', {}, line)));

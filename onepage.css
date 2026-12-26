@@ -72,5 +72,18 @@
 .style-box .chip:hover img{transform:translateY(-3px)}
 @media(min-width:860px){.style-box{margin:auto;border-bottom:1px solid var(--tone);border-radius:26px}.style-box .rail{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.style-box[open]{animation:rise .38s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(60px)}}}
-#shop-disclosure{margin-top:12px}
 .wrapup{padding-bottom:0}.wrapup.asks{margin-top:36px;padding-bottom:36px}
+
+/* the first line says what is sold here */
+.hero{grid-template-areas:"says" "tags" "trio" "pick" "rail"!important}
+.hero .says{grid-area:says;margin:0 auto;max-width:21ch;color:var(--white);font:700 clamp(1.45rem,6.4vw,2.7rem)/1.08 var(--heading);letter-spacing:-.04em;text-align:center;text-wrap:balance}
+@media(max-width:599px){.hero .stage{--phone-w:clamp(112px,min(42vw,calc((100svh - 390px)/2.25)),185px)!important}}
+
+/* done for you: one quiet line under the card */
+.dfy-link{display:inline-flex;align-items:center;justify-content:center;gap:.35em;min-height:44px;color:var(--accent);text-underline-offset:4px}.dfy-link[hidden]{display:none!important}.dfy-link b{color:var(--white)}
+
+/* tap pieces, always open */
+.tap-open{max-width:1180px;margin:34px auto 0;scroll-margin-top:12px}.tap-open>.band{padding-top:0}.tap-open .buy{color:var(--black)}.tap-open .band-head .line{margin-top:6px}
+.tap-open .see{display:block}.tap-open h3 a{color:inherit;text-decoration:none}.tap-open h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.tap-open .see-tap{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:48px;margin:18px auto 0;padding:0 28px;color:var(--white)}
+@media(min-width:600px){.hero .stage{--phone-w:clamp(112px,min(42vw,calc((100svh - 440px)/2.25)),185px)!important}}

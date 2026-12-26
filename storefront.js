@@ -106,6 +106,7 @@ function show(i) {
   setPrice($('pickPrice'), PRICES[p.key]);
   setBuy($('pickBuy'), BUY_LINKS[current][p.key], p.name);
   showWording($('pickWording'), p.key);
+  $('pickSetup').hidden = p.key !== 'card';
 }
 $('trioPrev').addEventListener('click', () => show(active - 1));
 $('trioNext').addEventListener('click', () => show(active + 1));

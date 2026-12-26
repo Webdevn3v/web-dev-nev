@@ -7,7 +7,7 @@ const VERSION = 1;
 const pages = ['index', 'library', 'find-your-style', 'about-me', 'request-forms', 'founders-library', 'help', 'privacy', 'refunds-and-shipping',
   'tap-jewelry', 'tap-bracelet', 'tap-keychain', 'tap-bag-charm', 'tap-bracelet-keychain-set',
   'realtor-website-template', 'roofing-website-template', 'hvac-website-template', 'interior-designer-website-template',
-  'dentist-website-template', 'law-firm-website-template', 'funeral-home-website-template', '404', 'review'];
+  'dentist-website-template', 'law-firm-website-template', 'funeral-home-website-template', '404', 'review', 'card-setup'];
 const col = (title, links) => `    <nav aria-label="${title}"><h2>${title}</h2>${links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</nav>`;
 const footer = `<footer class="tds-foot">
   <div class="tds-foot-in">

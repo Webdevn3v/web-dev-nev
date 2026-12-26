@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="depth.css?v=1">
 <link rel="stylesheet" href="convert.css?v=4">
 <link rel="stylesheet" href="stage3d.css?v=1">
-<link rel="stylesheet" href="onepage.css?v=6">
+<link rel="stylesheet" href="onepage.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thedigitalside.org/#org","name":"The Digital Side","url":"https://thedigitalside.org/","logo":"https://thedigitalside.org/tds-logo.webp","email":"handled@thedigitalside.org"},{"@type":"WebSite","@id":"https://thedigitalside.org/#site","name":"The Digital Side","url":"https://thedigitalside.org/","publisher":{"@id":"https://thedigitalside.org/#org"}}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -53,7 +53,7 @@
     </div>
   </div>
   -->
-  <h1 id="shop-title" class="sr-only">The Digital Side templates: Digital Business Card, Digital Door and Mobilized Website</h1>
+  <h1 id="shop-title" class="says">Websites, digital cards and tap jewelry for your business</h1>
 
   <p class="promise top"><span>One download.</span> <span>One payment.</span> <span>No code.</span> <span>No subscription.</span></p>
 
@@ -94,6 +94,7 @@
       <a class="buy" id="pickBuy">Buy now</a>
     </div>
     <p class="pick-wording" id="pickWording"></p>
+    <a class="dfy-link" id="pickSetup" href="card-setup.html" hidden>Want it done for you? <b>$100</b></a>
   </div>
 
   <button type="button" class="style-pill" id="styleOpen" aria-haspopup="dialog">
@@ -125,25 +126,26 @@
 </a>
 </div>
 
-<details class="store-disclosure" id="shop-disclosure"><summary>Tap Pieces <span class="sum-peek"><img src="tds-circle-black.webp" alt="" loading="lazy" width="32" height="32"><img src="tds-white-stone-keychain-matte.webp" alt="" loading="lazy" width="32" height="32"><img src="tds-black-bracelet-slider.webp" alt="" loading="lazy" width="32" height="32"><span>From $35</span></span></summary>
+<div class="tap-open" id="shop-disclosure">
 <section class="band" aria-labelledby="shop-collection-title" id="shop">
   <div class="band-head split">
     <div>
       <p class="mono">Signature Collection</p>
-      <h2 id="shop-collection-title">Tap-ready pieces</h2>
+      <h2 id="shop-collection-title">Tap Pieces</h2>
+      <p class="line">Wear it. Tap a phone. Your page opens.</p>
     </div>
     <div class="shelf-arrows">
       <button type="button" class="arrow" data-shelf="-1" aria-label="Previous piece">←</button>
       <button type="button" class="arrow" data-shelf="1" aria-label="Next piece">→</button>
     </div>
   </div>
-  <p class="line ship-note">Free worldwide shipping. You pay any customs or import fees your country charges. <a href="refunds-and-shipping.html">Returns and shipping</a> · <a href="tap-jewelry.html">How tap jewelry works</a></p>
+  <p class="line ship-note">Free worldwide shipping. You pay any customs or import fees your country charges. <a href="refunds-and-shipping.html">Returns and shipping</a></p>
   <div class="shelf" id="shelf" tabindex="0" aria-label="Signature Collection, swipe for more">
     <article class="item" data-product="bagcharm">
-      <img class="drop-photo" src="tds-circle-black.webp" data-black="tds-circle-black.webp" data-white="tds-circle-white.webp" alt="Nocturne Black Bag Charm">
+      <a class="see" href="tap-bag-charm.html" aria-label="See the Bag Charm"><img class="drop-photo" src="tds-circle-black.webp" data-black="tds-circle-black.webp" data-white="tds-circle-white.webp" alt="Nocturne Black Bag Charm"></a>
       <div class="item-copy">
         <span class="mono num">01 / Tap-ready</span>
-        <h3>Bag Charm</h3>
+        <h3><a href="tap-bag-charm.html">Bag Charm</a></h3>
         <div class="finish" aria-label="Bag Charm finish">
           <button type="button" class="black" data-finish="black" aria-label="Nocturne Black" aria-pressed="true"></button>
           <button type="button" class="white" data-finish="white" aria-label="Stone White" aria-pressed="false"></button>
@@ -152,10 +154,10 @@
       </div>
     </article>
     <article class="item" data-product="keychain">
-      <img class="drop-photo" src="tds-black-drop-keychain-v2.webp" data-black="tds-black-drop-keychain-v2.webp" data-white="tds-white-stone-keychain-matte.webp" alt="Nocturne Black Signature Tap Keychain">
+      <a class="see" href="tap-keychain.html" aria-label="See the Signature Tap Keychain"><img class="drop-photo" src="tds-black-drop-keychain-v2.webp" data-black="tds-black-drop-keychain-v2.webp" data-white="tds-white-stone-keychain-matte.webp" alt="Nocturne Black Signature Tap Keychain"></a>
       <div class="item-copy">
         <span class="mono num">02 / Tap-ready</span>
-        <h3>Signature Tap Keychain</h3>
+        <h3><a href="tap-keychain.html">Signature Tap Keychain</a></h3>
         <div class="finish" aria-label="Signature Tap Keychain finish">
           <button type="button" class="black" data-finish="black" aria-label="Nocturne Black" aria-pressed="true"></button>
           <button type="button" class="white" data-finish="white" aria-label="Stone White" aria-pressed="false"></button>
@@ -164,10 +166,10 @@
       </div>
     </article>
     <article class="item" data-product="bracelet">
-      <img class="drop-photo" src="tds-black-bracelet-slider.webp" data-black="tds-black-bracelet-slider.webp" data-white="tds-white-bracelet-slider.webp" alt="Nocturne Black Signature Tap Bracelet">
+      <a class="see" href="tap-bracelet.html" aria-label="See the Signature Tap Bracelet"><img class="drop-photo" src="tds-black-bracelet-slider.webp" data-black="tds-black-bracelet-slider.webp" data-white="tds-white-bracelet-slider.webp" alt="Nocturne Black Signature Tap Bracelet"></a>
       <div class="item-copy">
         <span class="mono num">03 / Tap-ready</span>
-        <h3>Signature Tap Bracelet</h3>
+        <h3><a href="tap-bracelet.html">Signature Tap Bracelet</a></h3>
         <div class="finish" aria-label="Signature Tap Bracelet finish">
           <button type="button" class="black" data-finish="black" aria-label="Nocturne Black" aria-pressed="true"></button>
           <button type="button" class="white" data-finish="white" aria-label="Stone White" aria-pressed="false"></button>
@@ -176,10 +178,10 @@
       </div>
     </article>
     <article class="item" data-product="duo">
-      <img class="drop-photo" src="tds-black-duo-v2.webp" data-black="tds-black-duo-v2.webp" data-white="tds-white-stone-duo-matte.webp" alt="Nocturne Black Signature Duo">
+      <a class="see" href="tap-bracelet-keychain-set.html" aria-label="See the Signature Duo"><img class="drop-photo" src="tds-black-duo-v2.webp" data-black="tds-black-duo-v2.webp" data-white="tds-white-stone-duo-matte.webp" alt="Nocturne Black Signature Duo"></a>
       <div class="item-copy">
         <span class="mono num">04 / Tap-ready</span>
-        <h3>Signature Duo</h3>
+        <h3><a href="tap-bracelet-keychain-set.html">Signature Duo</a></h3>
         <div class="finish" aria-label="Signature Duo finish">
           <button type="button" class="black" data-finish="black" aria-label="Nocturne Black" aria-pressed="true"></button>
           <button type="button" class="white" data-finish="white" aria-label="Stone White" aria-pressed="false"></button>
@@ -189,8 +191,9 @@
     </article>
   </div>
   <div class="dots shelf-dots" id="shelfDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <a class="buy ghost see-tap" href="tap-jewelry.html">See them tap</a>
 </section>
-</details>
+</div>
 
 <section class="kit journey" aria-labelledby="kit-title" id="kit" data-step="tap">
   <button type="button" class="jstage" id="kitTry" aria-label="Try the full Connect the Dots journey">
@@ -294,7 +297,7 @@
     <button type="button" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1">Contact</button>
   </div>
   <div class="panel" role="tabpanel" id="panel-dfy" aria-labelledby="tab-dfy" tabindex="0">
-    <details><summary>Digital Business Card — $100</summary><p>Share your contact details and essential links in one place. <a href="avery-cole-door.html?view=card">View demo</a> · <a href="https://buy.stripe.com/9B6aEXdWQdWAgsk9Pd6oo0t">Buy</a></p></details>
+    <p><a href="card-setup.html">Digital Business Card, done for you: $100</a></p>
     <details><summary>Digital Door — From $250</summary><p>Give customers a clear path to book, browse services, or get in touch. <a href="hvac-door.html?view=paths">View demo</a> · <a href="project-inquiry.html?interest=Digital%20Door">Get a quote</a></p></details>
     <details><summary>Mobilized Website — From $300</summary><p>Put the essentials of your existing website within easy reach on mobile. <a href="northline-mobile-site.html">View demo</a> · <a href="project-inquiry.html?interest=Mobilized%20Website">Get a quote</a></p></details>
   </div>
@@ -362,7 +365,7 @@
 <script src="referral.js?v=2"></script>
 <script src="stage3d.js?v=1"></script>
 <script src="catalog.js?v=5"></script>
-<script src="storefront.js?v=9"></script>
+<script src="storefront.js?v=10"></script>
 <script src="navigation-state.js"></script>
 <script src="depth.js?v=1"></script>
 <script src="stay.js?v=3"></script>
