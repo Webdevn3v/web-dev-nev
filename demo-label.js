@@ -24,6 +24,10 @@
   var product = /key/.test(file) || view === 'card' ? 'digital-business-card'
     : /door/.test(file) ? 'digital-door' : 'mobilized-website';
   var shop = 'library.html' + (match ? '#' + product + '/' + match[1] : '');
+  var label = match ? 'Get this template' : 'See templates';
+  /* free pages and request forms live one folder down and have their own shop pages */
+  if (/\/free-about\//.test(location.pathname)) { shop = '../about-me.html'; label = 'Get it free'; }
+  else if (/\/request-demos\//.test(location.pathname)) { shop = '../request-forms.html'; label = 'Get this form'; }
 
   var s = document.createElement('style');
   s.textContent = '#tds-demo-label{position:fixed;left:8px;bottom:8px;z-index:2147483000;max-width:calc(100vw - 16px);padding:5px 10px;border-radius:999px;background:rgba(8,10,12,.86);color:#f4f4f1;font:600 11px/1.3 "Trebuchet MS",system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;border:1px solid rgba(244,244,241,.28)}'
@@ -44,7 +48,7 @@
   if (product === 'digital-business-card') d.classList.add('top');
   var a = document.createElement('a');
   a.href = shop;
-  a.textContent = match ? 'Get this template' : 'See templates';
+  a.textContent = label;
   d.append(t, a);
   document.body.appendChild(d);
   if (d.classList.contains('top')) return;
