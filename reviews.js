@@ -42,6 +42,7 @@ const REVIEW_ITEMS = (() => {
   if (row) {
     window.showReviews = list => {
       row.textContent = '';
+      row.closest('section').hidden = !list.length;  /* no empty stars */
       list.forEach(r => {
         const got = find(r.item, r.pick);
         if (!got) return;

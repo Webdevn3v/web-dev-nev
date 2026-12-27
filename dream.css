@@ -80,3 +80,6 @@
 .hand.point{width:72%;max-width:none;right:-17%;top:-86px}
 @media(min-width:600px){.hand{-webkit-mask:linear-gradient(135deg,#000 62%,transparent 86%);mask:linear-gradient(135deg,#000 62%,transparent 86%)}}
 .ch-br{--r:0deg}.deck-card.cut img{rotate:0deg}
+
+.need-scene .which{margin:22px auto 0;padding:14px 18px;max-width:420px;list-style:none;text-align:left;border-radius:20px;background:#FFF9F0;font-size:.92rem;line-height:1.35}
+.need-scene .which li{padding:5px 0}.need-scene .which b{display:inline-block;min-width:3.1em}
