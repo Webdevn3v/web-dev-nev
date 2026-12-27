@@ -9,7 +9,7 @@
     function js(h){return new Promise(function(ok,no){var s=document.createElement('script');s.src=h;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
     Array.prototype.forEach.call(document.querySelectorAll('link[rel=stylesheet],style'),function(e){if(e!==hide)e.remove();});
     css('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Karla:wght@400;700&display=swap');
-    return Promise.all([css('/card/card.css?v=1'),js('/card/card.js?v=1')]).then(function(){
+    return Promise.all([css('/card/card.css?v=1'),js('/card/card.js?v=2')]).then(function(){
       var s=document.createElement('style');s.textContent='html,body{margin:0;padding:0;height:100%;background:#080808}#tds-card{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}#tds-card>.tc{flex:1}';document.head.appendChild(s);
       document.body.innerHTML='<main id="tds-card"></main>';document.body.className='';
       document.title=c.data.name+(c.data.business?' | '+c.data.business:'');

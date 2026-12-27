@@ -31,7 +31,7 @@
     function link(label,url){if(!url)return;var a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener';links.appendChild(a);}
     var save=el('a','tc-save','Save Contact');save.href=URL.createObjectURL(new Blob([vcard(d)],{type:'text/vcard'}));
     save.download=(String(d.name||'contact').replace(/[^\w ]/g,'').trim().replace(/ +/g,'-')||'contact')+'.vcf';id.appendChild(save);
-    link('Website',https(d.website));link('Book with me',https(d.booking));
+    link('Website',https(d.website));link('Book now',https(d.booking));
     Object.keys(SOCIAL).forEach(function(k){link(SOCIAL[k],handle(k,d[k]));});
     if(links.childNodes.length)id.appendChild(links);
     var by=el('a','tc-by','The Digital Side');by.href='https://thedigitalside.org';id.appendChild(by);
