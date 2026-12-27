@@ -11,7 +11,7 @@ const REVIEW_ITEMS = (() => {
     bracelet: ['Tap Bracelet', 'Which color?', colors('bracelet-worn.webp', 'tds-black-bracelet-slider.webp')],
     keychain: ['Tap Keychain', 'Which color?', colors('keychain-on-bag.webp', 'tds-black-drop-keychain-v2.webp')],
     charm: ['Bag Charm', 'Which color?', colors('tds-circle-white.webp', 'tds-circle-black.webp')],
-    duo: ['Signature Duo', 'Which color?', colors('tds-white-stone-duo-matte.webp', 'tds-black-duo-v2.webp')],
+    duo: ['Tap Duo', 'Which color?', colors('tap/wduo-g.webp', 'tds-black-duo-v2.webp')],
     card: ['Digital Business Card', 'Which style?', shots('card')],
     door: ['Digital Door', 'Which style?', shots('door')],
     website: ['Mobilized Website', 'Which style?', shots('website')],
