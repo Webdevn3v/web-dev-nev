@@ -281,7 +281,7 @@ function openList(key) {
   $('listKicker').textContent = s.kicker;
   $('listTitle').textContent = s.name;
   $('listLine').textContent = live ? s.live : s.soon;
-  listForm.querySelector('button[type=submit]').textContent = live ? 'Get my download' : 'Notify me';
+  listForm.querySelector('button[type=submit]').textContent = live ? 'Get your download' : 'Get notified';
   listForm.querySelector('.form-msg').textContent = '';
   listDialog.showModal();
 }

@@ -45,13 +45,13 @@
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <label class="stay-tick"><input type="checkbox" id="stayConsent"> <span id="stayConsentText">Also email me new styles, tips and offers. Optional.</span></label>
 <p class="stay-msg" role="status"></p>
-<button type="submit" class="stay-go">Get my free page</button>
+<button type="submit" class="stay-go">Get your free page</button>
 <button type="button" class="stay-no" data-no>No thanks</button>
 </div>
 <div data-done hidden>
 <h2 tabindex="-1">It’s yours.</h2>
 <p class="stay-line">Add your name, photo and links. No code.</p>
-<a class="stay-go" data-make>Make it mine →</a>
+<a class="stay-go" data-make>Make it yours →</a>
 <a class="stay-no" data-file download>Or download the files ↓</a>
 <p class="stay-small" data-note role="status"></p>
 <p class="stay-small">Need a hand? <a href="help.html">See the steps</a></p>
@@ -103,7 +103,7 @@
       });
       clearTimeout(t); ok = r.ok;
     } catch {}
-    go.disabled = false; go.textContent = 'Get my free page';
+    go.disabled = false; go.textContent = 'Get your free page';
     $('[data-file]').href = 'free-about/about-me-' + pick.value + '.zip';
     $('[data-make]').href = 'make-your-page.html?style=' + pick.value;
     $('[data-note]').textContent = ok ? '' : 'Your email did not reach us, but the page is still yours.';

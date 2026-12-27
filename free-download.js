@@ -70,7 +70,7 @@
       ok = r.ok;
     } catch {}
     send.disabled = false;
-    send.textContent = 'Get my download';
+    send.textContent = 'Get your download';
     const link = document.getElementById('getLink');
     link.href = file;
     const make = document.getElementById('getMake');
