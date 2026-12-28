@@ -49,8 +49,6 @@ body>header .logo{margin:0!important}
 .explore-scene>.deck{grid-area:1/2/6/3;align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%}
 .explore-scene .deck-card{height:220px;margin:0;padding-left:26px}
 .deck-card em{font-size:clamp(1.5rem,2.45vw,3.3rem);white-space:nowrap}
-.deck-card.two em{font-size:clamp(1.2rem,1.95vw,2.6rem)}
-.tdsx{font-size:clamp(2.6rem,4.4vw,6.2rem)}
 .explore-scene .deck-card.cut img{width:clamp(96px,10vw,170px);height:auto}
 .explore-scene .deck-card:not(.cut) img{width:clamp(70px,6.4vw,110px);height:200px}
 .deck-card small{font-size:1.02rem}

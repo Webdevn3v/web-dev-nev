@@ -148,20 +148,6 @@
   flex:none;
   margin-right:34px;
 }
-.tdsx{
-  display:block;
-  font:900 min(4.2rem,15vw)/.8 Gab,sans-serif;
-  white-space:nowrap;
-  letter-spacing:-.05em;
-  color:#080808;
-}
-.tdsx span{
-  color:#C9A77E;
-}
-.deck-card.two em{
-  margin-top:8px;
-  font-size:min(2rem,7.4vw);
-}
 .deck-card.c1 i,.deck-card.c5 i{
   background:#080808;
   color:#FFF9F0;

@@ -18,7 +18,7 @@
     ['mobilized websites', 'library.html#mobilized-website', 'cream', 'shop/northline-website.webp', 'phone'],
     ['connect the dots', 'library.html#connect-the-dots', 'custard', 'shop/beauty-website.webp', 'phone'],
     ['founder’s library', 'founders-library.html', 'night', 'starters/fl-001.webp?v=2', 'phone'],
-    ['TDS x creator collective', 'collab.html', 'flan wide', 'tap/ch.webp', 'cut'],
+    ['collab with us|TDS x Creator Collective', 'collab.html', 'flan wide', 'tap/ch.webp', 'cut'],
     ['brand philosophy', 'brand-philosophy.html', 'night', 'tap/key-g.webp', 'cut'],
     ['questions + help', 'help.html', 'custard', 'tap/br.webp', 'cut']
   ];
@@ -35,7 +35,7 @@
     '<ul class="tdsm-pieces">' + PIECES.map(([name, price, href, img]) =>
       '<li><a href="' + base + href + '"' + (href === here ? ' aria-current="page"' : '') + '><span><img src="' + base + img + '" alt="" loading="lazy"></span>' + name + '<small>' + price + '</small></a></li>').join('') +
     '</ul><p class="tdsm-all">' + link('See all four', 'tap-jewelry.html') + '</p>';
-  const name = title => title.startsWith('TDS x ') ? '<b class="tdsm-x">TDS <span>×</span></b><em>' + title.slice(6) + '</em>' : '<em>' + title + '</em>';
+  const name = title => { const [script, small] = title.split('|'); return '<em>' + script + (small ? '<small>' + small + '</small>' : '') + '</em>'; };
   const face = (title, img, kind) => name(title) + '<img class="' + kind + '" src="' + base + img + '" alt="">';
   const tile = ([title, href, tone, img, kind]) =>
     '<a class="tdsm-tile ' + tone + '" href="' + base + href + '"' + (href === here ? ' aria-current="page"' : '') + '>' + face(title, img, kind) + '</a>';
@@ -89,7 +89,7 @@
   host.style.cssText = 'all:initial';
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = base + 'menu.css?v=3';
+  sheet.href = base + 'menu.css?v=4';
   host.attachShadow({ mode: 'open' }).append(sheet, menu);
   document.body.append(host);
 
