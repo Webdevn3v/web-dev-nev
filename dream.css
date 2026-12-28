@@ -81,5 +81,61 @@
 @media(min-width:600px){.hand{-webkit-mask:linear-gradient(135deg,#000 62%,transparent 86%);mask:linear-gradient(135deg,#000 62%,transparent 86%)}}
 .ch-br{--r:0deg}.deck-card.cut img{rotate:0deg}
 
-.need-scene .which{margin:22px auto 0;padding:14px 18px;max-width:420px;list-style:none;text-align:left;border-radius:20px;background:#FFF9F0;font-size:.92rem;line-height:1.35}
-.need-scene .which p{margin:0;padding:5px 0}.need-scene .which b{display:inline-block;min-width:3.1em}
+/* The finger taps "My story" on the free page. It drifts with that phone, so it stays on it. */
+.duo{
+  height:auto;
+  aspect-ratio:378/595;
+}
+.m2{
+  top:39%;
+}
+.hand.point{
+  --r:-48deg;
+  width:80%;
+  left:33%;
+  right:auto;
+  top:31.4%;
+  transform-origin:10% 3%;
+}
+
+/* Questions and Reviews sit on the page color, which is cream or midnight. Their words follow it. */
+.wrapup.asks,
+.reviews h2,
+.reviews .review.add{
+  --white:var(--fg);
+  --light:var(--fg);
+  --muted:var(--soft);
+  --tone:var(--soft);
+  --line:color-mix(in srgb,var(--fg) 20%,transparent);
+  color:var(--fg);
+}
+.wrapup.asks a,
+.wrapup.asks summary::after,
+.reviews .review.add a{
+  color:var(--fg);
+}
+
+/* Questions stays quiet: one soft word. Tap it and the list opens in readable color. */
+.wrapup.asks .ask-all{
+  border:0;
+}
+.wrapup.asks .ask-all>summary{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:48px;
+  border:0;
+  cursor:pointer;
+}
+.wrapup.asks .ask-all>summary h2{
+  margin:0;
+  color:#FFF9F0;
+}
+.wrapup.asks .ask-all>summary::after{
+  color:#C9A77E;
+}
+.wrapup.asks .ask-all details:not([open])>summary::after{
+  transform:none;
+  rotate:none;
+}

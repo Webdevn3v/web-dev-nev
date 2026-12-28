@@ -112,7 +112,7 @@ lay();
 function openFromHash() {
   const id = decodeURIComponent(location.hash.slice(1));
   const target = id && document.getElementById(id);
-  const box = target && target.closest('.store-disclosure');
+  const box = target && target.closest('.store-disclosure, .ask-all');
   if (!box) return;
   box.open = true;
   requestAnimationFrame(() => box.scrollIntoView({ block: 'start', behavior: 'instant' }));
