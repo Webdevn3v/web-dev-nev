@@ -29,9 +29,9 @@
 <link rel="stylesheet" href="stay.css?v=3">
 <link rel="stylesheet" href="reviews.css?v=2">
 <link rel="stylesheet" href="footer.css?v=1">
-<link rel="stylesheet" href="home.css?v=5">
-<link rel="stylesheet" href="dream.css?v=11">
-<link rel="stylesheet" href="desktop.css?v=4" media="(min-width:960px)">
+<link rel="stylesheet" href="home.css?v=6">
+<link rel="stylesheet" href="dream.css?v=12">
+<link rel="stylesheet" href="desktop.css?v=5" media="(min-width:960px)">
 <link rel="stylesheet" href="menu.css?v=5">
 </head>
 <body>
@@ -45,6 +45,7 @@
 <section class="pieces" id="shop" aria-labelledby="shop-title">
   <h1 id="shop-title"><span class="huge"><span>your</span> <span>link,</span></span> <span class="script">but make it jewelry.</span><span class="sr-only"> Tap pieces.</span></h1>
   <p class="does">Hold it to a phone. Your page opens.</p>
+  <div class="stagebox">
   <div class="track" id="track" tabindex="0" aria-roledescription="carousel" aria-label="Tap pieces, swipe for more">
       <article class="slide" data-name="Tap Bracelet" data-price="$65" data-see="tap-bracelet.html" data-buy="https://buy.stripe.com/7sYfZhcSM8Cg0tm1iH6oo0y" aria-label="Tap Bracelet">
         <a href="tap-bracelet.html"><img src="tap/br.webp" data-black="tap/br.webp" data-white="tap/wbr-g.webp" alt="Nocturne Black Tap Bracelet" width="800" height="800" draggable="false"></a>
@@ -59,6 +60,8 @@
         <a href="tap-bracelet-keychain-set.html"><img src="tap/duo-g.webp" data-black="tap/duo-g.webp" data-white="tap/wduo-g.webp" alt="Nocturne Black Tap Duo" width="800" height="800" draggable="false"></a>
       </article>
   </div>
+  <a class="freecard" href="tap-jewelry.html"><img src="shop/rivermore-card.webp" alt="A free digital business card open on a phone" width="420" height="840"><span>Free card<small>with every piece</small></span></a>
+  </div>
   <div class="nav-row">
     <button type="button" class="arrow" id="prev" aria-label="Previous piece">←</button>
     <div class="who"><h2 id="pName" aria-live="polite">Tap Bracelet</h2><span class="price" id="pPrice">$65</span></div>
@@ -69,40 +72,34 @@
     <button type="button" data-finish="white" aria-pressed="false"><i></i>Stone</button>
   </div>
   <div class="act"><a class="buy ghost" id="pSee" href="tap-bracelet.html">See it</a><a class="buy" id="pBuy" href="https://buy.stripe.com/7sYfZhcSM8Cg0tm1iH6oo0y">Buy now</a></div>
-  <p class="ship"><b>Free digital business card with every piece.</b><br>Free worldwide shipping.</p>
+  <p class="ship">Free worldwide shipping.</p>
 </section>
 
 <div class="dream">
   <section class="dscene need-scene" aria-labelledby="need-title" id="demos">
-    <p class="huge" data-speed="-.08" aria-hidden="true">NEED</p>
-    <h2 class="script" id="need-title"><span class="sr-only">Need </span>a page?</h2>
-    <p class="lead">Your piece comes with a free card. Want more? Start here.</p>
+    <p class="huge" aria-hidden="true">NEED</p>
+    <h2 class="script" id="need-title"><span class="sr-only">Need </span>something else?</h2>
+    <p class="lead">We got you covered.</p>
     <ul class="phones">
-    <li><a href="library.html#digital-business-card"><span class="shot"><img src="shop/rivermore-card.webp" alt="" loading="lazy"></span><b>Card Template</b><small>$29</small></a></li>
-    <li><a href="library.html#digital-door"><span class="shot"><img src="shop/rivermore-door.webp" alt="" loading="lazy"></span><b>Digital Door</b><small>$79</small></a></li>
-    <li><a href="library.html#mobilized-website"><span class="shot"><img src="shop/rivermore-website.webp" alt="" loading="lazy"></span><b>Mobile Website</b><small>$149</small></a></li>
-  </ul>
+      <li><a href="about-me.html"><span class="shot"><img src="starters/about-me-classic.webp" alt="" loading="lazy"></span><b>About Me Pages</b><small>Free</small></a></li>
+      <li><a href="request-forms.html"><span class="shot"><img src="starters/request-form-soft-studio.webp" alt="" loading="lazy"></span><b>Templates</b><small>$2</small></a></li>
+      <li><a href="founders-library.html"><span class="shot"><img src="starters/fl-001.webp?v=2" alt="" loading="lazy"></span><b>Guides</b><small>from $9</small></a></li>
+      <li><a href="library.html#digital-business-card"><span class="shot"><img src="shop/frederick-card.webp" alt="" loading="lazy"></span><b>Business Cards</b><small>$29</small></a></li>
+      <li><a href="library.html#digital-door"><span class="shot"><img src="shop/northline-door.webp" alt="" loading="lazy"></span><b>Digital Doors</b><small>$79</small></a></li>
+      <li><a href="library.html#mobilized-website"><span class="shot"><img src="shop/beauty-website.webp" alt="" loading="lazy"></span><b>Mobilized Websites</b><small>$149</small></a></li>
+    </ul>
   </section>
 
-  <section class="dscene kit-scene" aria-label="Connect the Dots Kit">
-    <p class="huge" data-speed="-.10" aria-hidden="true">CONNECT</p>
-    <p class="script s1" data-speed=".06" aria-hidden="true">the dots</p>
-    <a class="fan" href="library.html#connect-the-dots" aria-label="Connect the Dots Kit, $199">
-      <img class="f f2" data-speed="-.02" src="shop/rivermore-door.webp" alt="" loading="lazy">
-      <img class="charm ch-br" data-speed="-.20" src="tap/br.webp" alt="" loading="lazy">
+  <section class="dscene kit-scene" aria-labelledby="kit-title">
+    <p class="huge" aria-hidden="true">TRY CONNECTING</p>
+    <h2 class="script" id="kit-title"><span class="sr-only">Try connecting </span>the dots</h2>
+    <a class="trio" href="library.html#connect-the-dots" aria-label="Connect the Dots Kit: business card, Digital Door and mobilized website, $199">
+      <span class="shot"><img src="shop/rivermore-card.webp" alt="" loading="lazy"></span>
+      <span class="shot"><img src="shop/rivermore-door.webp" alt="" loading="lazy"></span>
+      <span class="shot"><img src="shop/rivermore-website.webp" alt="" loading="lazy"></span>
     </a>
     <a class="pill" href="library.html#connect-the-dots"><b>Connect the Dots Kit</b><span>All three, linked · $199 →</span></a>
     <a class="note" href="card-setup.html"><em>no time?</em><span>We make your digital card for you · $100 →</span></a>
-  </section>
-
-  <section class="dscene small-scene" aria-labelledby="small-title">
-    <p class="huge free" data-speed="-.12" aria-hidden="true">FREE</p>
-    <h2 class="script s2" id="small-title">start small</h2>
-    <div class="duo">
-      <a class="mock m1" data-speed="-.04" href="about-me.html"><img src="starters/about-me-classic.webp" alt="" loading="lazy"><span class="sticker">Free<small>About Me pages</small></span></a>
-      <a class="mock m2" data-speed=".07" href="request-forms.html"><img src="starters/request-form-soft-studio.webp" alt="" loading="lazy"><span class="sticker">$2<small>Request forms</small></span></a>
-      <img class="hand point" data-speed="-.04" src="hand-point-v2.webp" alt="" loading="lazy">
-    </div>
   </section>
 
   <section class="dscene explore-scene" aria-labelledby="explore-title">
@@ -114,8 +111,8 @@
     <div class="deck">
       <a class="deck-card" href="library.html"><b>The Library</b><img src="shop/beauty-card.webp" alt="" loading="lazy"></a>
       <a class="deck-card" href="brand-voice-quiz.html"><b>Find Your Voice</b><img src="shop/frederick-card.webp" alt="" loading="lazy"></a>
-      <a class="deck-card" href="founders-library.html"><b>Guides</b><img src="starters/fl-001.webp?v=2" alt="" loading="lazy"></a>
       <a class="deck-card night" id="creators" href="collab.html"><b>Collab With Us<small>TDS x Creator Collective</small></b></a>
+      <a class="deck-card tan" href="brand-philosophy.html"><b>Brand Philosophy</b></a>
       <a class="deck-card tan" id="questions" href="help.html"><b>Questions + Help</b></a>
       <a class="deck-card tan" id="contact" href="project-inquiry.html"><b>Contact</b></a>
     </div>
