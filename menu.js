@@ -35,7 +35,8 @@
     '<ul class="tdsm-pieces">' + PIECES.map(([name, price, href, img]) =>
       '<li><a href="' + base + href + '"' + (href === here ? ' aria-current="page"' : '') + '><span><img src="' + base + img + '" alt="" loading="lazy"></span>' + name + '<small>' + price + '</small></a></li>').join('') +
     '</ul><p class="tdsm-all">' + link('See all four', 'tap-jewelry.html') + '</p>';
-  const face = (title, img, kind) => '<em>' + title + '</em><img class="' + kind + '" src="' + base + img + '" alt="">';
+  const name = title => title.startsWith('TDS x ') ? '<b class="tdsm-x">TDS <span>×</span></b><em>' + title.slice(6) + '</em>' : '<em>' + title + '</em>';
+  const face = (title, img, kind) => name(title) + '<img class="' + kind + '" src="' + base + img + '" alt="">';
   const tile = ([title, href, tone, img, kind]) =>
     '<a class="tdsm-tile ' + tone + '" href="' + base + href + '"' + (href === here ? ' aria-current="page"' : '') + '>' + face(title, img, kind) + '</a>';
 
@@ -88,7 +89,7 @@
   host.style.cssText = 'all:initial';
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = base + 'menu.css?v=2';
+  sheet.href = base + 'menu.css?v=3';
   host.attachShadow({ mode: 'open' }).append(sheet, menu);
   document.body.append(host);
 

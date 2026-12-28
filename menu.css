@@ -443,3 +443,25 @@
 @media(min-width:460px) and (max-width:759px){
   .tdsm-title{height:172px}
 }
+.tdsm-x{
+  position:relative;
+  z-index:1;
+  margin-right:12px;
+  font:900 clamp(2.3rem,10.5vw,3.2rem)/1 Gab,sans-serif;
+  letter-spacing:-.05em;
+  white-space:nowrap;
+}
+.tdsm-x span{
+  color:#FFF9F0;
+}
+.tdsm-tile.wide em{
+  max-width:none;
+  font-size:clamp(1.15rem,5.7vw,1.7rem);
+  white-space:nowrap;
+}
+.tdsm-tile.wide .cut{
+  right:8px;
+  width:62px;
+  height:62px;
+  margin-top:-31px;
+}
