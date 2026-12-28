@@ -13,7 +13,6 @@
   font-weight:100 900;
   font-stretch:62% 125%;
   font-display:swap;
-  
 }
 :root{
   --ink:#0B2D31;
@@ -23,32 +22,26 @@
   --rule:#C3CFCF;
   --text:#33545A;
   --pale:#BFD9D8;
-  
 }
 *{
   box-sizing:border-box;
   margin:0;
-  
 }
 html{
   scroll-behavior:smooth;
-  
 }
 body{
   background:#fff;
   color:var(--ink);
   font:400 18px/1.5 Archivo,sans-serif;
   -webkit-font-smoothing:antialiased;
-  
 }
 img{
   display:block;
   max-width:100%;
-  
 }
 a{
   color:inherit;
-  
 }
 button{
   font:inherit;
@@ -56,7 +49,6 @@ button{
   border:0;
   background:none;
   cursor:pointer;
-  
 }
 h1,h2,h3,.wide{
   font-family:Archivo,sans-serif;
@@ -64,17 +56,14 @@ h1,h2,h3,.wide{
   font-stretch:116%;
   letter-spacing:-.04em;
   text-wrap:balance;
-  
 }
 h2{
   font-size:clamp(30px,4.4vw,50px);
   line-height:1.1;
-  
 }
 :focus-visible{
   outline:2px solid #3E9297;
   outline-offset:4px;
-  
 }
 .btn{
   display:inline-flex;
@@ -86,12 +75,10 @@ h2{
   color:#fff;
   font-weight:500;
   text-decoration:none;
-  
 }
 .btn.light{
   background:#fff;
   color:var(--ink);
-  
 }
 .link{
   display:inline-flex;
@@ -99,57 +86,11 @@ h2{
   min-height:44px;
   text-decoration-thickness:1px;
   text-underline-offset:7px;
-  
-}
-.entry{
-  position:fixed;
-  inset:0;
-  z-index:50;
-  display:block;
-  width:100%;
-  padding:0;
-  overflow:hidden;
-  perspective:1700px;
-  
-}
-.entry.done{
-  visibility:hidden;
-  pointer-events:none;
-  
-}
-.leaf{
-  position:absolute;
-  top:0;
-  bottom:0;
-  width:50%;
-  
-}
-.leaf.left{
-  left:0;
-  
-}
-.leaf.right{
-  right:0;
-  
-}
-.sign{
-  position:absolute;
-  z-index:3;
-  left:0;
-  right:0;
-  text-align:center;
-  transition:opacity .35s;
-  
-}
-.entry.open .sign{
-  opacity:0;
-  
 }
 .paths{
   list-style:none;
   padding:0;
   margin-top:28px;
-  
 }
 .panel{
   position:fixed;
@@ -158,16 +99,13 @@ h2{
   display:none;
   overflow:auto;
   padding:14px 24px 104px;
-  
 }
 .panel.open{
   display:block;
-  
 }
 .sheet{
   width:min(640px,100%);
   margin:auto;
-  
 }
 .close{
   min-height:48px;
@@ -175,116 +113,198 @@ h2{
   text-decoration:underline;
   text-decoration-thickness:1px;
   text-underline-offset:7px;
-  
 }
 .foot{
   display:flex;
   flex-wrap:wrap;
   gap:4px 24px;
   margin-top:28px;
-  
 }
-.leaf{
-  overflow:hidden;
-  background:var(--gray);
-  transition:transform 1.45s cubic-bezier(.6,0,.2,1);
-  
+.door-entry{
+position:fixed; inset:0; z-index:100; display:grid; place-items:center;
+background:
+radial-gradient(circle at 50% 42%,rgba(42,176,154,.11),transparent 34%),
+linear-gradient(180deg,#17212a 0%,#1c2330 52%,#151d25 100%);
+overflow:hidden; perspective:1200px;
+transition:opacity .58s ease,visibility .58s ease;
 }
-.leaf i{
+.door-entry.done{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.door-entry::before{
+content:""; position:absolute; width:76vmax;height:76vmax;border-radius:50%;
+background:radial-gradient(circle,rgba(214,237,232,.12) 0%,rgba(42,176,154,.08) 24%,rgba(42,176,154,.025) 46%,transparent 68%);
+filter:blur(18px); opacity:.8; transform:scale(.78);
+transition:transform 1.4s cubic-bezier(.16,1,.3,1),opacity 1.2s ease;
+}
+.door-entry::after{
+content:""; position:absolute; inset:-25%;
+background:linear-gradient(115deg,transparent 38%,rgba(214,237,232,.08) 48%,rgba(255,255,255,.16) 50%,rgba(214,237,232,.05) 52%,transparent 62%);
+transform:translateX(-70%) rotate(2deg); opacity:0;
+}
+.door-stage{
+  position:relative;
+  width:min(82vw,370px);
+  height:min(68vh,560px);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transform-style:preserve-3d;
+}
+.door-glass{
+position:absolute;inset:6% 4%;border-radius:34px;border:1px solid rgba(168,213,204,.16);
+background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 35%,rgba(42,176,154,.035) 70%,rgba(255,255,255,.03)),rgba(18,29,37,.28);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -30px 70px rgba(42,176,154,.03),0 26px 90px rgba(0,0,0,.26);
+backdrop-filter:blur(8px);overflow:hidden
+}
+.door-glass::before{
+  content:"";
   position:absolute;
-  top:-6%;
-  bottom:-6%;
-  width:220%;
-  background:url("lumina-elias-morgan.jpg") 46% 0/cover;
-  filter:blur(17px) saturate(.8);
-  
+  width:150%;
+  height:24%;
+  left:-25%;
+  top:14%;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.055),transparent);
+  transform:rotate(-12deg);
+  opacity:.7;
 }
-.leaf.left i{
-  left:-10%;
-  
+.door-leaf{
+position:absolute;top:12%;bottom:12%;width:49.5%;overflow:hidden;
+background:radial-gradient(circle at 50% 32%,rgba(214,237,232,.07),transparent 34%),linear-gradient(145deg,#20323a 0%,#182731 55%,#132028 100%);
+border:1px solid rgba(168,213,204,.16);box-shadow:inset 0 0 52px rgba(42,176,154,.045),0 0 26px rgba(0,0,0,.15);
+transition:transform 1.45s cubic-bezier(.16,1,.3,1),opacity 1.15s ease,filter 1.15s ease;transform-style:preserve-3d
 }
-.leaf.right i{
-  right:-10%;
-  
+.door-leaf.left{
+  left:0;
+  border-radius:30px 6px 6px 30px;
+  transform-origin:left center;
 }
-.leaf::after{
+.door-leaf.right{
+  right:0;
+  border-radius:6px 30px 30px 6px;
+  transform-origin:right center;
+}
+.door-leaf::after{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(115deg,rgba(255,255,255,.62),rgba(191,217,216,.4) 45%,rgba(255,255,255,.5));
-  
+  background:linear-gradient(100deg,transparent 18%,rgba(214,237,232,.045) 42%,transparent 64%);
+  transform:translateX(-100%);
+  animation:quietGlass 4.2s ease-in-out infinite;
 }
-.leaf.left{
-  border-right:2px solid rgba(255,255,255,.9);
-  
+@keyframes quietGlass{0%,55%{transform:translateX(-110%);opacity:0}68%{opacity:.8}100%{transform:translateX(120%);opacity:0}}
+.door-seam{
+position:absolute;z-index:3;width:2px;height:70%;border-radius:99px;
+background:linear-gradient(transparent,rgba(214,237,232,.28) 12%,rgba(42,176,154,.92) 48%,rgba(214,237,232,.24) 88%,transparent);
+box-shadow:0 0 10px rgba(42,176,154,.45),0 0 34px rgba(42,176,154,.22);
+transition:opacity .65s ease,filter .65s ease,transform .8s ease
 }
-.leaf.right{
-  border-left:2px solid rgba(255,255,255,.9);
-  
+.door-mark{
+position:relative;z-index:5;width:112px;height:112px;display:grid;place-items:center;border-radius:50%;
+background:radial-gradient(circle at 40% 32%,rgba(255,255,255,.11),rgba(28,35,48,.78) 54%,rgba(18,27,34,.92));
+border:1px solid rgba(168,213,204,.32);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 0 0 8px rgba(42,176,154,.025),0 0 48px rgba(42,176,154,.15);
+transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .7s ease,filter .7s ease
 }
-.leaf b{
+.door-mark::after{
+  content:"";
   position:absolute;
-  z-index:1;
-  top:38%;
-  width:6px;
-  height:24%;
-  border-radius:4px;
-  background:linear-gradient(90deg,#6E8587,#fff 45%,#7F9698);
-  box-shadow:3px 4px 10px rgba(11,45,49,.3);
-  
+  inset:-13px;
+  border-radius:50%;
+  border:1px solid rgba(168,213,204,.12);
+  animation:pulseRing 2.8s ease-in-out infinite;
 }
-.leaf.left b{
-  right:20px;
-  
+@keyframes pulseRing{0%,100%{transform:scale(.96);opacity:.18}50%{transform:scale(1.05);opacity:.6}}
+.door-mark svg{
+  width:58px;
+  height:58px;
+  overflow:visible;
 }
-.leaf.right b{
-  left:20px;
-  
+.door-mark path{
+  stroke-dasharray:220;
+  stroke-dashoffset:220;
+  animation:drawTooth 1.5s .15s cubic-bezier(.16,1,.3,1) forwards;
 }
-.entry.open .left{
-  transform:translateX(-102%);
-  
+@keyframes drawTooth{to{stroke-dashoffset:0}}
+.spark{
+  position:absolute;
+  z-index:4;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#d6ede8;
+  box-shadow:0 0 13px rgba(214,237,232,.72);
+  opacity:.28;
 }
-.entry.open .right{
-  transform:translateX(102%);
-  
+.spark.s1{
+  left:22%;
+  top:28%;
+  animation:float1 3.5s ease-in-out infinite;
 }
-.sign{
-  top:19%;
-  color:var(--ink);
-  
+.spark.s2{
+  right:20%;
+  top:36%;
+  animation:float2 4.1s ease-in-out infinite .3s;
 }
-.sign strong{
-  font:600 clamp(48px,13.4vw,84px)/1 Archivo,sans-serif;
-  font-stretch:125%;
-  letter-spacing:-.055em;
-  
+.spark.s3{
+  left:30%;
+  bottom:24%;
+  animation:float2 3.8s ease-in-out infinite .7s;
 }
-.sign.cue{
-  top:auto;
-  bottom:max(92px,11vh);
-  
+.spark.s4{
+  right:29%;
+  bottom:30%;
+  animation:float1 4.4s ease-in-out infinite 1s;
 }
-.sign.cue span{
-  display:inline-block;
-  padding:14px 34px;
-  background:var(--teal);
-  color:#fff;
-  font-weight:500;
-  
+@keyframes float1{50%{transform:translate(8px,-10px) scale(1.35);opacity:.58}}
+@keyframes float2{50%{transform:translate(-7px,9px) scale(.8);opacity:.48}}
+.door-entry.opening .left{
+  transform:translateX(-112%) rotateY(-12deg) translateZ(12px);
+  opacity:.15;
+  filter:blur(1px);
 }
+.door-entry.opening .right{
+  transform:translateX(112%) rotateY(12deg) translateZ(12px);
+  opacity:.15;
+  filter:blur(1px);
+}
+.door-entry.opening .door-seam{
+  opacity:0;
+  transform:scaleY(1.24);
+  filter:blur(5px);
+}
+.door-entry.opening .door-mark{
+  transform:scale(.72) translateZ(60px);
+  opacity:0;
+  filter:blur(4px);
+}
+.door-entry.opening::before{
+  transform:scale(1.46);
+  opacity:0;
+}
+.door-entry.opening::after{
+  opacity:1;
+  animation:luminaSweep 1.25s .05s cubic-bezier(.16,1,.3,1) forwards;
+}
+.door-entry.opening .spark{
+  animation:burst .9s cubic-bezier(.16,1,.3,1) forwards;
+}
+.door-entry.opening .s1{--bx:-48px;--by:-54px}.door-entry.opening .s2{--bx:54px;--by:-38px}.door-entry.opening .s3{--bx:-42px;--by:48px}.door-entry.opening .s4{--bx:46px;--by:42px}
+@keyframes burst{0%{opacity:.35}45%{opacity:.9}100%{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0}}
+@keyframes luminaSweep{0%{transform:translateX(-72%) rotate(2deg)}100%{transform:translateX(72%) rotate(2deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.door-leaf,.door-mark,.door-entry,.door-mark path,.spark,.door-leaf::after{transition:none!important;animation:none!important}}
 .card{
   display:flex;
   flex-direction:column;
   min-height:100svh;
-  
 }
 .card .shot{
   position:relative;
   flex:1;
   min-height:300px;
   margin:0 0 0 48px;
-  
 }
 .card .shot::before{
   content:"";
@@ -294,7 +314,6 @@ h2{
   bottom:-26px;
   width:120px;
   background:var(--teal);
-  
 }
 .card .shot img{
   position:absolute;
@@ -304,29 +323,24 @@ h2{
   object-fit:cover;
   object-position:46% 0;
   filter:saturate(.72) brightness(1.03);
-  
 }
 .card .text{
   padding:46px 24px 80px;
-  
 }
 .card h1{
   font-size:clamp(38px,10.2vw,64px);
   line-height:1.02;
   letter-spacing:-.05em;
-  
 }
 .card p{
   margin-top:12px;
   color:var(--text);
-  
 }
 .acts{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:8px;
   margin-top:22px;
-  
 }
 .acts a{
   display:grid;
@@ -336,97 +350,80 @@ h2{
   color:#fff;
   font-weight:500;
   text-decoration:none;
-  
 }
 .card .foot{
   margin-top:10px;
   justify-content:space-between;
-  
 }
 .choose{
   padding:60px 24px 100px;
   background:var(--gray);
-  
 }
 .choose .in{
   width:min(640px,100%);
   margin:auto;
-  
 }
 .choose .say{
   margin-top:12px;
   color:var(--text);
-  
 }
 .paths{
   border-bottom:1px solid var(--rule);
-  
 }
 .paths button{
   width:100%;
   padding:18px 0;
   border-top:1px solid var(--rule);
   text-align:left;
-  
 }
 .paths b{
   display:block;
   font-weight:600;
   font-size:20px;
   letter-spacing:-.015em;
-  
 }
 .paths span{
   display:block;
   margin-top:3px;
   font-size:16px;
   color:var(--text);
-  
 }
 .day{
   margin-top:34px;
   padding:24px;
   background:#fff;
-  
 }
 .day h3{
   font-size:25px;
   line-height:1.15;
-  
 }
 .day p{
   margin:8px 0 6px;
   font-size:17px;
   color:var(--text);
-  
 }
 .panel{
   background:var(--deep);
   color:#fff;
-  
 }
 .panel h2{
   margin-top:7vh;
   font-size:clamp(36px,9.4vw,58px);
-  
 }
 .panel p{
   max-width:44ch;
   margin:18px 0 30px;
   color:var(--pale);
-  
 }
 .panel ul{
   padding:0;
   list-style:none;
-  
 }
 .panel li{
   padding:18px 0;
   border-top:1px solid rgba(255,255,255,.24);
   color:var(--pale);
   font-size:17px;
-  
 }
 .panel li b{
   display:block;
@@ -434,42 +431,47 @@ h2{
   font-weight:500;
   font-size:19px;
   color:#fff;
-  
 }
 .panel li a{
   display:block;
   color:#fff;
   font-size:19px;
   text-decoration:none;
-  
 }
 @media(min-width:760px){
 .card{
   display:grid;
   grid-template-columns:1fr 1fr;
   align-items:center;
-  
 }
 .card .shot{
   order:2;
   height:100%;
-  
 }
 .card .text{
   padding:40px 5vw;
-  
 }
 }
-@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
 </style>
 </head>
 <body>
-<button class="entry" id="doorEntry" type="button" aria-label="Enter Lumina Dental Studio">
-  <span class="leaf left" aria-hidden="true"><i></i><b></b></span>
-  <span class="leaf right" aria-hidden="true"><i></i><b></b></span>
-  <span class="sign"><strong>Lumina</strong></span>
-  <span class="sign cue"><span>Enter</span></span>
-</button>
+<div class="door-entry" id="doorEntry" role="button" tabindex="0" aria-label="Open Lumina Digital Door">
+  <div class="door-stage">
+    <div class="door-glass" aria-hidden="true"></div>
+    <div class="door-leaf left"></div>
+    <div class="door-leaf right"></div>
+    <div class="door-seam"></div>
+    <span class="spark s1" aria-hidden="true"></span>
+    <span class="spark s2" aria-hidden="true"></span>
+    <span class="spark s3" aria-hidden="true"></span>
+    <span class="spark s4" aria-hidden="true"></span>
+    <div class="door-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <path d="M20 12c-7 0-11 7-10 15 1 8 5 10 6 20 .5 5 2 7 5 7 4 0 4-8 6-13 1-3 3-4 5-4s4 1 5 4c2 5 2 13 6 13 3 0 4.5-2 5-7 1-10 5-12 6-20 1-8-3-15-10-15-5 0-8 3-12 3s-7-3-12-3Z" stroke="#a8d5cc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
 
 <main>
   <section class="card" id="digitalCard" aria-label="Dr. Elias Morgan, digital business card">
@@ -652,14 +654,20 @@ h2{
   const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const show = (id) => document.getElementById(id).scrollIntoView({ behavior: 'instant', block: 'start' });
   const enter = () => {
-    if (entry.classList.contains('open')) return;
+    if (entry.classList.contains('opening')) return;
     if (mode === 'paths') show('doorPaths');
-    entry.classList.add('open');
-    setTimeout(() => entry.classList.add('done'), quiet ? 0 : 1500);
+    entry.classList.add('opening');
+    setTimeout(() => entry.classList.add('done'), quiet ? 0 : 1420);
   };
   entry.addEventListener('click', enter);
+  entry.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      enter();
+    }
+  });
   if (mode === 'card') {
-    entry.classList.add('open', 'done');
+    entry.classList.add('opening', 'done');
     show('digitalCard');
   }
   let from = null;

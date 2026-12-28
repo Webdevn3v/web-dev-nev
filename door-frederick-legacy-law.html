@@ -12,7 +12,6 @@
   src:url("bodoni-moda-latin.woff2") format("woff2");
   font-weight:400 900;
   font-display:swap;
-  
 }
 @font-face{
   font-family:"Bodoni Moda";
@@ -20,14 +19,12 @@
   font-weight:400 900;
   font-style:italic;
   font-display:swap;
-  
 }
 @font-face{
   font-family:"Jost";
   src:url("jost-latin.woff2") format("woff2");
   font-weight:100 900;
   font-display:swap;
-  
 }
 :root{
   --night:#1C100A;
@@ -37,32 +34,26 @@
   --soft:#E6D8C7;
   --rule:#CDB9A3;
   --mid:#5F4534;
-  
 }
 *{
   box-sizing:border-box;
   margin:0;
-  
 }
 html{
   scroll-behavior:smooth;
-  
 }
 body{
   background:var(--cream);
   color:var(--ink);
   font:400 18px/1.5 Jost,sans-serif;
   -webkit-font-smoothing:antialiased;
-  
 }
 img{
   display:block;
   max-width:100%;
-  
 }
 a{
   color:inherit;
-  
 }
 button{
   font:inherit;
@@ -70,24 +61,20 @@ button{
   border:0;
   background:none;
   cursor:pointer;
-  
 }
 h1,h2,h3,.num{
   font-family:"Bodoni Moda",Georgia,serif;
   font-weight:500;
   letter-spacing:-.02em;
   text-wrap:balance;
-  
 }
 h2{
   font-size:clamp(34px,5vw,54px);
   line-height:1.1;
-  
 }
 :focus-visible{
   outline:2px solid #B08158;
   outline-offset:4px;
-  
 }
 .btn{
   display:inline-flex;
@@ -99,12 +86,10 @@ h2{
   color:var(--cream);
   font-weight:500;
   text-decoration:none;
-  
 }
 .btn.light{
   background:var(--cream);
   color:var(--ink);
-  
 }
 .link{
   display:inline-flex;
@@ -112,57 +97,11 @@ h2{
   min-height:44px;
   text-decoration-thickness:1px;
   text-underline-offset:7px;
-  
-}
-.entry{
-  position:fixed;
-  inset:0;
-  z-index:50;
-  display:block;
-  width:100%;
-  padding:0;
-  overflow:hidden;
-  perspective:1700px;
-  
-}
-.entry.done{
-  visibility:hidden;
-  pointer-events:none;
-  
-}
-.leaf{
-  position:absolute;
-  top:0;
-  bottom:0;
-  width:50%;
-  
-}
-.leaf.left{
-  left:0;
-  
-}
-.leaf.right{
-  right:0;
-  
-}
-.sign{
-  position:absolute;
-  z-index:3;
-  left:0;
-  right:0;
-  text-align:center;
-  transition:opacity .35s;
-  
-}
-.entry.open .sign{
-  opacity:0;
-  
 }
 .paths{
   list-style:none;
   padding:0;
   margin-top:28px;
-  
 }
 .panel{
   position:fixed;
@@ -171,16 +110,13 @@ h2{
   display:none;
   overflow:auto;
   padding:14px 24px 104px;
-  
 }
 .panel.open{
   display:block;
-  
 }
 .sheet{
   width:min(640px,100%);
   margin:auto;
-  
 }
 .close{
   min-height:48px;
@@ -188,105 +124,102 @@ h2{
   text-decoration:underline;
   text-decoration-thickness:1px;
   text-underline-offset:7px;
-  
 }
 .foot{
   display:flex;
   flex-wrap:wrap;
   gap:4px 24px;
   margin-top:28px;
-  
+}
+:root{
+  --brass:#b58b47;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,Arial,sans-serif;
+}
+.entry{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#090806;
+  perspective:1500px;
+  overflow:hidden;
+  transition:opacity .55s,visibility .55s;
+}
+.entry.done{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.door{
+  position:absolute;
+  inset:0;
+  cursor:pointer;
 }
 .leaf{
-  background:linear-gradient(100deg,#3A2214,#4A2E1D 45%,#321C10);
-  box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);
-  transition:transform 1.45s cubic-bezier(.6,0,.25,1);
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50%;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 14vw),linear-gradient(145deg,#251b12,#0d0906);
+  border:1px solid rgba(181,139,71,.26);
+  transition:transform 1.45s cubic-bezier(.65,0,.35,1);
   backface-visibility:hidden;
-  
 }
-.leaf.left{
+.leaf:after{
+  content:'';
+  position:absolute;
+  inset:6vh 5vw;
+  border:1px solid rgba(181,139,71,.22);
+}
+.left{
+  left:0;
   transform-origin:left;
-  
 }
-.leaf.right{
+.right{
+  right:0;
   transform-origin:right;
-  background:linear-gradient(80deg,#321C10,#4A2E1D 55%,#3A2214);
-  
-}
-.leaf i{
-  position:absolute;
-  left:13%;
-  right:13%;
-  background:linear-gradient(160deg,rgba(0,0,0,.2),rgba(255,220,180,.05));
-  box-shadow:inset 3px 3px 8px rgba(0,0,0,.55),inset -2px -2px 3px rgba(255,215,170,.13),0 0 0 1px rgba(20,8,2,.5),2px 2px 1px rgba(255,215,170,.1);
-  
-}
-.leaf i:nth-child(1){
-  top:6%;
-  height:40%;
-  
-}
-.leaf i:nth-child(2){
-  top:51%;
-  height:14%;
-  
-}
-.leaf i:nth-child(3){
-  top:70%;
-  height:24%;
-  
-}
-.leaf b{
-  position:absolute;
-  top:46%;
-  width:7px;
-  height:128px;
-  border-radius:4px;
-  background:linear-gradient(90deg,#8D6B45,#F0D9B5 45%,#7B5A37);
-  box-shadow:3px 5px 9px rgba(0,0,0,.6);
-  
-}
-.leaf.left b{
-  right:11px;
-  
-}
-.leaf.right b{
-  left:11px;
-  
 }
 .entry.open .left{
   transform:rotateY(-102deg);
-  
 }
 .entry.open .right{
   transform:rotateY(102deg);
-  
 }
-.sign{
-  top:18%;
-  color:var(--cream);
-  
+.seal{
+  position:absolute;
+  z-index:4;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:92px;
+  height:92px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  border:2px solid var(--brass);
+  background:#140f0a;
+  color:#d9bd85;
+  font:700 2.35rem var(--serif);
+  transition:.6s;
 }
-.sign strong{
-  display:block;
-  font:500 clamp(38px,10.6vw,60px)/1.04 "Bodoni Moda",serif;
-  letter-spacing:-.025em;
-  text-shadow:0 2px 14px rgba(20,8,2,.8);
-  
+.entry.open .seal{
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.6);
 }
-.sign.cue{
-  top:auto;
-  bottom:max(92px,11vh);
-  font-size:18px;
-  
+.cue{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  bottom:max(42px,env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  white-space:nowrap;
+  color:#d9bd85;
+  font-size:.7rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
 }
-.sign.cue span{
-  display:inline-block;
-  padding:14px 34px;
-  background:var(--cream);
-  color:var(--ink);
-  font-weight:500;
-  
+.entry{
+  font:400 16px/normal var(--sans);
 }
 .card{
   position:relative;
@@ -297,7 +230,6 @@ h2{
   overflow:hidden;
   background:var(--night);
   color:var(--cream);
-  
 }
 .card img{
   position:absolute;
@@ -307,40 +239,34 @@ h2{
   object-fit:cover;
   object-position:46% 0;
   filter:sepia(.22) saturate(.86) brightness(.93);
-  
 }
 .card::after{
   content:"";
   position:absolute;
   inset:0;
   background:linear-gradient(180deg,rgba(28,16,10,.5) 0,rgba(28,16,10,0) 18%,rgba(28,16,10,0) 38%,rgba(28,16,10,.84) 62%,#1C100A 82%);
-  
 }
 .card .text{
   position:relative;
   z-index:1;
   width:min(620px,100%);
   padding:0 24px 82px;
-  
 }
 .card h1{
   font-size:clamp(46px,12vw,74px);
   font-weight:600;
   line-height:1;
   letter-spacing:-.035em;
-  
 }
 .card p{
   margin-top:12px;
   color:var(--soft);
-  
 }
 .acts{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:8px;
   margin-top:22px;
-  
 }
 .acts a{
   display:grid;
@@ -350,30 +276,24 @@ h2{
   color:var(--ink);
   font-weight:500;
   text-decoration:none;
-  
 }
 .card .foot{
   margin-top:10px;
   justify-content:space-between;
-  
 }
 .choose{
   padding:62px 24px 100px;
-  
 }
 .choose .in{
   width:min(640px,100%);
   margin:auto;
-  
 }
 .choose .say{
   margin-top:12px;
   color:var(--mid);
-  
 }
 .paths{
   border-bottom:1px solid var(--rule);
-  
 }
 .paths button{
   width:100%;
@@ -381,41 +301,33 @@ h2{
   border-top:1px solid var(--rule);
   text-align:left;
   font:500 25px/1.15 "Bodoni Moda",serif;
-  
 }
 .panel{
   background:var(--brown);
   color:var(--cream);
-  
 }
 .panel h2{
   margin-top:16vh;
   font-size:clamp(38px,9.6vw,60px);
-  
 }
 .panel p{
   max-width:44ch;
   margin:20px 0 28px;
   color:var(--soft);
-  
 }
 @media(min-width:760px){
 .card img{
   height:100%;
   object-position:50% 12%;
-  
 }
 }
-@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
 </style>
 </head>
 <body>
-<button class="entry" id="entry" type="button" aria-label="Enter Frederick Legacy Law">
-  <span class="leaf left" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
-  <span class="leaf right" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
-  <span class="sign"><strong>Frederick<br>Legacy Law</strong></span>
-  <span class="sign cue"><span>Enter</span></span>
-</button>
+<div class="entry" id="entry" tabindex="0" role="button" aria-label="Open Frederick Legacy Law Digital Door">
+  <div class="door" aria-hidden="true"><div class="leaf left"></div><div class="leaf right"></div><div class="seal">F</div></div>
+  <div class="cue">Tap to enter</div>
+</div>
 
 <main>
   <section class="card" id="digitalCard" aria-label="Simone Bennett, digital business card">
@@ -506,9 +418,15 @@ h2{
     if (entry.classList.contains('open')) return;
     if (mode === 'paths') show('doorPaths');
     entry.classList.add('open');
-    setTimeout(() => entry.classList.add('done'), quiet ? 0 : 1500);
+    setTimeout(() => entry.classList.add('done'), quiet ? 0 : 1450);
   };
   entry.addEventListener('click', enter);
+  entry.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      enter();
+    }
+  });
   if (mode === 'card') {
     entry.classList.add('open', 'done');
     show('digitalCard');
