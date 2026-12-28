@@ -1,0 +1,26 @@
+/* Product photo row on the tap piece pages. Swipe on phones, wider row on desktop. */
+.shots{
+  display:flex;
+  gap:10px;
+  margin:18px -20px 0;
+  padding:0 20px 10px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:20px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--tone) transparent;
+  list-style:none;
+}
+.shots li{
+  flex:0 0 min(66%,270px);
+  scroll-snap-align:start;
+}
+.shots img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:9/16;
+  object-fit:cover;
+  border-radius:22px;
+  background:#E8D5B0;
+}
