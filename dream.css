@@ -156,6 +156,7 @@
   display:block;
   inset:auto;
   width:142%;
+  height:auto;
   max-width:none;
 }
 @media(min-width:600px){
