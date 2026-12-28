@@ -1,31 +1,90 @@
-/* Product photo row on the tap piece pages. Swipe on phones, wider row on desktop. */
-.shots{
-  display:flex;
-  gap:10px;
-  margin:18px -20px 0;
-  padding:0 20px 10px;
-  overflow-x:auto;
-  scroll-snap-type:x mandatory;
-  scroll-padding-inline:20px;
-  scrollbar-width:thin;
-  scrollbar-color:var(--tone) transparent;
-  list-style:none;
+/* Tap piece pages: layered photos with a short description to the side. */
+.spreads{
+  display:grid;
+  gap:34px;
 }
-.shots li{
-  flex:0 0 min(66%,270px);
-  scroll-snap-align:start;
+.spread{
+  display:grid;
+  grid-template-columns:66% 1fr;
+  align-items:center;
+  gap:16px;
 }
-.shots img{
+.spread.flip{
+  grid-template-columns:1fr 66%;
+}
+.spread.flip .stack{
+  order:2;
+}
+.stack{
+  position:relative;
+  padding:0 24% 34px 0;
+}
+.flip .stack{
+  padding:0 0 34px 24%;
+}
+.stack img{
   display:block;
-  width:100%;
   height:auto;
   aspect-ratio:9/16;
   object-fit:cover;
-  border-radius:22px;
   background:#E8D5B0;
 }
-.shots[hidden]{
-  display:none;
+.stack .big{
+  width:100%;
+  border-radius:24px;
+}
+.stack .small{
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:46%;
+  border:4px solid var(--black);
+  border-radius:20px;
+  box-shadow:0 18px 34px rgba(0,0,0,.55);
+}
+.flip .stack .small{
+  right:auto;
+  left:0;
+}
+.land .spread .side h2{
+  margin:0;
+  text-align:left;
+  font-size:clamp(1.45rem,6.6vw,4rem);
+  line-height:1.05;
+}
+.spread .side p{
+  margin:10px 0 0;
+  text-align:left;
+  color:var(--muted);
+  font-size:clamp(.98rem,1.6vw,1.3rem);
+  line-height:1.35;
+}
+@media(min-width:860px){
+  .spreads{
+    gap:0;
+  }
+  .spread,
+  .spread.flip{
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+  }
+  .spread + .spread{
+    margin-top:-70px;
+  }
+  .stack{
+    width:min(100%,460px);
+    justify-self:end;
+  }
+  .flip .stack{
+    justify-self:start;
+  }
+  .flip .side{
+    justify-self:end;
+  }
+  .tapsteps.is-row{
+    grid-template-columns:repeat(3,1fr);
+    max-width:none;
+  }
 }
 /* Color picker, same look as the front page. */
 .piece-colors{
