@@ -386,3 +386,14 @@
     height:calc(100% - 96px);
   }
 }
+
+/* One line above the business card styles. */
+.slogan{
+  margin:6px 0 10px;
+  font-size:1.2rem;
+  font-weight:700;
+  line-height:1.3;
+}
+.slogan[hidden]{
+  display:none;
+}

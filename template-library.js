@@ -101,6 +101,7 @@
     $('style-price').textContent = '$' + prices[product.key];
     $('style-line').textContent = product.line;
     $('style-setup').hidden = product.key !== 'card';
+    $('style-slogan').hidden = product.key !== 'card';
     $('styles').replaceChildren(...styles.map((style, i) => {
       const demo = style.demos[0];
       const link = make('a', { className: 'style-link', href: '#' + product.id + '/' + style.id },
@@ -125,7 +126,7 @@
     website: ['Your one-page mobile website', 'Sections for services, about and contact'],
     kit: ['All three pages: card, Digital Door and website', 'Already linked to each other']
   };
-  const ALWAYS = ['One settings file for your words, colors, photos and links', 'A START-HERE guide, from first edit to online', 'Easiest to set up on a computer', 'For one published website'];
+  const ALWAYS = ['One settings file for your words, colors, photos and links', 'A START-HERE guide for editing it and putting it online yourself', 'Easiest to set up on a computer', 'For one published website'];
 
   /* ---------- 3. one style, optional industry demos ---------- */
   let current = null;

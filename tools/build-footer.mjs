@@ -11,7 +11,7 @@ const pages = ['index', 'library', 'find-your-style', 'about-me', 'request-forms
 const col = (title, links) => `    <nav aria-label="${title}"><h2>${title}</h2>${links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</nav>`;
 const footer = `<footer class="tds-foot">
   <div class="tds-foot-in">
-    <div class="tds-foot-brand"><a href="index.html"><img src="tds-logo.svg?v=1" alt="The Digital Side home" width="139" height="78" loading="lazy"></a><p>Templates and tap pieces for your business.</p></div>
+    <div class="tds-foot-brand"><a href="index.html"><img src="tds-logo.svg?v=1" alt="The Digital Side home" width="139" height="78" loading="lazy"></a><p>Own what’s yours.</p></div>
 ${col('Shop', [['Template Library', 'library.html'], ['Find your style', 'find-your-style.html'], ['Tap pieces', 'tap-jewelry.html'], ['Free pages', 'about-me.html'], ['Founder’s Library', 'founders-library.html']])}
 ${col('Support', [['Help and guides', 'help.html'], ['Contact', 'project-inquiry.html'], ['Refunds and shipping', 'refunds-and-shipping.html'], ['Template license', 'refunds-and-shipping.html#license'], ['Privacy', 'privacy.html']])}
   </div>

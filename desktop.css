@@ -34,14 +34,15 @@ body>header .logo{margin:0!important}
 .need-scene>.phones{grid-template-columns:repeat(6,1fr);gap:clamp(14px,1.8vw,34px)}
 .phones .shot{border-width:5px;border-radius:30px;margin-bottom:12px}
 .phones b{font-size:clamp(1rem,1.3vw,1.45rem)}.phones small{font-size:clamp(1rem,1.15vw,1.25rem)}
-.dream .kit-scene{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:4vw;align-items:center;justify-items:center;padding-top:44px}
+.dream .kit-scene{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto auto auto 1fr;column-gap:4vw;align-items:center;justify-items:center;padding-top:44px}
+.kit-scene>.lead{grid-area:4/1;max-width:none;margin:8px 0 0;font-size:clamp(1.2rem,1.5vw,1.7rem)}
 .kit-scene>.huge{grid-area:2/1;font-size:5.6vw}
 .dream .kit-scene>.script{grid-area:3/1;margin-top:-.32em}
-.kit-scene>.trio{grid-area:1/2/7/3;width:min(100%,44vh + 250px);max-width:none;gap:16px;margin:0}
+.kit-scene>.trio{grid-area:1/2/8/3;width:min(100%,44vh + 250px);max-width:none;gap:16px;margin:0}
 .trio .shot{border-width:5px;border-radius:30px}
-.kit-scene>.pill{grid-area:4/1;margin:22px 0 0;padding:18px 40px}
+.kit-scene>.pill{grid-area:5/1;margin:18px 0 0;padding:18px 40px}
 .kit-scene>.pill b{font-size:1.35rem}.kit-scene>.pill span{font-size:1.05rem}
-.kit-scene>.note{grid-area:5/1;width:min(100%,380px);margin:22px 0 0;padding:14px 18px 18px}
+.kit-scene>.note{grid-area:6/1;width:min(100%,380px);margin:22px 0 0;padding:14px 18px 18px}
 .dream .explore-scene{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto 1fr;column-gap:3vw;padding-right:0}
 .explore-scene>.huge,.dream .explore-scene>.script{padding-right:var(--side)}
 .explore-scene>.huge{grid-area:1/2;font-size:7vw}

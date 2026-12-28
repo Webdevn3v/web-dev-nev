@@ -259,3 +259,8 @@
   position:relative;
   z-index:1;
 }
+.kit-scene .lead{
+  margin:10px 0 0;
+  font-size:1.16rem;
+  font-weight:700;
+}
