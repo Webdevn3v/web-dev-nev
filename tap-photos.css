@@ -24,3 +24,41 @@
   border-radius:22px;
   background:#E8D5B0;
 }
+.shots[hidden]{
+  display:none;
+}
+/* Color picker, same look as the front page. */
+.piece-colors{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:14px 0;
+}
+.piece-colors button{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  padding:0 18px;
+  border:2px solid var(--line);
+  border-radius:999px;
+  background:none;
+  color:var(--white);
+  font:700 .95rem var(--heading);
+  white-space:nowrap;
+  cursor:pointer;
+}
+.piece-colors button[aria-pressed=true]{
+  border-color:var(--accent);
+}
+.piece-colors i{
+  flex:none;
+  width:18px;
+  height:18px;
+  border:1px solid #C9A77E;
+  border-radius:50%;
+  background:#000;
+}
+.piece-colors [data-finish=white] i{
+  background:#FFF9F0;
+}

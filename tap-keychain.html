@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="depth.css?v=1">
 <link rel="stylesheet" href="convert.css?v=4">
 <link rel="stylesheet" href="tap.css?v=6">
-<link rel="stylesheet" href="tap-photos.css?v=1">
+<link rel="stylesheet" href="tap-photos.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "@id": "https://thedigitalside.org/tap-keychain.html#product", "name": "Tap Keychain | Digital Business Card Keychain", "description": "A tap-ready NFC keychain that opens your digital business card or website with one tap. Black or white. $45 with free worldwide shipping.", "image": ["https://thedigitalside.org/tds-black-drop-keychain-v2.webp", "https://thedigitalside.org/assets/tap-pieces/nocturne-teardrop-keychain/nocturne-teardrop-keychain_01-thumbnail.webp", "https://thedigitalside.org/assets/tap-pieces/nocturne-teardrop-keychain/nocturne-teardrop-keychain_03-staged.webp", "https://thedigitalside.org/assets/tap-pieces/stone-teardrop-keychain/stone-teardrop-keychain_01-thumbnail.webp"], "sku": "TDS-TAP-KEYCHAIN", "brand": {"@type": "Brand", "name": "The Digital Side"}, "offers": {"@type": "Offer", "url": "https://thedigitalside.org/tap-keychain.html", "price": "45.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "The Digital Side"}, "shippingDetails": {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"}}, "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "merchantReturnLink": "https://thedigitalside.org/refunds-and-shipping.html"}}, "material": "Cured resin, gold-tone metal", "size": "5 cm resin teardrop, 10 cm total"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tap jewelry", "item": "https://thedigitalside.org/tap-jewelry.html"}, {"@type": "ListItem", "position": 2, "name": "Tap Keychain", "item": "https://thedigitalside.org/tap-keychain.html"}]}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -36,13 +36,17 @@
   <div class="tapstage" aria-hidden="true">
     <span class="tapring"></span>
     <div class="tapphone"><img src="shop/atelier-card.webp" alt="" width="420" height="840"></div>
-    <div class="tapping" style="--cx:0.503;--cy:0.76;--w:212px;--r:0deg;--y:202px"><img src="tap/key.webp" alt="" width="560" height="560"></div>
+    <div class="tapping" style="--cx:0.503;--cy:0.76;--w:212px;--r:0deg;--y:202px"><img id="heroPiece" src="tap/key.webp" data-black="tap/key.webp" data-white="tap/wdrop.webp" alt="" width="560" height="560"></div>
   </div>
   <div>
   <h1>The digital business card keychain</h1>
   <p class="lede">It’s already in your hand. One tap on a phone opens your page.</p>
   <p class="tapprice">$45<small><b>Free digital business card, hosting included.</b><br>Ready to ship in 5 to 7 business days<br>once your card or link is in.<br>Free worldwide shipping.<br>365-day tap guarantee.</small></p>
   <p class="trycard"><a href="card/example.html">Try the free card</a></p>
+  <div class="piece-colors" role="group" aria-label="Color">
+    <button type="button" data-finish="black" aria-pressed="true"><i></i>Nocturne</button>
+    <button type="button" data-finish="white" aria-pressed="false"><i></i>Stone</button>
+  </div>
   <div class="cta">
     <a class="buy" href="https://buy.stripe.com/bJefZh7ys19Oekc7H56oo0x" aria-label="Buy Tap Keychain, $45, free worldwide shipping">Buy now</a>
     <a class="buy ghost" href="tap-jewelry.html">See all four</a>
@@ -50,8 +54,8 @@
   </div>
   </div>
   <section aria-labelledby="photos-title">
-    <h2 id="photos-title">Nocturne Black teardrop</h2>
-    <ul class="shots" tabindex="0" aria-label="Photos of the Nocturne Black teardrop keychain">
+    <h2 id="photos-title" aria-live="polite">Nocturne Black</h2>
+    <ul class="shots" data-shots="black" tabindex="0" aria-label="Photos of the Nocturne Black teardrop keychain">
       <li><img src="assets/tap-pieces/nocturne-teardrop-keychain/nocturne-teardrop-keychain_01-thumbnail.webp" alt="Nocturne Black teardrop keychain with a gold clip on a cream background" loading="lazy" width="1080" height="1920"></li>
       <li><img src="assets/tap-pieces/nocturne-teardrop-keychain/nocturne-teardrop-keychain_03-staged.webp" alt="Black teardrop keychain on a stone slab with black fabric" loading="lazy" width="1080" height="1920"></li>
       <li><img src="assets/tap-pieces/nocturne-teardrop-keychain/nocturne-teardrop-keychain_06-tap.webp" alt="A phone held to the black teardrop keychain with a digital business card open on the screen" loading="lazy" width="1080" height="1920"></li>
@@ -59,10 +63,7 @@
       <li><img src="assets/tap-pieces/nocturne-teardrop-keychain/nocturne-teardrop-keychain_02-clean.webp" alt="Black teardrop keychain lying on a round stone" loading="lazy" width="1080" height="1920"></li>
       <li><img src="assets/tap-pieces/nocturne-teardrop-keychain/nocturne-teardrop-keychain_05-measurement.webp" alt="Black teardrop keychain with the teardrop marked 5 cm long" loading="lazy" width="1080" height="1920"></li>
     </ul>
-  </section>
-  <section aria-labelledby="photos-white-title">
-    <h2 id="photos-white-title">Stone White teardrop</h2>
-    <ul class="shots" tabindex="0" aria-label="Photos of the Stone White teardrop keychain">
+    <ul class="shots" data-shots="white" hidden tabindex="0" aria-label="Photos of the Stone White teardrop keychain">
       <li><img src="assets/tap-pieces/stone-teardrop-keychain/stone-teardrop-keychain_01-thumbnail.webp" alt="Stone White teardrop keychain with a gold clip on a cream background" loading="lazy" width="1080" height="1920"></li>
       <li><img src="assets/tap-pieces/stone-teardrop-keychain/stone-teardrop-keychain_03-staged.webp" alt="White teardrop keychain in a ceramic dish beside coffee and a notebook" loading="lazy" width="1080" height="1920"></li>
       <li><img src="assets/tap-pieces/stone-teardrop-keychain/stone-teardrop-keychain_04-lifestyle.webp" alt="White teardrop keychain and keys clipped to a cream tote bag" loading="lazy" width="1080" height="1920"></li>
@@ -86,7 +87,7 @@
   <section aria-labelledby="how-title">
     <h2 id="how-title">How it works</h2>
     <ol class="tapsteps">
-      <li><span><b>Pick your color</b>Nocturne Black or Stone White, at checkout.</span></li>
+      <li><span><b>Pick your color</b>Choose Nocturne Black or Stone White again at checkout.</span></li>
       <li><span><b>Make your free card</b>Right after checkout, add your name, photo and links. Or paste your own link.</span></li>
       <li><span><b>Tap a phone</b>It arrives set up and your page opens.</span></li>
     </ol>
@@ -143,6 +144,7 @@
 </footer>
 <div class="buybar" id="buybar"><span><b>Tap Keychain</b>$45</span><a class="buy" href="https://buy.stripe.com/bJefZh7ys19Oekc7H56oo0x" aria-label="Buy Tap Keychain, $45, free worldwide shipping">Buy now</a></div>
 <script>(()=>{const b=document.getElementById("buybar"),c=document.querySelector(".cta");let past=false,end=false;const go=()=>{b.classList.toggle("on",past&&!end);b.inert=!(past&&!end)};b.inert=true;new IntersectionObserver(e=>{past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;go()},{rootMargin:"0px 0px 100000px 0px"}).observe(c);new IntersectionObserver(e=>{end=e[0].isIntersecting;go()}).observe(document.querySelector(".tds-foot"))})()</script>
+<script src="tap-photos.js?v=1"></script>
 <script src="referral.js?v=2"></script>
 <script src="depth.js?v=1"></script>
 <script src="menu.js?v=5"></script>
