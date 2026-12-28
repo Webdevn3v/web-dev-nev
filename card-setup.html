@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="logo.css?v=2">
 <link rel="stylesheet" href="footer.css?v=1">
+<link rel="stylesheet" href="menu.css?v=1">
 </head>
 <body class="land">
 <header class="bar">
@@ -43,7 +44,7 @@
   <section aria-labelledby="how-title">
     <h2 id="how-title">How it works</h2>
     <ol class="tapsteps">
-      <li><span><b>Order</b>We email you within 1 business day.</span></li>
+      <li><span><b>Order</b>Your email arrives in a few minutes, with the three things to send.</span></li>
       <li><span><b>Send your info</b>Pick a style. Add your photo, words and links.</span></li>
       <li><span><b>See it</b>Your first design is ready 2 to 3 business days after we have everything.</span></li>
       <li><span><b>Share it</b>Two rounds of changes, then it goes online.</span></li>
@@ -75,5 +76,6 @@
 <script>(()=>{const b=document.getElementById("buybar"),c=document.querySelector(".cta");let past=false,end=false;const go=()=>{b.classList.toggle("on",past&&!end);b.inert=!(past&&!end)};b.inert=true;new IntersectionObserver(e=>{past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;go()},{rootMargin:"0px 0px 100000px 0px"}).observe(c);new IntersectionObserver(e=>{end=e[0].isIntersecting;go()}).observe(document.querySelector(".tds-foot"))})()</script>
 <script src="referral.js?v=2"></script>
 <script src="depth.js?v=1"></script>
+<script src="menu.js?v=1"></script>
 </body>
 </html>

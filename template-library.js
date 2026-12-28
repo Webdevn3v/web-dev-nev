@@ -125,7 +125,7 @@
     website: ['Your one-page mobile website', 'Sections for services, about and contact'],
     kit: ['All three pages: card, Digital Door and website', 'Already linked to each other']
   };
-  const ALWAYS = ['One settings file for your words, colors, photos and links', 'A START-HERE guide, from first edit to online', 'For one published website'];
+  const ALWAYS = ['One settings file for your words, colors, photos and links', 'A START-HERE guide, from first edit to online', 'Easiest to set up on a computer', 'For one published website'];
 
   /* ---------- 3. one style, optional industry demos ---------- */
   let current = null;
