@@ -354,3 +354,6 @@
   .tdsm-face img.phone{width:50px;right:62px}
   .tdsm-face img.cut{width:58px;height:58px;margin-top:-29px;right:56px}
 }
+@media(min-width:460px) and (max-width:759px){
+  .tdsm-title{height:172px}
+}
