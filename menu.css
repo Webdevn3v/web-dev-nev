@@ -333,10 +333,81 @@
   text-decoration:underline;
   text-underline-offset:4px;
 }
+.tdsm-tiles{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:9px;
+}
+.tdsm-tile{
+  position:relative;
+  display:flex;
+  align-items:center;
+  height:clamp(84px,11.4vh,104px);
+  padding:0 0 0 15px;
+  border-radius:24px;
+  background:#FFF9F0;
+  box-shadow:0 8px 18px rgba(90,62,24,.14);
+  overflow:hidden;
+}
+.tdsm-tile em{
+  position:relative;
+  z-index:1;
+  max-width:58%;
+  font:400 clamp(1.3rem,6.6vw,1.9rem)/1 Pin,cursive;
+}
+.tdsm-tile img{
+  position:absolute;
+  right:9px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.tdsm-tile .phone{
+  top:14px;
+  width:47px;
+  border:2px solid #080808;
+  border-radius:11px;
+  transform:rotate(7deg);
+}
+.tdsm-tile.night .phone{
+  border-color:#5c4c36;
+}
+.tdsm-tile .cut{
+  top:50%;
+  right:4px;
+  width:64px;
+  height:64px;
+  margin-top:-32px;
+  object-fit:contain;
+}
+.tdsm-tile:hover img{
+  transform:rotate(2deg) translateY(-5px);
+}
+.tdsm-tile[aria-current]{
+  box-shadow:0 0 0 3px #C9A77E;
+}
+.tdsm-small{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:0 22px;
+  margin:12px 0 0;
+}
+.tdsm-small a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
 @media(min-width:760px){
   .tdsm-title{height:176px}
   .tdsm-in{padding:26px 40px 48px}
-  .tdsm-cards{grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+  .tdsm-tiles{grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+  .tdsm-tile{height:124px;padding-left:20px}
+  .tdsm-tile em{font-size:2rem}
+  .tdsm-tile .phone{width:66px;right:14px}
+  .tdsm-tile .cut{width:84px;height:84px;margin-top:-42px}
   .tdsm-face{height:132px;padding:0 28px}
   .tdsm-face img.phone{width:92px;right:84px}
   .tdsm-face img.cut{width:124px;height:124px;margin-top:-62px;right:72px}
@@ -352,6 +423,9 @@
 @media(max-width:359px){
   .tdsm .tdsm-face em{font-size:1.9rem}
   .tdsm-face img.phone{width:50px;right:62px}
+  .tdsm-tile .phone{width:38px;right:7px}
+  .tdsm-tile .cut{width:46px;height:46px;margin-top:-23px}
+  .tdsm-tile{padding-left:12px}
   .tdsm-face img.cut{width:58px;height:58px;margin-top:-29px;right:56px}
 }
 @media(min-width:460px) and (max-width:759px){

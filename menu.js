@@ -8,28 +8,26 @@
     ['Keychain', '$45', 'tap-keychain.html', 'tap/key-g.webp'],
     ['Duo', '$85', 'tap-bracelet-keychain-set.html', 'tap/duo-g.webp']
   ];
-  /* title, color, photo, photo style, then a list of pages (opens) or one page (goes straight there) */
-  const GROUPS = [
-    ['tap pieces', 'cream', 'tap/br.webp', 'cut', 'pieces'],
-    ['templates', 'night', 'shop/beauty-card.webp', 'phone', [
-      ['Digital Business Cards', 'library.html#digital-business-card', '$29'],
-      ['Digital Doors', 'library.html#digital-door', '$79'],
-      ['Mobilized Websites', 'library.html#mobilized-website', '$149'],
-      ['Connect the Dots Kit', 'library.html#connect-the-dots', '$199'],
-      ['Find your style', 'find-your-style.html']
-    ]],
-    ['start small', 'custard', 'starters/about-me-classic.webp', 'phone', [
-      ['About Me pages', 'about-me.html', 'Free'],
-      ['Request Forms', 'request-forms.html', '$2'],
-      ['Founder’s Library', 'founders-library.html', 'From $9']
-    ]],
-    ['done for you', 'flan', 'shop/rivermore-card.webp', 'phone', 'card-setup.html'],
-    ['work together', 'cream', 'tap/ch.webp', 'cut', 'index.html#creators'],
-    ['need a hand?', 'night', 'tap/key-g.webp', 'cut', [
-      ['Help and guides', 'help.html'],
-      ['Contact', 'project-inquiry.html'],
-      ['Refunds and shipping', 'refunds-and-shipping.html']
-    ]]
+  /* every page: name, link, color, photo, photo style */
+  const PAGES = [
+    ['brand voice quiz', 'brand-voice-quiz.html', 'night', 'shop/frederick-card.webp', 'phone'],
+    ['free about me', 'about-me.html', 'custard', 'starters/about-me-classic.webp', 'phone'],
+    ['$2 templates', 'request-forms.html', 'cream', 'starters/request-form-soft-studio.webp', 'phone'],
+    ['business cards', 'library.html#digital-business-card', 'flan', 'shop/rivermore-card.webp', 'phone'],
+    ['digital door', 'library.html#digital-door', 'night', 'shop/rivermore-door.webp', 'phone'],
+    ['mobilized websites', 'library.html#mobilized-website', 'cream', 'shop/northline-website.webp', 'phone'],
+    ['connect the dots', 'library.html#connect-the-dots', 'custard', 'shop/beauty-website.webp', 'phone'],
+    ['founder’s library', 'founders-library.html', 'night', 'starters/fl-001.webp?v=2', 'phone'],
+    ['developer affiliate', 'developer-affiliate.html', 'flan', 'shop/atelier-website.webp', 'phone'],
+    ['product promoter', 'product-promoter.html', 'cream', 'tap/ch.webp', 'cut'],
+    ['brand philosophy', 'brand-philosophy.html', 'night', 'tap/key-g.webp', 'cut'],
+    ['questions', 'questions.html', 'custard', 'tap/br.webp', 'cut']
+  ];
+  const SMALL = [
+    ['Card made for you', 'card-setup.html'],
+    ['Help and guides', 'help.html'],
+    ['Contact', 'project-inquiry.html'],
+    ['Refunds and shipping', 'refunds-and-shipping.html']
   ];
   const here = location.pathname.split('/').pop() || 'index.html';
   const link = (text, href, price) =>
@@ -39,13 +37,9 @@
     '<ul class="tdsm-pieces">' + PIECES.map(([name, price, href, img]) =>
       '<li><a href="' + base + href + '"' + (href === here ? ' aria-current="page"' : '') + '><span><img src="' + base + img + '" alt="" loading="lazy"></span>' + name + '<small>' + price + '</small></a></li>').join('') +
     '</ul><p class="tdsm-all">' + link('See all four', 'tap-jewelry.html') + '</p>';
-  const card = ([title, tone, img, kind, pages]) => {
-    const face = '<em>' + title + '</em><img class="' + kind + '" src="' + base + img + '" alt="">';
-    if (typeof pages === 'string' && pages !== 'pieces')
-      return '<a class="tdsm-card tdsm-face ' + tone + '" href="' + base + pages + '">' + face + '<i aria-hidden="true">→</i></a>';
-    return '<details class="tdsm-card ' + tone + '" name="tds-menu"><summary class="tdsm-face">' + face + '<i class="plus" aria-hidden="true"></i></summary><div class="tdsm-inside">' +
-      (pages === 'pieces' ? pieces() : '<ul>' + pages.map(l => '<li>' + link(...l) + '</li>').join('') + '</ul>') + '</div></details>';
-  };
+  const face = (title, img, kind) => '<em>' + title + '</em><img class="' + kind + '" src="' + base + img + '" alt="">';
+  const tile = ([title, href, tone, img, kind]) =>
+    '<a class="tdsm-tile ' + tone + '" href="' + base + href + '"' + (href === here ? ' aria-current="page"' : '') + '>' + face(title, img, kind) + '</a>';
 
   const menu = document.createElement('dialog');
   menu.className = 'tdsm';
@@ -55,10 +49,11 @@
     '<button type="button" class="tdsm-close" aria-label="Close menu">×</button>' +
     '<div class="tdsm-in">' +
     '<p class="tdsm-title" aria-hidden="true"><b>MENU</b><em>find your thing</em></p>' +
-    '<nav class="tdsm-cards" aria-label="All pages">' + GROUPS.map(card).join('') + '</nav></div>';
-  /* one open at a time, on every browser */
+    '<nav aria-label="All pages">' +
+    '<details class="tdsm-card cream"><summary class="tdsm-face">' + face('tap pieces', 'tap/br.webp', 'cut') + '<i class="plus" aria-hidden="true"></i></summary><div class="tdsm-inside">' + pieces() + '</div></details>' +
+    '<div class="tdsm-tiles">' + PAGES.map(tile).join('') + '</div>' +
+    '<p class="tdsm-small">' + SMALL.map(l => link(...l)).join('') + '</p></nav></div>';
   const folds = [...menu.querySelectorAll('details')];
-  folds.forEach(d => d.addEventListener('toggle', () => { if (d.open) folds.forEach(o => { if (o !== d) o.open = false; }); }));
 
   const open = document.createElement('button');
   open.type = 'button';
@@ -95,7 +90,7 @@
   host.style.cssText = 'all:initial';
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = base + 'menu.css?v=1';
+  sheet.href = base + 'menu.css?v=2';
   host.attachShadow({ mode: 'open' }).append(sheet, menu);
   document.body.append(host);
 
