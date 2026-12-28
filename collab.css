@@ -2,8 +2,8 @@
 .c-hero b{display:block;font:900 min(38vw,13rem)/.82 Gab,sans-serif;letter-spacing:-.06em;color:#E8D5B0;white-space:nowrap}
 .c-hero b i{font-style:normal;font-weight:700;color:#C9A77E}
 .c-hero span{display:block;margin-top:-.52em;font:400 min(15.4vw,5.2rem)/1.15 Pin,cursive;white-space:nowrap}
-.c-stage{position:relative;height:330px;margin:4px -20px 0;overflow:hidden}
-.c-hand{position:absolute;right:-26px;top:16px;width:330px;height:auto;filter:drop-shadow(-12px 22px 18px rgba(40,26,8,.28));animation:c-float 6s ease-in-out infinite}
+.c-stage{position:relative;height:384px;margin:4px -20px 0;overflow:hidden}
+.c-hand{position:absolute;right:-26px;top:16px;width:236px;height:auto;filter:drop-shadow(-12px 22px 18px rgba(40,26,8,.28));animation:c-float 6s ease-in-out infinite}
 .c-phone{position:absolute;left:22px;top:44px;width:138px;height:276px;object-fit:cover;object-position:top;border:5px solid #080808;border-radius:26px;box-shadow:0 26px 36px -14px rgba(40,26,8,.6);transform:rotate(-9deg)}
 @keyframes c-float{50%{transform:translateY(-10px)}}
 .c-paths{display:grid;gap:14px}
@@ -32,7 +32,7 @@
   .c-top .lead{align-self:start}
   .c-hero b{font-size:19vw}
   .c-hero span{font-size:8vw}
-  .c-hand{width:min(48vw,760px);right:calc(-1*var(--side) - 20px);top:40px}
+  .c-hand{width:min(25vw,430px);right:calc(-1*var(--side) - 20px);top:40px}
   .c-phone{width:min(17vw,250px);height:auto;aspect-ratio:1/2;left:-3%;top:60px}
   .c-paths{grid-template-columns:1fr 1fr;gap:24px}
   .c-path{padding:48px 48px 44px;font-size:1.25rem}

@@ -10,7 +10,7 @@ function mark(i) {
   at = i;
   const d = slides[i].dataset;
   $('pName').textContent = d.name;
-  $('pPrice').textContent = d.price;
+  $('pPrice').textContent = d.price + (d.note ? ' · ' + d.note : '');
   $('pSee').href = d.see;
   $('pBuy').href = d.buy;
   $('pBuy').setAttribute('aria-label', 'Buy ' + d.name + ', ' + d.price);

@@ -122,3 +122,7 @@ html.noir .freecard img{
     filter:drop-shadow(-5px 12px 8px rgba(40,26,8,.28));
   }
 }
+.freecard span{
+  padding-inline:12px;
+  font-size:.94rem;
+}

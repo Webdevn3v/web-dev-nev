@@ -54,3 +54,22 @@
 .combo-text .buy{width:100%;max-width:340px}
 .combo-note{margin:12px auto 0;max-width:340px;font-size:.92rem;opacity:.85}
 @media(min-width:860px){.combo{grid-template-columns:1fr 1fr;padding:36px;max-width:980px;margin-inline:auto}.combo-pic{width:340px}}
+
+/* Open a working copy of the free card. */
+.trycard{
+  margin:12px 0 0;
+  text-align:center;
+}
+.trycard a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:var(--white);
+  font-weight:700;
+  text-underline-offset:5px;
+}
+/* An open question shows a level minus. */
+.land .faq details[open] summary::after{
+  transform:none;
+  rotate:none;
+}

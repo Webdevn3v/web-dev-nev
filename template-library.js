@@ -100,7 +100,9 @@
     $('style-title').textContent = product.name;
     $('style-price').textContent = '$' + prices[product.key];
     $('style-line').textContent = product.line;
-    $('style-setup').hidden = product.key !== 'card';
+    $('style-setup').hidden = true;
+    $('style-ways').hidden = product.key !== 'card';
+    document.querySelector('#step-style .sum').hidden = product.key === 'card';
     $('style-slogan').hidden = product.key !== 'card';
     $('styles').replaceChildren(...styles.map((style, i) => {
       const demo = style.demos[0];

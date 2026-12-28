@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Try the free digital business card | The Digital Side</title>
+<meta name="description" content="Try the free digital business card that comes with every tap piece.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&amp;family=Karla:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="card.css?v=1">
+<style>
+@font-face{
+  font-family:Gab;
+  src:url(../gabarito-latin-wght-normal.woff2) format('woff2');
+  font-weight:400 900;
+  font-display:swap;
+}
+html,body{
+  margin:0;
+  min-height:100%;
+  background:#080808;
+}
+body{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100dvh;
+}
+.bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 14px;
+  background:#F5EBDD;
+  color:#080808;
+  font:700 1rem/1.2 Gab,sans-serif;
+}
+.bar a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:#080808;
+}
+.bar .buy{
+  padding:0 18px;
+  border-radius:99px;
+  background:#080808;
+  color:#FFF9F0;
+  text-decoration:none;
+  white-space:nowrap;
+}
+#card{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+}
+#card>.tc{
+  flex:1;
+}
+@media(min-width:700px){
+  body{
+    background:#F5EBDD;
+  }
+  #card{
+    flex:none;
+    width:390px;
+    height:min(780px,calc(100vh - 110px));
+    margin:20px auto;
+    border:8px solid #080808;
+    border-radius:44px;
+    overflow:hidden;
+  }
+  .bar{
+    padding:10px 40px;
+  }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a href="../index.html">← Back</a>
+  <span>Your free card</span>
+  <a class="buy" href="../tap-jewelry.html">Get yours</a>
+</header>
+<main id="card"></main>
+<script src="card.js?v=2"></script>
+<script>
+TDSCard(document.getElementById('card'), {
+  name: 'Avery Cole',
+  business: 'Rivermore Real Estate',
+  role: 'Realtor',
+  area: 'Howard County, Maryland',
+  phone: '+1 555 555 0142',
+  email: 'avery@rivermorerealestate.com',
+  website: 'https://thedigitalside.org/avery-mobile-site.html',
+  background: 'midnight'
+}, 'avery.jpg');
+</script>
+</body>
+</html>
