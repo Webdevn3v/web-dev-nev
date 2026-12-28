@@ -8,19 +8,19 @@
     ['Keychain', '$45', 'tap-keychain.html', 'tap/key-g.webp'],
     ['Duo', '$85', 'tap-bracelet-keychain-set.html', 'tap/duo-g.webp']
   ];
-  /* every page: name, link, color, photo, photo style */
+  /* every page: name, link, color, then photo and photo style if it has one */
   const PAGES = [
-    ['brand voice quiz', 'brand-voice-quiz.html', 'night', 'shop/frederick-card.webp', 'phone'],
-    ['free about me', 'about-me.html', 'custard', 'starters/about-me-classic.webp', 'phone'],
-    ['$2 templates', 'request-forms.html', 'cream', 'starters/request-form-soft-studio.webp', 'phone'],
-    ['business cards', 'library.html#digital-business-card', 'flan', 'shop/rivermore-card.webp', 'phone'],
-    ['digital door', 'library.html#digital-door', 'night', 'shop/rivermore-door.webp', 'phone'],
-    ['mobilized websites', 'library.html#mobilized-website', 'cream', 'shop/northline-website.webp', 'phone'],
-    ['connect the dots', 'library.html#connect-the-dots', 'custard', 'shop/beauty-website.webp', 'phone'],
-    ['founder’s library', 'founders-library.html', 'night', 'starters/fl-001.webp?v=2', 'phone'],
-    ['collab with us|TDS x Creator Collective', 'collab.html', 'flan wide', 'tap/ch.webp', 'cut'],
-    ['brand philosophy', 'brand-philosophy.html', 'night', 'tap/key-g.webp', 'cut'],
-    ['questions + help', 'help.html', 'custard', 'tap/br.webp', 'cut']
+    ['Brand Voice Quiz', 'brand-voice-quiz.html', 'cream', 'shop/frederick-card.webp', 'phone'],
+    ['Free About Me', 'about-me.html', 'cream', 'starters/about-me-classic.webp', 'phone'],
+    ['$2 Templates', 'request-forms.html', 'cream', 'starters/request-form-soft-studio.webp', 'phone'],
+    ['Business Cards', 'library.html#digital-business-card', 'cream', 'shop/rivermore-card.webp', 'phone'],
+    ['Digital Door', 'library.html#digital-door', 'cream', 'shop/rivermore-door.webp', 'phone'],
+    ['Mobilized Websites', 'library.html#mobilized-website', 'cream', 'shop/northline-website.webp', 'phone'],
+    ['Connect the Dots', 'library.html#connect-the-dots', 'cream', 'shop/beauty-website.webp', 'phone'],
+    ['Founder’s Library', 'founders-library.html', 'cream', 'starters/fl-001.webp?v=2', 'phone'],
+    ['Collab With Us|TDS x Creator Collective', 'collab.html', 'night wide'],
+    ['Brand Philosophy', 'brand-philosophy.html', 'custard'],
+    ['Questions + Help', 'help.html', 'custard']
   ];
   const SMALL = [
     ['Card made for you', 'card-setup.html'],
@@ -36,7 +36,7 @@
       '<li><a href="' + base + href + '"' + (href === here ? ' aria-current="page"' : '') + '><span><img src="' + base + img + '" alt="" loading="lazy"></span>' + name + '<small>' + price + '</small></a></li>').join('') +
     '</ul><p class="tdsm-all">' + link('See all four', 'tap-jewelry.html') + '</p>';
   const name = title => { const [script, small] = title.split('|'); return '<em>' + script + (small ? '<small>' + small + '</small>' : '') + '</em>'; };
-  const face = (title, img, kind) => name(title) + '<img class="' + kind + '" src="' + base + img + '" alt="">';
+  const face = (title, img, kind) => name(title) + (img ? '<img class="' + kind + '" src="' + base + img + '" alt="">' : '');
   const tile = ([title, href, tone, img, kind]) =>
     '<a class="tdsm-tile ' + tone + '" href="' + base + href + '"' + (href === here ? ' aria-current="page"' : '') + '>' + face(title, img, kind) + '</a>';
 
@@ -49,7 +49,7 @@
     '<div class="tdsm-in">' +
     '<p class="tdsm-title" aria-hidden="true"><b>MENU</b><em>find your thing</em></p>' +
     '<nav aria-label="All pages">' +
-    '<details class="tdsm-card cream"><summary class="tdsm-face">' + face('tap pieces', 'tap/br.webp', 'cut') + '<i class="plus" aria-hidden="true"></i></summary><div class="tdsm-inside">' + pieces() + '</div></details>' +
+    '<details class="tdsm-card cream"><summary class="tdsm-face">' + face('Tap Pieces', 'tap/br.webp', 'cut') + '<i class="plus" aria-hidden="true"></i></summary><div class="tdsm-inside">' + pieces() + '</div></details>' +
     '<div class="tdsm-tiles">' + PAGES.map(tile).join('') + '</div>' +
     '<p class="tdsm-small">' + SMALL.map(l => link(...l)).join('') + '</p></nav></div>';
   const folds = [...menu.querySelectorAll('details')];
@@ -89,7 +89,7 @@
   host.style.cssText = 'all:initial';
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = base + 'menu.css?v=4';
+  sheet.href = base + 'menu.css?v=5';
   host.attachShadow({ mode: 'open' }).append(sheet, menu);
   document.body.append(host);
 
