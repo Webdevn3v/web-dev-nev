@@ -139,3 +139,9 @@
   transform:none;
   rotate:none;
 }
+
+.deck-card.two em{
+  font-size:2.55rem;
+  line-height:.95;
+  white-space:normal;
+}

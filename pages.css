@@ -46,3 +46,10 @@ textarea{min-height:100px;resize:vertical}
 .pic{display:block;width:min(56%,230px);height:auto;margin:18px auto -6px;filter:drop-shadow(-14px 26px 18px rgba(40,26,8,.32))}
 @media(min-width:760px){.gos{grid-template-columns:1fr 1fr}main{padding-bottom:40px}.top{padding:18px 32px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.how{padding:0 0 18px}
+.how p{padding:0 0 12px}
+.how .steps{margin:0 0 12px;padding-left:1.3em}
+.how .steps li{margin-bottom:10px}
+.how .steps li>b:first-child{display:block}
+.how code{overflow-wrap:anywhere;font-size:.95em}
+.night .qa details{border-color:rgba(255,249,240,.22)}

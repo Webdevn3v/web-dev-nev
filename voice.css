@@ -19,3 +19,16 @@
 .v-words{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
 .v-words span{padding:7px 15px;border:1px solid currentColor;border-radius:99px;font-weight:700}
 .v-line{font-size:1.3rem;font-weight:700;line-height:1.35}
+@media(min-width:960px){
+  .v-q{font-size:2.6rem}
+  .v-choices{grid-template-columns:1fr 1fr;gap:18px}
+  .v-choices button{min-height:120px;padding:20px 36px;border-radius:34px;font-size:1.5rem}
+  #quiz form.card{max-width:640px;margin:auto}
+  .v-result{display:grid;grid-template-columns:auto 1fr;gap:0 5vw;align-items:start}
+  .v-result>*{grid-column:2}
+  .v-result>.v-phone{grid-area:1/1/12/2;width:360px;height:720px;margin:0}
+  .v-phone iframe{transform:scale(.877);height:800px}
+  .v-name{font-size:8vw}
+  .v-result .cards{display:grid;grid-template-columns:1fr 1fr;columns:auto;gap:18px}
+  .v-result .cards>.card{margin:0}
+}

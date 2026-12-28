@@ -44,7 +44,6 @@ colors.forEach(button => button.addEventListener('click', () => {
 }));
 
 const FORM_ENDPOINT = 'https://formspree.io/f/mjyvrdnj';
-const COMMISSION = '';
 /* ---------- forms (Formspree, same endpoint as the inquiry form) ---------- */
 async function send(form, payload, done, fallbackSubject) {
   const btn = form.querySelector('button[type=submit]');
@@ -70,38 +69,6 @@ async function send(form, payload, done, fallbackSubject) {
   }
 }
 const validEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-
-/* creators */
-if (COMMISSION) $('commissionLine').textContent = 'Send people here with your own link and earn ' + COMMISSION + ' on eligible template sales.';
-$('creatorForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = e.currentTarget;
-  const msg = f.querySelector('.form-msg');
-  const name = $('cName').value.trim();
-  const email = $('cEmail').value.trim();
-  const handle = $('cHandle').value.trim();
-  if (!name || !validEmail(email) || !handle) { msg.textContent = 'Add your name, a valid email and your handle.'; return; }
-  send(f, {
-    form: 'Creator Collective application',
-    name, email,
-    platform: $('cPlatform').value,
-    handle,
-    audience: $('cNote').value.trim(),
-    _subject: 'Creator Collective application from ' + name,
-    _replyto: email
-  }, m => thankCreator(f, name), 'Creator Collective application');
-});
-
-function thankCreator(f, name) {
-  const box = document.createElement('div');
-  box.className = 'creator-thanks';
-  box.tabIndex = -1;
-  box.setAttribute('role', 'status');
-  box.innerHTML = '<svg viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="26" stroke="#C9A77E" stroke-width="2"/><path d="m17 29 8 8 15-17" stroke="#FFF9F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3></h3><p>Your application is in. Every one gets a personal read, and a reply by email.</p><a href="library.html">Look around while you wait</a>';
-  box.querySelector('h3').textContent = 'Thank you, ' + name.split(/\s+/)[0] + '!';
-  f.replaceWith(box);
-  box.focus();
-}
 
 const wide = matchMedia('(min-width:860px)');
 const boxes = document.querySelectorAll('.store-disclosure');

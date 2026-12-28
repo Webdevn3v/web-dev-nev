@@ -385,6 +385,18 @@
 .tdsm-tile[aria-current]{
   box-shadow:0 0 0 3px #C9A77E;
 }
+.tdsm-tile.wide{
+  grid-column:span 2;
+}
+.tdsm-tile.wide em{
+  max-width:76%;
+}
+.tdsm-tile.wide .cut{
+  right:22px;
+  width:80px;
+  height:80px;
+  margin-top:-40px;
+}
 .tdsm-small{
   display:flex;
   flex-wrap:wrap;

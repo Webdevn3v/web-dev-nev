@@ -30,14 +30,15 @@
 <link rel="stylesheet" href="reviews.css?v=2">
 <link rel="stylesheet" href="footer.css?v=1">
 <link rel="stylesheet" href="home.css?v=5">
-<link rel="stylesheet" href="dream.css?v=7">
+<link rel="stylesheet" href="dream.css?v=8">
+<link rel="stylesheet" href="desktop.css?v=1" media="(min-width:960px)">
 <link rel="stylesheet" href="menu.css?v=2">
 </head>
 <body>
 <header class="bar split">
   <nav class="jump" aria-label="Shop"><a href="library.html">Library</a><a href="#shop">Tap pieces</a></nav>
   <a class="brand logo" href="#"><img class="ink" src="tds-logo-ink.svg" alt="the digital side" width="139" height="78"><img class="lite" src="tds-logo.svg?v=1" alt="" width="139" height="78"></a>
-  <nav class="jump" aria-label="More"><a href="#creators-disclosure">Creators</a><a href="#contact">Contact</a></nav>
+  <nav class="jump" aria-label="More"><a href="collab.html">Collab</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
@@ -112,47 +113,12 @@
     </div>
     <div class="deck">
       <a class="deck-card c1" href="library.html"><span class="t"><em>the library</em><small>Every template and style</small></span><img src="shop/beauty-card.webp" alt="" loading="lazy"><i aria-hidden="true">→</i></a>
-      <a class="deck-card c2" href="find-your-style.html"><span class="t"><em>find your style</em><small>Three taps, one match</small></span><img src="shop/frederick-card.webp" alt="" loading="lazy"><i aria-hidden="true">→</i></a>
+      <a class="deck-card c2" href="brand-voice-quiz.html"><span class="t"><em>find your voice</em><small>Five questions, your name on a page</small></span><img src="shop/frederick-card.webp" alt="" loading="lazy"><i aria-hidden="true">→</i></a>
       <a class="deck-card c3" href="founders-library.html"><span class="t"><em>guides</em><small>Founder’s Library, from $9</small></span><img src="starters/fl-001.webp?v=2" alt="" loading="lazy"><i aria-hidden="true">→</i></a>
-      <a class="deck-card c4 cut" href="help.html"><span class="t"><em>need help?</em><small>Set up and publish</small></span><img src="tap/br.webp" alt="" loading="lazy"><i aria-hidden="true">→</i></a>
-      <a class="deck-card c5 cut" href="#creators"><span class="t"><em>affiliates</em><small>Share it, earn from it</small></span><img src="tap/ch-hd.webp" alt="" loading="lazy"><i aria-hidden="true">→</i></a>
+      <a class="deck-card c4 cut" id="questions" href="help.html"><span class="t"><em>questions?</em><small>Answers and help</small></span><img src="tap/br.webp" alt="" loading="lazy"><i aria-hidden="true">→</i></a>
+      <a class="deck-card c5 cut two" id="creators" href="collab.html"><span class="t"><em>TDS x creator collective</em><small>Promote it or share it</small></span><img src="tap/ch-hd.webp" alt="" loading="lazy"><i aria-hidden="true">→</i></a>
       <a class="deck-card c6 cut" href="project-inquiry.html"><span class="t"><em>contact</em><small>Ask a question</small></span><img src="tap/key-g.webp" alt="" loading="lazy"><i aria-hidden="true">→</i></a>
     </div>
-<details class="store-disclosure" id="creators-disclosure"><summary><em>collab with us</em><small>Creator Collective</small></summary>
-<section class="band creators" aria-labelledby="creators-title" id="creators">
-  <div class="band-head">
-    <p class="mono">Creator Collective</p>
-    <h2 id="creators-title">Share it. <em>Earn from it.</em></h2>
-    <p class="line" id="commissionLine">Send people here with your own link and earn on eligible template sales.</p>
-  </div>
-  <ol class="path">
-    <li><span class="node" aria-hidden="true"></span><b>Apply</b><small>Tell us where you post.</small></li>
-    <li><span class="node" aria-hidden="true"></span><b>Share</b><small>Get a link that tracks your sales.</small></li>
-    <li><span class="node end" aria-hidden="true"></span><b>Earn</b><small>Paid on eligible sales.</small></li>
-  </ol>
-  <details class="apply">
-    <summary>Apply to join</summary>
-    <form class="mini-form" id="creatorForm" novalidate>
-      <div class="field"><label for="cName">Name</label><input id="cName" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="cPlatform">Where you post most</label>
-        <select id="cPlatform" name="platform">
-          <option>TikTok</option>
-          <option>Instagram</option>
-          <option>YouTube</option>
-          <option>Pinterest</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="field"><label for="cHandle">Your handle or link</label><input id="cHandle" name="handle" required></div>
-      <div class="field"><label for="cNote">Who follows you? <span class="opt">(optional)</span></label><textarea id="cNote" name="audience" rows="3"></textarea></div>
-      <button type="submit" class="buy">Send application</button>
-      <p class="form-msg" role="status"></p>
-      <p class="fine">Program terms are sent with your approval, before anything starts. <a href="privacy.html">Privacy</a></p>
-    </form>
-  </details>
-</section>
-</details>
 
 <!-- TEMPORARILY HIDDEN 2026-12-21 (storefront readiness). Kept in source; remove the hidden attribute to restore. -->
 <section class="band more" aria-label="More" hidden>
@@ -186,19 +152,6 @@
   <ul id="reviewRow" tabindex="0" aria-label="Reviews, swipe for more"></ul>
 </section>
 
-<section class="wrapup asks">
-  <details class="qa ask-all" id="questions">
-    <summary><h2>Questions</h2></summary>
-    <details><summary>Is the card really free?</summary><p>Yes. Every tap piece comes with a digital business card, hosted for you. Fill it in right after checkout.</p></details>
-    <details><summary>Do people need an app?</summary><p>No. They hold their phone to your piece and your page opens in their browser. Some phones need NFC turned on in settings.</p></details>
-    <details><summary>Can I use my own link?</summary><p>Yes. Paste it at checkout and your piece is set to it before it ships.</p></details>
-    <details><summary>When does my piece ship?</summary><p>5 to 7 business days after your card or link is in. Shipping is free worldwide.</p></details>
-    <details><summary>Any monthly fees?</summary><p>None to The Digital Side. Tap pieces and templates are one-time purchases. A web host or custom address may have its own cost.</p></details>
-    <details><summary>What comes with a template?</summary><p>A zip with your pages, one settings file and a START-HERE guide.</p></details>
-    <details><summary>Do templates need code?</summary><p>No. You change your name, words, colors, photos and links in one settings file. It’s easiest on a computer.</p></details>
-    <details><summary>How do I put a template online?</summary><p>The START-HERE guide covers Netlify Drop and GitHub Pages. The same steps are on the <a href="help.html#online">help page</a>.</p></details>
-  </details>
-</section>
 </main>
 
 
@@ -213,7 +166,7 @@
 </footer>
 
 <script src="referral.js?v=2"></script>
-<script src="home.js?v=4"></script>
+<script src="home.js?v=5"></script>
 <script src="dream.js?v=1"></script>
 <script src="navigation-state.js"></script>
 <script src="depth.js?v=1"></script>

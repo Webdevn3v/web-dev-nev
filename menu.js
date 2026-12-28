@@ -18,14 +18,12 @@
     ['mobilized websites', 'library.html#mobilized-website', 'cream', 'shop/northline-website.webp', 'phone'],
     ['connect the dots', 'library.html#connect-the-dots', 'custard', 'shop/beauty-website.webp', 'phone'],
     ['founder’s library', 'founders-library.html', 'night', 'starters/fl-001.webp?v=2', 'phone'],
-    ['developer affiliate', 'developer-affiliate.html', 'flan', 'shop/atelier-website.webp', 'phone'],
-    ['product promoter', 'product-promoter.html', 'cream', 'tap/ch.webp', 'cut'],
+    ['TDS x creator collective', 'collab.html', 'flan wide', 'tap/ch.webp', 'cut'],
     ['brand philosophy', 'brand-philosophy.html', 'night', 'tap/key-g.webp', 'cut'],
-    ['questions', 'questions.html', 'custard', 'tap/br.webp', 'cut']
+    ['questions + help', 'help.html', 'custard', 'tap/br.webp', 'cut']
   ];
   const SMALL = [
     ['Card made for you', 'card-setup.html'],
-    ['Help and guides', 'help.html'],
     ['Contact', 'project-inquiry.html'],
     ['Refunds and shipping', 'refunds-and-shipping.html']
   ];
