@@ -8,26 +8,24 @@
     ['Keychain', '$45', 'tap-keychain.html', 'tap/key-g.webp'],
     ['Duo', '$85', 'tap-bracelet-keychain-set.html', 'tap/duo-g.webp']
   ];
+  /* title, color, photo, photo style, then a list of pages (opens) or one page (goes straight there) */
   const GROUPS = [
-    ['templates', 'night', [
+    ['tap pieces', 'cream', 'tap/br.webp', 'cut', 'pieces'],
+    ['templates', 'night', 'shop/beauty-card.webp', 'phone', [
       ['Digital Business Cards', 'library.html#digital-business-card', '$29'],
       ['Digital Doors', 'library.html#digital-door', '$79'],
       ['Mobilized Websites', 'library.html#mobilized-website', '$149'],
       ['Connect the Dots Kit', 'library.html#connect-the-dots', '$199'],
       ['Find your style', 'find-your-style.html']
     ]],
-    ['start small', 'cream', [
+    ['start small', 'custard', 'starters/about-me-classic.webp', 'phone', [
       ['About Me pages', 'about-me.html', 'Free'],
       ['Request Forms', 'request-forms.html', '$2'],
       ['Founder’s Library', 'founders-library.html', 'From $9']
     ]],
-    ['done for you', 'flan', [
-      ['Your card, made for you', 'card-setup.html', '$100']
-    ]],
-    ['work together', 'custard', [
-      ['Creator Collective', 'index.html#creators']
-    ]],
-    ['need a hand?', 'cream', [
+    ['done for you', 'flan', 'shop/rivermore-card.webp', 'phone', 'card-setup.html'],
+    ['work together', 'cream', 'tap/ch.webp', 'cut', 'index.html#creators'],
+    ['need a hand?', 'night', 'tap/key-g.webp', 'cut', [
       ['Help and guides', 'help.html'],
       ['Contact', 'project-inquiry.html'],
       ['Refunds and shipping', 'refunds-and-shipping.html']
@@ -37,6 +35,18 @@
   const link = (text, href, price) =>
     '<a href="' + base + href + '"' + (price ? ' data-price="' + price + '"' : '') + (href === here ? ' aria-current="page"' : '') + '>' + text + '</a>';
 
+  const pieces = () =>
+    '<ul class="tdsm-pieces">' + PIECES.map(([name, price, href, img]) =>
+      '<li><a href="' + base + href + '"' + (href === here ? ' aria-current="page"' : '') + '><span><img src="' + base + img + '" alt="" loading="lazy"></span>' + name + '<small>' + price + '</small></a></li>').join('') +
+    '</ul><p class="tdsm-all">' + link('See all four', 'tap-jewelry.html') + '</p>';
+  const card = ([title, tone, img, kind, pages]) => {
+    const face = '<em>' + title + '</em><img class="' + kind + '" src="' + base + img + '" alt="">';
+    if (typeof pages === 'string' && pages !== 'pieces')
+      return '<a class="tdsm-card tdsm-face ' + tone + '" href="' + base + pages + '">' + face + '<i aria-hidden="true">→</i></a>';
+    return '<details class="tdsm-card ' + tone + '" name="tds-menu"><summary class="tdsm-face">' + face + '<i class="plus" aria-hidden="true"></i></summary><div class="tdsm-inside">' +
+      (pages === 'pieces' ? pieces() : '<ul>' + pages.map(l => '<li>' + link(...l) + '</li>').join('') + '</ul>') + '</div></details>';
+  };
+
   const menu = document.createElement('dialog');
   menu.className = 'tdsm';
   menu.id = 'tds-menu';
@@ -45,13 +55,10 @@
     '<button type="button" class="tdsm-close" aria-label="Close menu">×</button>' +
     '<div class="tdsm-in">' +
     '<p class="tdsm-title" aria-hidden="true"><b>MENU</b><em>find your thing</em></p>' +
-    '<nav aria-label="All pages">' +
-    '<div class="tdsm-head"><h2>tap pieces</h2>' + link('See all', 'tap-jewelry.html') + '</div>' +
-    '<ul class="tdsm-pieces">' + PIECES.map(([name, price, href, img]) =>
-      '<li><a href="' + base + href + '"' + (href === here ? ' aria-current="page"' : '') + '><span><img src="' + base + img + '" alt="" loading="lazy"></span>' + name + '<small>' + price + '</small></a></li>').join('') + '</ul>' +
-    '<div class="tdsm-groups">' + GROUPS.map(([title, tone, links]) =>
-      '<section class="tdsm-group ' + tone + '"><h2>' + title + '</h2><ul>' + links.map(l => '<li>' + link(...l) + '</li>').join('') + '</ul></section>').join('') +
-    '</div></nav></div>';
+    '<nav class="tdsm-cards" aria-label="All pages">' + GROUPS.map(card).join('') + '</nav></div>';
+  /* one open at a time, on every browser */
+  const folds = [...menu.querySelectorAll('details')];
+  folds.forEach(d => d.addEventListener('toggle', () => { if (d.open) folds.forEach(o => { if (o !== d) o.open = false; }); }));
 
   const open = document.createElement('button');
   open.type = 'button';
@@ -62,6 +69,7 @@
 
   const root = document.documentElement;
   open.addEventListener('click', () => {
+    folds.forEach(d => { d.open = false; });
     menu.showModal();
     menu.scrollTop = 0;
     root.style.overflow = 'hidden';
@@ -82,7 +90,14 @@
   open.addEventListener('focus', () => open.classList.remove('away'));
 
   document.body.prepend(open);
-  document.body.append(menu);
+  /* sealed off, so no page's own styles can change how the menu looks */
+  const host = document.createElement('div');
+  host.style.cssText = 'all:initial';
+  const sheet = document.createElement('link');
+  sheet.rel = 'stylesheet';
+  sheet.href = base + 'menu.css?v=1';
+  host.attachShadow({ mode: 'open' }).append(sheet, menu);
+  document.body.append(host);
 
   /* open a folded section when a link points inside it */
   const reveal = () => {
