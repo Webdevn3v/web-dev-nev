@@ -3,127 +3,444 @@
 <head>
 <meta name="robots" content="noindex">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lumina Dental Studio | It’s been a while. That’s okay.</title>
-<meta name="theme-color" content="#0B6B66">
+<meta name="theme-color" content="#FFFFFF">
 <style>
-@font-face{font-family:"Gabarito";src:url("gabarito-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
-:root{--teal:#0B6B66;--deep:#053B3A;--mint:#BDF0E2;--pink:#FF8E9E;--white:#FFFFFF}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--white);color:var(--deep);font:450 1.14rem/1.45 Gabarito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-h1,h2{font-weight:850;letter-spacing:-.035em;line-height:.94;text-wrap:balance}
-h2{font-size:clamp(2.7rem,12vw,5rem)}
-.in{width:min(1120px,100%);margin:auto;padding:0 20px}
-:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border:0;border-radius:18px;background:var(--pink);color:var(--deep);font:750 1.16rem/1 Gabarito,sans-serif;text-decoration:none;cursor:pointer}
-
-.hero{position:relative;background:var(--teal);color:#fff;overflow:hidden;padding-bottom:104px}
-.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.bar b{font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
-.bar a{min-height:44px;display:inline-flex;align-items:center;font-weight:650}
-.hero h1{margin-top:14px;font-size:clamp(4rem,19.5vw,9.4rem);line-height:.84;letter-spacing:-.05em}
-.hero p{max-width:30ch;margin-top:18px;font-size:1.25rem}
-.hero .btn{margin-top:22px}
-.tooth{display:block;width:min(118%,560px);margin:26px 0 0 -9%;overflow:visible}
-.paste{position:absolute;left:-20px;right:-20px;bottom:-6px;width:calc(100% + 40px);height:112px;z-index:3}
-
-.feel{padding:64px 0 70px;background:var(--bg,#FFD9DE);transition:background .35s}
-.mouth{display:block;width:min(420px,100%);margin:18px auto 0}
-.feel output{display:block;margin-top:4px;text-align:center;font-weight:850;font-size:clamp(1.9rem,8.4vw,3rem);line-height:1;letter-spacing:-.03em;min-height:2.1em}
-.feel input{appearance:none;-webkit-appearance:none;display:block;width:100%;max-width:560px;height:60px;margin:8px auto 0;background:none;cursor:grab}
-.feel input::-webkit-slider-runnable-track{height:22px;border-radius:11px;background:#fff}
-.feel input::-moz-range-track{height:22px;border-radius:11px;background:#fff}
-.feel input::-webkit-slider-thumb{-webkit-appearance:none;width:58px;height:58px;margin-top:-18px;border-radius:50%;background:var(--teal);border:7px solid #fff;box-shadow:0 5px 0 rgba(5,59,58,.25)}
-.feel input::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--teal);border:7px solid #fff}
-.reply{max-width:34ch;min-height:6.2em;margin:16px auto 0;text-align:center;font-size:1.24rem}
-.feel .go{text-align:center}
-
-.time{padding:76px 0 70px}
-.time p{max-width:34ch;margin-top:16px}
-.tubes{margin:34px 0 0;padding:0;list-style:none;display:grid;gap:20px}
-.tubes li{position:relative}
-.tubes span{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:1.2rem}
-.tubes i{display:block;height:34px;margin-top:7px;width:var(--w);border-radius:8px 17px 17px 8px;background:linear-gradient(var(--teal) 0 30%,#fff 30% 36%,var(--mint) 36% 64%,#fff 64% 70%,var(--pink) 70%);box-shadow:inset 0 5px 5px rgba(255,255,255,.4),inset 0 -5px 6px rgba(5,59,58,.2),0 4px 0 #dcefeb}
-
-.stop{padding:70px 0 0;background:var(--pink);text-align:center;overflow:clip}
-.stop p{max-width:32ch;margin:16px auto 0;font-size:1.22rem}
-.hand{display:block;width:min(330px,82vw);margin:18px auto -34px;padding:0;border:0;background:none;color:inherit;cursor:pointer;transform:translateY(74px);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
-.hand svg{display:block;width:100%;overflow:visible}
-.hand[aria-pressed=true]{transform:translateY(6px)}
-.said{min-height:1.2em;margin-top:18px!important;font-weight:850;font-size:1.8rem!important;letter-spacing:-.02em}
-
-.ask{padding:74px 0}
-.ask details{border-top:3px solid var(--deep)}
-.ask details:last-child{border-bottom:3px solid var(--deep)}
-.ask summary{padding:20px 44px 20px 0;position:relative;font-weight:750;font-size:1.36rem;line-height:1.12;letter-spacing:-.015em;cursor:pointer;list-style:none}
-.ask summary::-webkit-details-marker{display:none}
-.ask summary::after{content:"";position:absolute;right:4px;top:26px;width:14px;height:14px;border:solid var(--teal);border-width:0 5px 5px 0;border-radius:2px;rotate:45deg;transition:rotate .2s}
-.ask [open] summary::after{rotate:225deg;top:34px}
-.ask details p{padding:0 30px 24px 0;max-width:52ch}
-.ask .list{margin-top:30px}
-
-.end{background:var(--deep);color:#fff;padding:72px 0 120px}
-.tel{display:block;margin-top:14px;font-weight:850;font-size:clamp(3rem,15.4vw,7rem);line-height:.95;letter-spacing:-.05em;color:var(--mint);text-decoration:none}
-.week{margin:32px 0 0;padding:0;list-style:none;max-width:460px}
-.week li{display:flex;justify-content:space-between;padding:9px 14px;border-radius:12px}
-.week .today{background:var(--teal);font-weight:750}
-.end p{margin-top:24px;max-width:36ch}
-
-@media(min-width:900px){
-  .hero{padding-bottom:130px}
-  .hero .cols{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:20px}
-  .tooth{width:100%;margin:0}
-  .time .in,.ask .in,.end .in{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:start}
-  .time .tubes,.ask .list{margin-top:0}
-  .tel{font-size:clamp(3rem,6.6vw,5.4rem);white-space:nowrap}
+@font-face{
+  font-family:"Archivo";
+  src:url("archivo-latin.woff2") format("woff2");
+  font-weight:100 900;
+  font-stretch:62% 125%;
+  font-display:swap;
+  
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hand,.feel,.ask summary::after{transition:none}}
+:root{
+  --ink:#0B2D31;
+  --deep:#0B3A3F;
+  --teal:#0E5257;
+  --gray:#E9EDED;
+  --rule:#C3CFCF;
+  --text:#33545A;
+  --pale:#BFD9D8;
+  
+}
+*{
+  box-sizing:border-box;
+  margin:0;
+  
+}
+html{
+  scroll-behavior:smooth;
+  
+}
+body{
+  background:#fff;
+  color:var(--ink);
+  font:400 18px/1.5 Archivo,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  
+}
+img{
+  display:block;
+  max-width:100%;
+  
+}
+a{
+  color:inherit;
+  
+}
+button{
+  font:inherit;
+  color:inherit;
+  border:0;
+  background:none;
+  cursor:pointer;
+  
+}
+h1,h2,h3,.wide{
+  font-family:Archivo,sans-serif;
+  font-weight:500;
+  font-stretch:116%;
+  letter-spacing:-.04em;
+  text-wrap:balance;
+  
+}
+h2{
+  font-size:clamp(30px,4.4vw,50px);
+  line-height:1.1;
+  
+}
+:focus-visible{
+  outline:2px solid #3E9297;
+  outline-offset:4px;
+  
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:56px;
+  padding:0 24px;
+  background:var(--teal);
+  color:#fff;
+  font-weight:500;
+  text-decoration:none;
+  
+}
+.btn.light{
+  background:#fff;
+  color:var(--ink);
+  
+}
+.link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  text-decoration-thickness:1px;
+  text-underline-offset:7px;
+  
+}
+.in{
+  width:min(1160px,100%);
+  margin:auto;
+  padding:0 24px;
+  
+}
+.bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 24px;
+  
+}
+.bar b{
+  font-weight:600;
+  font-stretch:125%;
+  font-size:21px;
+  letter-spacing:-.03em;
+  
+}
+.bar a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  text-decoration:none;
+  
+}
+.shot{
+  position:relative;
+  margin-left:48px;
+  padding-bottom:36px;
+  
+}
+.shot::before{
+  content:"";
+  position:absolute;
+  left:-48px;
+  top:64px;
+  bottom:0;
+  width:120px;
+  background:var(--teal);
+  
+}
+.shot img{
+  position:relative;
+  width:100%;
+  height:min(112vw,56svh);
+  object-fit:cover;
+  object-position:46% 0;
+  filter:saturate(.72) brightness(1.03);
+  
+}
+.hero .text{
+  padding:28px 24px 60px;
+  
+}
+.hero h1{
+  font-size:clamp(42px,11vw,78px);
+  line-height:1.03;
+  letter-spacing:-.05em;
+  
+}
+.hero p{
+  max-width:34ch;
+  margin-top:18px;
+  color:var(--text);
+  
+}
+.go{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 24px;
+  margin-top:24px;
+  
+}
+.feel{
+  padding:60px 0 58px;
+  background:var(--gray);
+  
+}
+.moods{
+  margin-top:26px;
+  border-bottom:1px solid var(--rule);
+  
+}
+.moods button{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  min-height:62px;
+  padding:12px 0;
+  border-top:1px solid var(--rule);
+  text-align:left;
+  font-size:19px;
+  color:var(--text);
+  
+}
+.moods button::after{
+  content:"";
+  flex:none;
+  width:12px;
+  height:12px;
+  border:1.5px solid var(--teal);
+  border-radius:50%;
+  
+}
+.moods button[aria-pressed=true]{
+  color:var(--ink);
+  font-weight:600;
+  
+}
+.moods button[aria-pressed=true]::after{
+  background:var(--teal);
+  
+}
+.reply{
+  min-height:138px;
+  margin-top:24px;
+  max-width:44ch;
+  
+}
+.time{
+  padding:60px 0 46px;
+  background:var(--deep);
+  color:#fff;
+  
+}
+.time .say{
+  max-width:36ch;
+  margin-top:14px;
+  color:var(--pale);
+  
+}
+.time ul{
+  margin:28px 0 0;
+  padding:0;
+  list-style:none;
+  
+}
+.time li{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding:19px 0;
+  border-top:1px solid rgba(255,255,255,.24);
+  font-size:19px;
+  
+}
+.time li span{
+  color:var(--pale);
+  
+}
+.stop{
+  padding:64px 0;
+  
+}
+.stop p{
+  max-width:38ch;
+  margin-top:16px;
+  color:var(--text);
+  
+}
+.ask{
+  padding:60px 0 56px;
+  background:var(--gray);
+  
+}
+.ask .list{
+  margin-top:26px;
+  border-bottom:1px solid var(--rule);
+  
+}
+.ask details{
+  border-top:1px solid var(--rule);
+  
+}
+.ask summary{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  min-height:64px;
+  padding:12px 0;
+  font-weight:500;
+  font-size:19px;
+  cursor:pointer;
+  list-style:none;
+  
+}
+.ask summary::-webkit-details-marker{
+  display:none;
+  
+}
+.ask summary::after{
+  content:"+";
+  font-weight:300;
+  font-size:27px;
+  line-height:1;
+  
+}
+.ask [open] summary::after{
+  content:"–";
+  
+}
+.ask details p{
+  max-width:52ch;
+  padding:0 30px 24px 0;
+  color:var(--text);
+  
+}
+.end{
+  padding:62px 0 104px;
+  
+}
+.tel{
+  display:block;
+  margin-top:12px;
+  font-size:clamp(38px,10.4vw,64px);
+  line-height:1.1;
+  text-decoration:none;
+  color:var(--teal);
+  
+}
+.end p{
+  margin-top:12px;
+  color:var(--text);
+  
+}
+.week{
+  margin:28px 0 14px;
+  padding:0;
+  list-style:none;
+  
+}
+.week li{
+  display:flex;
+  justify-content:space-between;
+  padding:11px 0;
+  border-top:1px solid var(--gray);
+  color:var(--text);
+  
+}
+.week .today{
+  color:var(--ink);
+  font-weight:600;
+  
+}
+@media(min-width:900px){
+.bar{
+  padding:22px 5vw;
+  
+}
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  
+}
+.hero .shot{
+  order:2;
+  margin-left:60px;
+  
+}
+.shot img{
+  height:min(76svh,720px);
+  
+}
+.hero .text{
+  padding:0 2vw 60px 5vw;
+  
+}
+.feel .in,.time .in,.ask .in,.end .in{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:0 90px;
+  align-items:start;
+  
+}
+.feel .reply{
+  grid-column:2;
+  
+}
+.moods,.time ul,.ask .list,.week{
+  margin-top:0;
+  
+}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="in">
-    <div class="bar"><b>Lumina Dental Studio</b><a href="tel:+15555550177">Call us</a></div>
-    <div class="cols">
-      <div>
-        <h1>It’s been a while. That’s okay.</h1>
-        <p>Dr. Elias Morgan won’t lecture you. He’ll just take a look and tell you what he sees.</p>
-        <a class="btn" href="#feel">Find your kind of visit</a>
-      </div>
-      <svg class="tooth" viewBox="0 0 500 540" role="img" aria-label="Dr. Elias Morgan at Lumina Dental Studio">
-        <defs><clipPath id="m"><path d="M250 62C205 20 60-6 22 96c-28 76 6 150 30 214 24 66 22 216 82 222 62 6 50-150 116-150s54 156 116 150c60-6 58-156 82-222 24-64 58-138 30-214C440-6 295 20 250 62z"/></clipPath></defs>
-        <g clip-path="url(#m)"><rect width="500" height="540" fill="#BDF0E2"/><image href="dental-elias.jpg" x="-32" y="-34" width="560" height="667" preserveAspectRatio="xMidYMin slice"/></g>
-      </svg>
+<header class="bar">
+  <b>Lumina</b>
+  <a href="tel:+15555550177">Call us</a>
+</header>
+
+<section class="hero">
+  <div class="shot">
+    <img src="lumina-elias-morgan.jpg" width="720" height="858" alt="Dr. Elias Morgan at Lumina Dental Studio">
+  </div>
+  <div class="text">
+    <h1>It’s been <br>a while. <br>That’s okay.</h1>
+    <p>Dr. Elias Morgan won’t lecture you. He’ll just take a look and tell you what he sees.</p>
+    <div class="go">
+      <a class="btn" href="#feel">Find your kind of visit</a>
+      <a class="link" href="#book">Hours</a>
     </div>
   </div>
-  <svg class="paste" viewBox="0 0 800 112" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-10 74C90 18 150 116 270 70S430 22 540 66s150 42 280-4V130H-10z" fill="#FFD9DE" id="under"/>
-    <g fill="none" stroke-linecap="round"><path d="M-10 62C90 6 150 104 270 58S430 10 540 54s150 42 280-4" stroke="#fff" stroke-width="38"/><path d="M-10 52C90-4 150 94 270 48S430 0 540 44s150 42 280-4" stroke="#FF8E9E" stroke-width="9"/><path d="M-10 71C90 15 150 113 270 67S430 19 540 63s150 42 280-4" stroke="#35B8A8" stroke-width="9"/></g>
-  </svg>
-</header>
+</section>
 
 <section class="feel" id="feel">
   <div class="in">
     <h2>How do you feel about the dentist?</h2>
-    <svg class="mouth" viewBox="0 0 400 190" aria-hidden="true"><path id="lip" fill="#053B3A"/><path id="teeth" fill="#fff"/><path id="gap" stroke="#053B3A" stroke-width="3" fill="none"/></svg>
-    <output id="mood" for="how"></output>
-    <input id="how" type="range" min="0" max="100" value="12" aria-label="How do you feel about the dentist?">
-    <p class="reply" id="reply" aria-live="polite"></p>
-    <p class="go"><a class="btn" href="tel:+15555550177">Call and book it</a></p>
+    <div class="moods">
+      <button type="button" aria-pressed="true" data-p="Then we start small. The first visit is a chat, X-rays and a look around. No drilling that day.">Haven’t been in years.</button>
+      <button type="button" aria-pressed="false" data-p="Ask for the first slot so you’re not sitting there waiting. Bring headphones. You can stop him any time.">I get really nervous.</button>
+      <button type="button" aria-pressed="false" data-p="Good news: a checkup is 50 minutes. We’ll text you when it’s time to head over.">It’s fine, I guess.</button>
+      <button type="button" aria-pressed="false" data-p="You’re our favorite kind of strange. We open at 7, and yes, you can pick your toothbrush color.">I kind of love it.</button>
+    </div>
+    <div class="reply">
+      <p id="reply" aria-live="polite">Then we start small. The first visit is a chat, X-rays and a look around. No drilling that day.</p>
+      <a class="link" href="tel:+15555550177">Call and book it</a>
+    </div>
   </div>
 </section>
 
 <section class="time" id="services">
   <div class="in">
-    <div><h2>How long will this take?</h2><p>Real chair time, squeezed out to scale, so you know what to tell your boss.</p></div>
-    <ul class="tubes">
-      <li><span>Kid’s first visit <b>25 min</b></span><i style="--w:28%"></i></li>
-      <li><span>Filling <b>40 min</b></span><i style="--w:44%"></i></li>
-      <li><span>Checkup and cleaning <b>50 min</b></span><i style="--w:56%"></i></li>
-      <li><span>Whitening <b>60 min</b></span><i style="--w:67%"></i></li>
-      <li><span>Crown <b>90 min</b></span><i style="--w:100%"></i></li>
+    <div>
+      <h2>How long will this take?</h2>
+      <p class="say">Real chair time, so you know what to tell your boss.</p>
+    </div>
+    <ul>
+      <li>Kid’s first visit <span>25 min</span></li>
+      <li>Filling <span>40 min</span></li>
+      <li>Checkup and cleaning <span>50 min</span></li>
+      <li>Whitening <span>60 min</span></li>
+      <li>Crown <span>90 min</span></li>
     </ul>
   </div>
 </section>
@@ -131,11 +448,7 @@ h2{font-size:clamp(2.7rem,12vw,5rem)}
 <section class="stop">
   <div class="in">
     <h2>Left hand up means stop.</h2>
-    <p>Any time, any reason. Everything comes out of your mouth and nobody asks why. Try it.</p>
-    <p class="said" id="said" aria-live="polite"></p>
-    <button class="hand" id="hand" type="button" aria-pressed="false" aria-label="Raise your hand">
-      <svg viewBox="0 0 300 330" aria-hidden="true"><path d="M92 330V214C70 190 40 158 26 138c-10-15 8-32 24-20l44 38V52c0-24 34-24 34 0v72-96c0-25 36-25 36 0v96-84c0-24 34-24 34 0v92-58c0-23 32-23 32 0v136c0 40-14 58-22 74v46z" fill="#fff" stroke="#053B3A" stroke-width="9" stroke-linejoin="round"/><path d="M128 124v26M164 124v26M198 132v20" stroke="#053B3A" stroke-width="7" stroke-linecap="round"/><path d="M84 288h132v52H84z" fill="#0B6B66" stroke="#053B3A" stroke-width="9" stroke-linejoin="round"/></svg>
-    </button>
+    <p>Any time, any reason. Everything comes out of your mouth and nobody asks why.</p>
   </div>
 </section>
 
@@ -143,73 +456,55 @@ h2{font-size:clamp(2.7rem,12vw,5rem)}
   <div class="in">
     <h2>Asked at the front desk</h2>
     <div class="list">
-      <details><summary>Will it be expensive?</summary><p>You get the price in writing before anything starts. If it can wait, Dr. Morgan will say so.</p></details>
-      <details><summary>Do you take my insurance?</summary><p>Read us the name on your card when you call. We’ll check it while you’re on the phone.</p></details>
-      <details><summary>Something hurts right now.</summary><p>Call, don’t email. We keep time open every day for pain and broken teeth.</p></details>
-      <details><summary>Can I bring my kid along?</summary><p>Yes. There’s a corner with books and a fish named Floss.</p></details>
+      <details>
+        <summary>Will it be expensive?</summary>
+        <p>You get the price in writing before anything starts. If it can wait, Dr. Morgan will say so.</p>
+      </details>
+      <details>
+        <summary>Do you take my insurance?</summary>
+        <p>Read us the name on your card when you call. We’ll check it while you’re on the phone.</p>
+      </details>
+      <details>
+        <summary>Something hurts right now.</summary>
+        <p>Call, don’t email. We keep time open every day for pain and broken teeth.</p>
+      </details>
+      <details>
+        <summary>Can I bring my kid along?</summary>
+        <p>Yes. There’s a corner with books and a fish named Floss.</p>
+      </details>
     </div>
   </div>
 </section>
 
 <section class="end" id="book">
   <div class="in">
-    <div><h2>Ready when you are.</h2><a class="tel" href="tel:+15555550177">555 555 0177</a><p>Suite 140, with free parking right out front.</p></div>
     <div>
-      <span id="visit"></span>
+      <h2>Ready when you are.</h2>
+      <a class="tel wide" href="tel:+15555550177">555 555 0177</a>
+      <p>Suite 140, with free parking right out front.</p>
+    </div>
+    <div id="visit">
       <ul class="week" id="week">
-        <li data-d="1"><span>Monday</span><span>7 am to 4 pm</span></li>
-        <li data-d="2"><span>Tuesday</span><span>7 am to 4 pm</span></li>
-        <li data-d="3"><span>Wednesday</span><span>10 am to 7 pm</span></li>
-        <li data-d="4"><span>Thursday</span><span>7 am to 4 pm</span></li>
-        <li data-d="5"><span>Friday</span><span>7 am to 1 pm</span></li>
-        <li data-d="6"><span>Saturday</span><span>Closed</span></li>
-        <li data-d="0"><span>Sunday</span><span>Closed</span></li>
+      <li data-d="1"><span>Monday</span><span>7 am to 4 pm</span></li>
+      <li data-d="2"><span>Tuesday</span><span>7 am to 4 pm</span></li>
+      <li data-d="3"><span>Wednesday</span><span>10 am to 7 pm</span></li>
+      <li data-d="4"><span>Thursday</span><span>7 am to 4 pm</span></li>
+      <li data-d="5"><span>Friday</span><span>7 am to 1 pm</span></li>
+      <li data-d="6"><span>Saturday</span><span>Closed</span></li>
+      <li data-d="0"><span>Sunday</span><span>Closed</span></li>
       </ul>
-      <p><a href="lumina-door.html?view=paths">Open the Digital Door</a></p>
+      <a class="link" href="lumina-door.html?view=paths">Open the Digital Door</a>
     </div>
   </div>
 </section>
-
 <script>
 (() => {
-  const el = (id) => document.getElementById(id);
-  const moods = [
-    [22, 'Haven’t been in years.', 'Then we start small. The first visit is a chat, X-rays and a look around. No drilling that day.', '#FFD9DE'],
-    [48, 'I get really nervous.', 'Ask for the first slot so you’re not sitting there waiting. Bring headphones. You can stop him any time.', '#FFE7DA'],
-    [76, 'It’s fine, I guess.', 'Good news: a checkup is 50 minutes. We’ll text you when it’s time to head over.', '#DDF4EE'],
-    [101, 'I kind of love it.', 'You’re our favorite kind of strange. We open at 7, and yes, you can pick your toothbrush color.', '#BDF0E2']
-  ];
-  const draw = () => {
-    const v = +el('how').value;
-    const k = (v - 50) / 50;            /* -1 frown to 1 grin */
-    const open = 16 + Math.max(0, k) * 74;
-    const y = 92 - k * 34;
-    const c = y + k * 118;
-    el('lip').setAttribute('d', `M34 ${y}Q200 ${c - open * 0.5} 366 ${y}Q200 ${c + open * 1.5} 34 ${y}z`);
-    const show = Math.max(0, k);
-    el('teeth').setAttribute('d', show > 0.12 ? `M62 ${y + 9 * show}Q200 ${c - open * 0.5 + 9} 338 ${y + 9 * show}Q200 ${c + open * 0.62} 62 ${y + 9 * show}z` : '');
-    el('gap').setAttribute('d', show > 0.3 ? [130, 165, 200, 235, 270].map((x) => {
-      const t = (x - 34) / 332;
-      const top = (1 - t) ** 2 * y + 2 * t * (1 - t) * (c - open * 0.5) + t * t * y;
-      return `M${x} ${top + 5}V${top + open * 0.5 * 4 * t * (1 - t)}`;
-    }).join('') : '');
-    const m = moods.find((x) => v < x[0]);
-    if (el('mood').textContent !== m[1]) {
-      el('mood').textContent = m[1];
-      el('reply').textContent = m[2];
-      el('feel').style.setProperty('--bg', m[3]);
-      el('under').setAttribute('fill', m[3]);
-    }
-  };
-  el('how').addEventListener('input', draw);
-  draw();
-
-  el('hand').addEventListener('click', () => {
-    const up = el('hand').getAttribute('aria-pressed') !== 'true';
-    el('hand').setAttribute('aria-pressed', String(up));
-    el('said').textContent = up ? 'Stopped. Take your time.' : '';
-  });
-
+  const all = [...document.querySelectorAll('.moods button')];
+  const reply = document.getElementById('reply');
+  all.forEach((b) => b.addEventListener('click', () => {
+    all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    reply.textContent = b.dataset.p;
+  }));
   const now = document.querySelector(`#week [data-d="${new Date().getDay()}"]`);
   if (now) now.className = 'today';
 })();

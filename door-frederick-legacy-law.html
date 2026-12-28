@@ -1,128 +1,540 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Frederick Legacy Law · Digital Door</title><style>
-:root{--ink:#2c241b;--brown:#4a3928;--brass:#b58b47;--cream:#f7f2e9;--paper:#fffdf9;--line:#dacbb7;--muted:#74695d;--serif:Georgia,'Times New Roman',serif;--sans:Inter,Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans)}a{text-decoration:none;color:inherit}button{font:inherit}
-.entry{position:fixed;inset:0;z-index:50;background:#090806;perspective:1500px;overflow:hidden;transition:opacity .55s,visibility .55s}.entry.done{opacity:0;visibility:hidden;pointer-events:none}.door{position:absolute;inset:0;cursor:pointer}.leaf{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 14vw),linear-gradient(145deg,#251b12,#0d0906);border:1px solid rgba(181,139,71,.26);transition:transform 1.45s cubic-bezier(.65,0,.35,1);backface-visibility:hidden}.leaf:after{content:'';position:absolute;inset:6vh 5vw;border:1px solid rgba(181,139,71,.22)}.left{left:0;transform-origin:left}.right{right:0;transform-origin:right}.entry.open .left{transform:rotateY(-102deg)}.entry.open .right{transform:rotateY(102deg)}.seal{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--brass);background:#140f0a;color:#d9bd85;font:700 2.35rem var(--serif);transition:.6s}.entry.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}.cue{position:absolute;z-index:5;left:50%;bottom:max(42px,env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;color:#d9bd85;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
-.site{min-height:100svh;background:linear-gradient(180deg,var(--paper),var(--cream))}.hero{padding:72px 24px 42px;max-width:700px;margin:auto;text-align:center}.eyebrow{color:#987334;font-size:.63rem;letter-spacing:.19em;text-transform:uppercase;font-weight:800}.hero h1{font:400 clamp(3rem,12vw,5.2rem)/.92 var(--serif);letter-spacing:-.045em;margin:16px 0}.hero p{color:var(--muted);line-height:1.65;max-width:500px;margin:0 auto}.quick{margin:24px auto 0;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.quick a{font-size:.67rem;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid #9c7a42;padding-bottom:4px}
-.paths{max-width:700px;margin:auto;padding:0 22px 74px}.path{width:100%;text-align:left;padding:22px 20px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.82);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;font:600 1.08rem var(--serif);box-shadow:0 10px 30px rgba(64,47,28,.035)}.path span{color:#987334}.utility{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:center;gap:18px;flex-wrap:wrap}.utility a,.utility button{border:0;background:none;color:#5c4b38;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;border-bottom:1px solid #b99866;padding:0 0 4px;cursor:pointer}
-.panel{position:fixed;inset:0;z-index:30;background:rgba(49,39,29,.28);display:none;align-items:end;justify-content:center;padding:14px;backdrop-filter:blur(8px)}.panel.open{display:flex}.sheet{width:min(660px,100%);background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 8px 8px;padding:28px;color:var(--ink);box-shadow:0 -20px 70px rgba(54,42,28,.18)}.close{float:right;border:0;background:none;color:var(--brown);font-size:1.8rem;cursor:pointer}.sheet h2{font:400 2.15rem/1 var(--serif);margin:25px 0 12px}.sheet p{color:var(--muted);line-height:1.65}.sheet .btn{display:inline-flex;margin:8px 6px 0 0;padding:12px 14px;background:#b58b47;color:#fff;border-radius:7px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em}.contact-now{background:#3d3023!important}
-.owner{position:fixed;inset:0;z-index:60;background:rgba(20,16,12,.88);display:none;place-items:center;padding:18px}.owner.open{display:grid}.owner iframe{width:min(430px,94vw);height:min(820px,92svh);border:0;border-radius:22px;background:#f7f2e9}.owner button{position:absolute;right:20px;top:18px;color:white;background:none;border:0;font-size:2rem}
-.attorney-intro{max-width:700px;margin:auto;padding:24px 24px 0}.attorney-photo{position:relative;background:#251b12;overflow:hidden;border-radius:4px}.attorney-photo img{display:block;width:100%;height:420px;object-fit:cover;object-position:center top}.attorney-photo:after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#161009c9)}.attorney-photo span{position:absolute;z-index:1;bottom:26px;left:26px;font:400 2.7rem/.98 var(--serif);color:#f5ead6}.attorney-id{padding:28px 0;border-bottom:1px solid var(--line)}.attorney-id h2{font:400 2rem var(--serif);margin:12px 0 6px}.attorney-id p{color:var(--muted);margin:0}.attorney-id .quick{justify-content:flex-start}.hero{padding:34px 24px 22px;text-align:left}.hero h1{font-size:clamp(2rem,8vw,3rem);line-height:1.05}.hero p{margin:0}.hero .quick{justify-content:flex-start}
-/* Business card is the first screen after the opening door, not a portrait panel */
-.attorney-card{position:relative;isolation:isolate;min-height:100svh;min-height:100dvh;background:#211a14 url('frederick-attorney-hero.png') center 20%/cover no-repeat;color:#f8f0e3;display:flex;align-items:stretch;justify-content:center;overflow:hidden}
-.attorney-card:before{content:"";pointer-events:none;position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(13,10,8,.18) 0%,rgba(13,10,8,.05) 27%,rgba(13,10,8,.30) 45%,rgba(13,10,8,.89) 76%,rgba(13,10,8,.97) 100%)}
-.attorney-card-content{position:relative;z-index:1;width:min(100%,680px);min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:70px clamp(20px,5vw,34px) calc(27px + env(safe-area-inset-bottom));text-align:center}
-.attorney-card-ident{margin-bottom:25px}
-.attorney-card-brand{display:block;font:.69rem/1.4 var(--sans);letter-spacing:.23em;text-transform:uppercase;color:#e7cfaa}
-.attorney-card-ident h1{font:400 clamp(2.65rem,9.6vw,4.15rem)/1.03 var(--serif);margin:11px 0 6px;letter-spacing:-.028em}
-.attorney-card-ident p{font:.81rem/1.45 var(--sans);margin:0;color:#f0e8db}
-.attorney-card-line{display:block;color:#dcc9ae;font:.7rem/1.5 var(--sans);letter-spacing:.07em;margin-top:12px}
-.attorney-card-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.attorney-card-actions a{min-height:48px;display:grid;place-items:center;border:1px solid rgba(237,218,182,.53);border-radius:24px;background:rgba(12,10,8,.43);color:#f7efe3;text-decoration:none;font:700 .7rem/1.3 var(--sans);letter-spacing:.06em}
-.attorney-card-site{display:block;margin-top:10px;padding:13px 8px;border:1px solid rgba(237,218,182,.53);border-radius:24px;background:rgba(12,10,8,.51);color:#fff5e8;font:700 .75rem/1.3 var(--sans)}
-.attorney-card-scroll{display:inline-block;margin:21px auto 0;color:#e4d1b2;font:.67rem/1.4 var(--sans);letter-spacing:.11em;text-transform:uppercase}
-.attorney-card-scroll span{margin-left:5px}
-.attorney-card a:focus-visible{outline:2px solid #d5ac6c;outline-offset:3px}
-.hero#services{scroll-margin-top:10px}
-@media(min-width:760px){.attorney-card{background-position:center 24%}.attorney-card-content{max-width:620px}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frederick Legacy Law | Digital Door</title>
+<meta name="theme-color" content="#1C100A">
+<style>
+@font-face{
+  font-family:"Bodoni Moda";
+  src:url("bodoni-moda-latin.woff2") format("woff2");
+  font-weight:400 900;
+  font-display:swap;
+  
+}
+@font-face{
+  font-family:"Bodoni Moda";
+  src:url("bodoni-moda-latin-italic.woff2") format("woff2");
+  font-weight:400 900;
+  font-style:italic;
+  font-display:swap;
+  
+}
+@font-face{
+  font-family:"Jost";
+  src:url("jost-latin.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+  
+}
+:root{
+  --night:#1C100A;
+  --ink:#24150C;
+  --brown:#4A2E1D;
+  --cream:#F6EFE5;
+  --soft:#E6D8C7;
+  --rule:#CDB9A3;
+  --mid:#5F4534;
+  
+}
+*{
+  box-sizing:border-box;
+  margin:0;
+  
+}
+html{
+  scroll-behavior:smooth;
+  
+}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font:400 18px/1.5 Jost,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  
+}
+img{
+  display:block;
+  max-width:100%;
+  
+}
+a{
+  color:inherit;
+  
+}
+button{
+  font:inherit;
+  color:inherit;
+  border:0;
+  background:none;
+  cursor:pointer;
+  
+}
+h1,h2,h3,.num{
+  font-family:"Bodoni Moda",Georgia,serif;
+  font-weight:500;
+  letter-spacing:-.02em;
+  text-wrap:balance;
+  
+}
+h2{
+  font-size:clamp(34px,5vw,54px);
+  line-height:1.1;
+  
+}
+:focus-visible{
+  outline:2px solid #B08158;
+  outline-offset:4px;
+  
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:56px;
+  padding:0 24px;
+  background:var(--brown);
+  color:var(--cream);
+  font-weight:500;
+  text-decoration:none;
+  
+}
+.btn.light{
+  background:var(--cream);
+  color:var(--ink);
+  
+}
+.link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  text-decoration-thickness:1px;
+  text-underline-offset:7px;
+  
+}
+.entry{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:block;
+  width:100%;
+  padding:0;
+  overflow:hidden;
+  perspective:1700px;
+  
+}
+.entry.done{
+  visibility:hidden;
+  pointer-events:none;
+  
+}
+.leaf{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50%;
+  
+}
+.leaf.left{
+  left:0;
+  
+}
+.leaf.right{
+  right:0;
+  
+}
+.sign{
+  position:absolute;
+  z-index:3;
+  left:0;
+  right:0;
+  text-align:center;
+  transition:opacity .35s;
+  
+}
+.entry.open .sign{
+  opacity:0;
+  
+}
+.paths{
+  list-style:none;
+  padding:0;
+  margin-top:28px;
+  
+}
+.panel{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  display:none;
+  overflow:auto;
+  padding:14px 24px 104px;
+  
+}
+.panel.open{
+  display:block;
+  
+}
+.sheet{
+  width:min(640px,100%);
+  margin:auto;
+  
+}
+.close{
+  min-height:48px;
+  padding:0;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:7px;
+  
+}
+.foot{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 24px;
+  margin-top:28px;
+  
+}
+.leaf{
+  background:linear-gradient(100deg,#3A2214,#4A2E1D 45%,#321C10);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);
+  transition:transform 1.45s cubic-bezier(.6,0,.25,1);
+  backface-visibility:hidden;
+  
+}
+.leaf.left{
+  transform-origin:left;
+  
+}
+.leaf.right{
+  transform-origin:right;
+  background:linear-gradient(80deg,#321C10,#4A2E1D 55%,#3A2214);
+  
+}
+.leaf i{
+  position:absolute;
+  left:13%;
+  right:13%;
+  background:linear-gradient(160deg,rgba(0,0,0,.2),rgba(255,220,180,.05));
+  box-shadow:inset 3px 3px 8px rgba(0,0,0,.55),inset -2px -2px 3px rgba(255,215,170,.13),0 0 0 1px rgba(20,8,2,.5),2px 2px 1px rgba(255,215,170,.1);
+  
+}
+.leaf i:nth-child(1){
+  top:6%;
+  height:40%;
+  
+}
+.leaf i:nth-child(2){
+  top:51%;
+  height:14%;
+  
+}
+.leaf i:nth-child(3){
+  top:70%;
+  height:24%;
+  
+}
+.leaf b{
+  position:absolute;
+  top:46%;
+  width:7px;
+  height:128px;
+  border-radius:4px;
+  background:linear-gradient(90deg,#8D6B45,#F0D9B5 45%,#7B5A37);
+  box-shadow:3px 5px 9px rgba(0,0,0,.6);
+  
+}
+.leaf.left b{
+  right:11px;
+  
+}
+.leaf.right b{
+  left:11px;
+  
+}
+.entry.open .left{
+  transform:rotateY(-102deg);
+  
+}
+.entry.open .right{
+  transform:rotateY(102deg);
+  
+}
+.sign{
+  top:18%;
+  color:var(--cream);
+  
+}
+.sign strong{
+  display:block;
+  font:500 clamp(38px,10.6vw,60px)/1.04 "Bodoni Moda",serif;
+  letter-spacing:-.025em;
+  text-shadow:0 2px 14px rgba(20,8,2,.8);
+  
+}
+.sign.cue{
+  top:auto;
+  bottom:max(92px,11vh);
+  font-size:18px;
+  
+}
+.sign.cue span{
+  display:inline-block;
+  padding:14px 34px;
+  background:var(--cream);
+  color:var(--ink);
+  font-weight:500;
+  
+}
+.card{
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  min-height:100svh;
+  overflow:hidden;
+  background:var(--night);
+  color:var(--cream);
+  
+}
+.card img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:84%;
+  object-fit:cover;
+  object-position:46% 0;
+  filter:sepia(.22) saturate(.86) brightness(.93);
+  
+}
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(28,16,10,.5) 0,rgba(28,16,10,0) 18%,rgba(28,16,10,0) 38%,rgba(28,16,10,.84) 62%,#1C100A 82%);
+  
+}
+.card .text{
+  position:relative;
+  z-index:1;
+  width:min(620px,100%);
+  padding:0 24px 82px;
+  
+}
+.card h1{
+  font-size:clamp(46px,12vw,74px);
+  font-weight:600;
+  line-height:1;
+  letter-spacing:-.035em;
+  
+}
+.card p{
+  margin-top:12px;
+  color:var(--soft);
+  
+}
+.acts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:22px;
+  
+}
+.acts a{
+  display:grid;
+  place-items:center;
+  min-height:54px;
+  background:var(--cream);
+  color:var(--ink);
+  font-weight:500;
+  text-decoration:none;
+  
+}
+.card .foot{
+  margin-top:10px;
+  justify-content:space-between;
+  
+}
+.choose{
+  padding:62px 24px 100px;
+  
+}
+.choose .in{
+  width:min(640px,100%);
+  margin:auto;
+  
+}
+.choose .say{
+  margin-top:12px;
+  color:var(--mid);
+  
+}
+.paths{
+  border-bottom:1px solid var(--rule);
+  
+}
+.paths button{
+  width:100%;
+  padding:21px 0;
+  border-top:1px solid var(--rule);
+  text-align:left;
+  font:500 25px/1.15 "Bodoni Moda",serif;
+  
+}
+.panel{
+  background:var(--brown);
+  color:var(--cream);
+  
+}
+.panel h2{
+  margin-top:16vh;
+  font-size:clamp(38px,9.6vw,60px);
+  
+}
+.panel p{
+  max-width:44ch;
+  margin:20px 0 28px;
+  color:var(--soft);
+  
+}
+@media(min-width:760px){
+.card img{
+  height:100%;
+  object-position:50% 12%;
+  
+}
+}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
+</style>
+</head>
+<body>
+<button class="entry" id="entry" type="button" aria-label="Enter Frederick Legacy Law">
+  <span class="leaf left" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+  <span class="leaf right" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+  <span class="sign"><strong>Frederick<br>Legacy Law</strong></span>
+  <span class="sign cue"><span>Enter</span></span>
+</button>
 
-.attorney-card-type{display:block;margin-bottom:9px;font:700 .6rem/1.5 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:#dbc49c}
-
-</style></head><body>
-<div class="entry" id="entry" tabindex="0" role="button" aria-label="Open Frederick Legacy Law Digital Door">
-  <div class="door" aria-hidden="true"><div class="leaf left"></div><div class="leaf right"></div><div class="seal">F</div></div>
-  <div class="cue">Tap to enter</div>
-</div>
-<main class="site"><section class="attorney-card" id="digitalCard" aria-label="Simone Bennett digital business card">
-  <div class="attorney-card-content">
-    <div class="attorney-card-ident">
-      <span class="attorney-card-type">Digital Business Card</span><span class="attorney-card-brand">Frederick Legacy Law</span>
-      <h1>Simone Bennett</h1>
-      <p>Founding Attorney</p>
-      <span class="attorney-card-line">Your legacy. Thoughtfully protected.</span>
+<main>
+  <section class="card" id="digitalCard" aria-label="Simone Bennett, digital business card">
+    <img src="law-simone.webp" width="1000" height="1500" alt="Simone Bennett at her desk">
+    <div class="text">
+      <h1>Simone <br>Bennett</h1>
+      <p>Founding Attorney, Frederick Legacy Law<br>Your legacy. Thoughtfully protected.</p>
+      <nav class="acts" aria-label="Contact Simone Bennett">
+        <a href="tel:+15555550190">Call</a>
+        <a href="sms:+15555550190">Text</a>
+        <a href="mailto:hello@fredericklegacy.example">Email</a>
+      </nav>
+      <div class="foot">
+        <a class="link" href="frederick-legacy-law-mobile.html">Full website</a>
+        <a class="link" href="#doorPaths">Explore the Digital Door</a>
+      </div>
     </div>
-    <nav class="attorney-card-actions" aria-label="Contact Simone Bennett">
-      <a href="tel:+15555550190">Call</a>
-      <a href="sms:+15555550190">Text</a>
-      <a href="mailto:hello@fredericklegacy.example">Email</a>
-    </nav>
-    <a class="attorney-card-site" href="frederick-legacy-law-mobile.html">View Full Website</a>
-    <a class="attorney-card-scroll" href="#services">Explore the Digital Door <span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section class="choose" id="doorPaths">
+    <div class="in">
+      <h2>What brings you here today?</h2>
+      <p class="say">Choose the closest fit. The next step should feel clear from here.</p>
+      <ul class="paths">
+      <li><button type="button" data-panel="plan">Planning ahead</button></li>
+      <li><button type="button" data-panel="estate">Handling an estate</button></li>
+      <li><button type="button" data-panel="family">Family legacy matter</button></li>
+      <li><button type="button" data-panel="unsure">Not sure where to begin</button></li>
+      <li><button type="button" data-panel="urgent">Deadline or urgent matter</button></li>
+      </ul>
+      <div class="foot" id="contact">
+        <a class="link" href="tel:+15555550190">Call</a>
+        <a class="link" href="mailto:hello@fredericklegacy.example">Email</a>
+        <a class="link" href="frederick-legacy-law-mobile.html">Full site</a>
+        <a class="link" href="key-frederick.html">Simone’s Owner Key</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="panel" id="plan" aria-label="Planning ahead">
+  <div class="sheet">
+    <button class="close" type="button">Back</button>
+    <h2>Put the plan in place before it’s needed.</h2>
+    <p>Start with the people, property, decisions, and documents that need to be protected.</p>
+    <a class="btn light" href="mailto:hello@fredericklegacy.example?subject=Estate%20Planning">Ask about planning</a>
   </div>
-</section><div id="doorPaths"></div><section class="hero" id="services"><div class="eyebrow">Frederick Legacy Law · Digital Door</div><h1>What brings you here today?</h1><p>Choose the closest fit. The next step should feel clear from here.</p><div class="quick"><a href="frederick-legacy-law-mobile.html">View full site</a><a href="#contact">Contact now</a></div></section>
-<section class="paths"><button class="path" data-panel="plan">Planning ahead <span>→</span></button><button class="path" data-panel="estate">Handling an estate <span>→</span></button><button class="path" data-panel="family">Family legacy matter <span>→</span></button><button class="path" data-panel="unsure">Not sure where to begin <span>→</span></button><button class="path" data-panel="urgent">Deadline or urgent matter <span>→</span></button><div class="utility" id="contact"><button id="ownerBtn">Simone’s Owner Key</button><a href="tel:+15555550190">Call</a><a href="mailto:hello@fredericklegacy.example">Email</a><a href="frederick-legacy-law-mobile.html">Full site</a></div></section><p style="padding:24px;text-align:center;font-size:12px"><a href="door.html#demos">← Back to The Digital Side demos</a></p></main>
-<div class="panel" id="plan"><div class="sheet"><button class="close">×</button><div class="eyebrow">Planning ahead</div><h2>Put the plan in place before it’s needed.</h2><p>Start with the people, property, decisions, and documents that need to be protected.</p><a class="btn" href="mailto:hello@fredericklegacy.example?subject=Estate%20Planning">Ask about planning</a></div></div>
-<div class="panel" id="estate"><div class="sheet"><button class="close">×</button><div class="eyebrow">Handling an estate</div><h2>Start with what happened and what exists.</h2><p>Bring the documents you have, any immediate deadlines, and the practical concerns that need attention first.</p><a class="btn" href="mailto:hello@fredericklegacy.example?subject=Estate%20Administration">Ask about an estate</a></div></div>
-<div class="panel" id="family"><div class="sheet"><button class="close">×</button><div class="eyebrow">Family legacy matter</div><h2>Protect the decision before it becomes a dispute.</h2><p>Share the concern in plain language. The first step is identifying what authority, document, or planning issue is involved.</p><a class="btn" href="mailto:hello@fredericklegacy.example?subject=Family%20Legacy%20Matter">Describe the matter</a></div></div>
-<div class="panel" id="unsure"><div class="sheet"><button class="close">×</button><div class="eyebrow">Not sure where to begin</div><h2>You don’t need the legal vocabulary first.</h2><p>Explain what changed, what you’re worried about, and what outcome you’re trying to protect.</p><a class="btn" href="mailto:hello@fredericklegacy.example?subject=Not%20sure%20where%20to%20begin">Send the short version</a></div></div>
-<div class="panel" id="urgent"><div class="sheet"><button class="close">×</button><div class="eyebrow">Urgent matter</div><h2>Deadline, hearing, or active estate issue?</h2><p>Call rather than waiting on email when timing matters.</p><a class="btn contact-now" href="tel:+15555550190">Call now</a></div></div>
-<div class="owner" id="owner"><button id="ownerClose">×</button><iframe src="key-frederick.html" title="Simone Bennett Owner Key"></iframe></div>
-<script>const entry=document.getElementById('entry');function enter(){entry.classList.add('open');setTimeout(()=>entry.classList.add('done'),1450)}if(entry){entry.onclick=enter;entry.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}};}document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.panel).classList.add('open'));document.querySelectorAll('.panel').forEach(p=>p.onclick=e=>{if(e.target===p||e.target.classList.contains('close'))p.classList.remove('open')});const owner=document.getElementById('owner');document.getElementById('ownerBtn').onclick=()=>owner.classList.add('open');document.getElementById('ownerClose').onclick=()=>owner.classList.remove('open');owner.onclick=e=>{if(e.target===owner)owner.classList.remove('open')};addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));owner.classList.remove('open')}});</script><script>
-/* TDS gallery behavior: only Digital Business Card links bypass the entrance.
-   Digital Door (?view=paths) waits for the visitor to tap Enter, plays the
-   business's native door effect, and reveals the owner card with no forced scroll. */
-(function(){
-  const mode=new URLSearchParams(location.search).get('view');
-  // Door examples have a different destination from the owner's business card.
-  // Position the customer section WHILE the closed entrance covers the screen,
-  // but only after the visitor actually chooses to enter.
-  if(mode==='paths'){
-    const doorSection=document.getElementById('doorPaths');
-    const enterControl=document.querySelector('#enter, #markTrigger, #doorEntry, #gate, #airlock, #entry button, #entry');
-    if(doorSection && enterControl){
-      let positioned=false;
-      const enterCustomerDoor=()=>{
-        if(positioned)return;
-        positioned=true;
-        doorSection.scrollIntoView({behavior:'instant',block:'start'});
-      };
-      enterControl.addEventListener('click',enterCustomerDoor,{capture:true});
-      // div[role=button] entrances dispatch keydown rather than browser-generated click.
-      if(enterControl.tagName!=='BUTTON'){
-        enterControl.addEventListener('keydown',event=>{
-          if(event.key==='Enter'||event.key===' ')enterCustomerDoor();
-        },{capture:true});
-      }
-    }
-    return;
+</section>
+<section class="panel" id="estate" aria-label="Handling an estate">
+  <div class="sheet">
+    <button class="close" type="button">Back</button>
+    <h2>Start with what happened and what exists.</h2>
+    <p>Bring the documents you have, any immediate deadlines, and the practical concerns that need attention first.</p>
+    <a class="btn light" href="mailto:hello@fredericklegacy.example?subject=Estate%20Administration">Ask about an estate</a>
+  </div>
+</section>
+<section class="panel" id="family" aria-label="Family legacy matter">
+  <div class="sheet">
+    <button class="close" type="button">Back</button>
+    <h2>Protect the decision before it becomes a dispute.</h2>
+    <p>Share the concern in plain language. The first step is identifying what authority, document, or planning issue is involved.</p>
+    <a class="btn light" href="mailto:hello@fredericklegacy.example?subject=Family%20Legacy%20Matter">Describe the matter</a>
+  </div>
+</section>
+<section class="panel" id="unsure" aria-label="Not sure where to begin">
+  <div class="sheet">
+    <button class="close" type="button">Back</button>
+    <h2>You don’t need the legal vocabulary first.</h2>
+    <p>Explain what changed, what you’re worried about, and what outcome you’re trying to protect.</p>
+    <a class="btn light" href="mailto:hello@fredericklegacy.example?subject=Not%20sure%20where%20to%20begin">Send the short version</a>
+  </div>
+</section>
+<section class="panel" id="urgent" aria-label="Urgent matter">
+  <div class="sheet">
+    <button class="close" type="button">Back</button>
+    <h2>Deadline, hearing, or active estate issue?</h2>
+    <p>Call rather than waiting on email when timing matters.</p>
+    <a class="btn light" href="tel:+15555550190">Call now</a>
+  </div>
+</section>
+<script>
+(() => {
+  const entry = document.getElementById('entry');
+  const mode = new URLSearchParams(location.search).get('view');
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (id) => document.getElementById(id).scrollIntoView({ behavior: 'instant', block: 'start' });
+  const enter = () => {
+    if (entry.classList.contains('open')) return;
+    if (mode === 'paths') show('doorPaths');
+    entry.classList.add('open');
+    setTimeout(() => entry.classList.add('done'), quiet ? 0 : 1500);
+  };
+  entry.addEventListener('click', enter);
+  if (mode === 'card') {
+    entry.classList.add('open', 'done');
+    show('digitalCard');
   }
-  if(mode!=='card')return;
-  function showCard(){
-    const overlay=document.querySelector('#door, #gate, #doorEntry, #airlock, #entry');
-    if(overlay){
-      switch(overlay.id){
-        case 'door':
-          overlay.classList.add('done');
-          document.body.classList.add('revealed');
-          break;
-        case 'gate':
-          overlay.remove();
-          break;
-        case 'doorEntry':
-          overlay.classList.add('done');
-          document.body.classList.add('door-open');
-          break;
-        case 'airlock':
-          overlay.classList.add('done');
-          document.body.classList.add('revealed');
-          break;
-        case 'entry':
-          if(document.getElementById('markTrigger')){
-            overlay.classList.add('done');
-            document.body.classList.add('entered');
-          }else if(document.querySelector('.attorney-card')){
-            overlay.classList.add('open','done');
-          }else{
-            overlay.classList.add('open');
-          }
-          break;
-      }
-    }
-    const card=document.getElementById('digitalCard') ||
-      document.getElementById('ownerCard') ||
-      document.getElementById('cardTop') ||
-      document.querySelector('.northline-card, .attorney-card, .hero-wrap, .hero, main');
-    if(card)requestAnimationFrame(()=>card.scrollIntoView({behavior:'instant',block:'start'}));
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showCard,{once:true});
-  else showCard();
+  let from = null;
+  const close = (p) => {
+    p.classList.remove('open');
+    document.body.style.overflow = '';
+    if (from) from.focus({ preventScroll: true });
+  };
+  document.querySelectorAll('[data-panel]').forEach((b) => b.addEventListener('click', () => {
+    from = b;
+    const p = document.getElementById(b.dataset.panel);
+    p.classList.add('open');
+    p.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    p.querySelector('.close').focus({ preventScroll: true });
+  }));
+  document.querySelectorAll('.panel .close').forEach((b) => b.addEventListener('click', () => close(b.closest('.panel'))));
+  addEventListener('keydown', (e) => {
+    const p = document.querySelector('.panel.open');
+    if (e.key === 'Escape' && p) close(p);
+  });
 })();
-</script><script src="navigation-state.js"></script><script src="demo-label.js?v=10" defer></script></body></html>
+</script>
+<script src="navigation-state.js"></script>
+<script src="demo-label.js?v=10" defer></script>
+</body>
+</html>
