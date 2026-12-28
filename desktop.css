@@ -23,36 +23,45 @@ body>header .logo{margin:0!important}
 .who h2{font-size:3rem}
 .pieces .arrow{width:56px;height:56px;font-size:1.2rem}
 
-/* front page: each scene is a full-width spread */
-.dream .dscene{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:4vw;align-items:center;justify-items:center;max-width:none;min-height:640px;padding:50px var(--side)}
-.dscene>.huge{grid-area:2/1;font-size:15vw}
-.dream .dscene>.script{grid-area:3/1;margin-top:-.42em;font-size:9.4vw;line-height:1.1}
-.need-scene>.lead{grid-area:4/1;max-width:24ch;font-size:clamp(1.25rem,1.6vw,1.8rem)}
-.need-scene>.phones{grid-area:1/2/7/3;width:min(100%,900px);gap:18px;padding:0}
-.need-scene .shot{border-width:6px;border-radius:34px}
-.need-scene b{font-size:1.25rem}.need-scene small{font-size:1.1rem}
-.kit-scene>.huge{grid-area:2/2;font-size:8.8vw}
-.dream .kit-scene>.script{grid-area:3/2}
-.kit-scene>.fan{grid-area:1/1/7/2;width:min(100%,520px);height:640px}
-.fan .f2{width:62%;left:12%;top:6px}
-.kit-scene .ch-br{width:74%;right:-12%;bottom:20px}
-.kit-scene>.pill{grid-area:4/2;margin-top:18px;padding:20px 48px}
-.kit-scene>.pill b{font-size:1.5rem}.kit-scene>.pill span{font-size:1.1rem}
-.kit-scene>.note{grid-area:5/2;width:min(100%,430px);margin:34px 0 0;padding:20px 24px 24px}
-.note span{font-size:1.1rem}
-.small-scene>.huge{font-size:17vw}
-.small-scene>.duo{grid-area:1/2/7/3;width:min(100%,480px)}
-.explore-scene>.huge{align-self:end;font-size:9vw}
-.explore-scene{grid-template-columns:.82fr 1.18fr!important;grid-template-rows:auto auto auto auto auto 1fr!important}
-.explore-scene>.palm-wrap{grid-area:4/1;width:100%;max-width:560px}
-.hand.open{width:112%;right:auto;left:0}
-.explore-scene>.deck{grid-area:1/2/6/3;align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%}
-.explore-scene .deck-card{height:220px;margin:0;padding-left:26px}
-.deck-card em{font-size:clamp(1.5rem,2.45vw,3.3rem);white-space:nowrap}
-.explore-scene .deck-card.cut img{width:clamp(96px,10vw,170px);height:auto}
-.explore-scene .deck-card:not(.cut) img{width:clamp(70px,6.4vw,110px);height:200px}
-.deck-card small{font-size:1.02rem}
-.explore-scene>.bye{grid-column:1/-1;grid-row:6;padding:36px 0 0}
+/* front page: need a page across the top, the kit and the free pages side by side, then explore */
+.dream{display:grid;grid-template-columns:1fr 1fr;padding-bottom:30px;background:radial-gradient(60% 22% at 50% 30%,#FFF9F0,transparent),#F5EBDD}
+.dream .f2,.dream .m2{transform:none}
+.dream .dscene{width:100%;max-width:none;margin:0;padding:34px var(--side)}
+.dscene>.huge{font-size:10vw}
+.dream .dscene>.script{margin-top:-.42em;font-size:6.4vw;line-height:1.1}
+.dream .need-scene{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:4vw;align-items:center;justify-items:center}
+.need-scene>.huge{grid-area:2/1}
+.dream .need-scene>.script{grid-area:3/1}
+.need-scene>.lead{grid-area:4/1;max-width:24ch;font-size:clamp(1.2rem,1.5vw,1.7rem)}
+.need-scene>.phones{grid-area:1/2/6/3;width:min(100%,48vh + 260px);gap:18px;padding:0 0 14px}
+.need-scene .shot{border-width:5px;border-radius:30px}
+.need-scene b{font-size:1.15rem}.need-scene small{font-size:1.05rem}
+.dream .kit-scene{display:grid;grid-template-columns:.9fr 1.1fr;grid-template-rows:auto auto 1fr auto auto 1fr;column-gap:26px;align-items:center;justify-items:center;padding-right:2vw}
+.kit-scene>.huge{grid-area:1/1/2/3;font-size:7.2vw}
+.dream .kit-scene>.script{grid-area:2/1/3/3}
+.kit-scene>.fan{grid-area:3/1/7/2;align-self:start;width:100%;height:auto;margin-top:18px}
+.fan .f2{position:static;display:block;width:min(100%,250px);margin:auto}
+.kit-scene .ch-br{width:min(96%,250px);right:-14%;bottom:-4px}
+.kit-scene>.pill{grid-area:4/2;margin:0;padding:18px min(30px,1.8vw);white-space:nowrap}
+.kit-scene>.pill b{font-size:min(1.3rem,1.7vw)}.kit-scene>.pill span{font-size:min(1rem,1.4vw)}
+.kit-scene>.note{grid-area:5/2;width:min(100%,330px);margin:22px 0 0;padding:14px 18px 18px}
+.dream .small-scene{padding-left:2vw;padding-right:0}
+.small-scene>.huge,.dream .small-scene>.script{padding-right:var(--side)}
+.small-scene>.huge.free{font-size:7.2vw}
+.small-scene>.duo{width:min(56%,520px);aspect-ratio:1/1.02;margin:18px 0 0 auto}
+.duo .m2{left:-52%;right:auto;top:0}
+.duo .hand.point{top:50.4%}
+.sticker{bottom:-10px}
+.dream .explore-scene{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto 1fr;column-gap:3vw;padding-right:0}
+.explore-scene>.huge,.dream .explore-scene>.script{padding-right:var(--side)}
+.explore-scene>.huge{grid-area:1/2;font-size:7vw}
+.dream .explore-scene>.script{grid-area:2/2}
+.explore-scene>.palm-wrap{grid-area:3/2;width:100%;margin:10px 0 0}
+.explore-scene>.deck{grid-area:1/1/4/2;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px}
+.deck-card{height:auto;min-height:150px;padding-left:28px;border-radius:32px}
+.deck-card b{max-width:calc(100% - 130px);font-size:clamp(1.25rem,1.9vw,2rem)}
+.deck-card small{font-size:1rem}
+.deck-card img{top:24px;right:24px;width:clamp(76px,7vw,120px);border-width:3px;border-radius:18px}
 
 /* shop pages */
 .land main,.library main,body>main:not(.lost):not(.wrap){max-width:none;padding-inline:var(--side)}

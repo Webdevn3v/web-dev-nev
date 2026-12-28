@@ -35,16 +35,6 @@
 .palm-wrap{position:relative;height:250px}
 .hand.open{width:66%;right:-18px;top:-22px;z-index:2}
 .ch-ch{width:56%;left:8%;top:6px;z-index:3;--r:8deg}
-.deck{display:block;text-align:left;position:relative;z-index:6}
-.deck-card{position:sticky;display:flex;align-items:center;justify-content:space-between;gap:6px;height:178px;margin-bottom:22px;padding:0 0 0 22px;border-radius:32px;overflow:hidden;box-shadow:0 -10px 26px -14px rgba(40,26,8,.55)}
-.deck-card .t{position:relative;z-index:2;flex:1}
-.deck-card em{display:block;font:400 3.1rem/1 Pin,cursive;white-space:nowrap}
-.deck-card small{display:block;margin-top:6px;font-size:.92rem;font-weight:700}
-.deck-card img{width:96px;height:192px;margin:44px 46px 0 0;object-fit:cover;object-position:top;border-radius:18px;rotate:9deg;box-shadow:0 16px 24px -10px rgba(20,8,8,.6)}
-.deck-card.cut img{width:150px;height:150px;margin:0 8px 0 0;object-fit:contain;box-shadow:none;border-radius:0;filter:drop-shadow(-6px 12px 10px rgba(40,26,8,.4))}
-.deck-card i{position:absolute;right:18px;bottom:14px;z-index:3;font-style:normal;font-size:1.3rem;width:40px;height:40px;border-radius:50%;background:#FFF9F0;color:#080808;display:grid;place-items:center}
-.c1{top:10px;background:#FFF9F0}.c2{top:24px;background:#080808}.c3{top:38px;background:#E8D5B0}.c4{top:52px;background:#C9A77E}.c5{top:66px;background:#FFF9F0}.c6{top:80px;background:#080808}
-.dream .deck-card.c2,.dream .deck-card.c6{color:#FFF9F0}
 .dream .store-disclosure{margin:26px 0 0;border:0;border-radius:30px;background:#FFF9F0;color:#080808;text-align:left;overflow:hidden}
 .dream .store-disclosure>summary{display:block;padding:18px 22px;background:none;color:#080808;border:0;cursor:pointer;text-align:center}
 .dream .store-disclosure>summary em{display:block;font:400 3rem/1 Pin,cursive}
@@ -54,8 +44,8 @@
 .bye{padding:30px 0 24px}
 .dream .bye .script{margin:0 0 4px}
 .dream .bye .buy{background:#080808;color:#FFF9F0}
-@media(min-width:860px){.deck-card{position:relative;top:0}.dream .store-disclosure>summary{display:block}}
-@media(prefers-reduced-motion:reduce){.charm{animation:none}.deck-card{position:relative;top:0}}
+@media(min-width:860px){.dream .store-disclosure>summary{display:block}}
+@media(prefers-reduced-motion:reduce){.charm{animation:none}}
 .dream em{font-style:normal;color:inherit;-webkit-text-fill-color:currentColor;-webkit-text-stroke:0}
 .dream .dscene{background:none;border:0;box-shadow:none;border-radius:0}
 .dream .store-disclosure>summary{border:0!important;box-shadow:none!important;background:none!important;margin:0}.dream .store-disclosure>summary::after{display:block;text-align:center;margin:0 auto;color:#080808}
@@ -79,7 +69,7 @@
 .hand.open{width:135%;max-width:none;right:-47%;top:0}
 .hand.point{width:72%;max-width:none;right:-17%;top:-86px}
 @media(min-width:600px){.hand{-webkit-mask:linear-gradient(135deg,#000 62%,transparent 86%);mask:linear-gradient(135deg,#000 62%,transparent 86%)}}
-.ch-br{--r:0deg}.deck-card.cut img{rotate:0deg}
+.ch-br{--r:0deg}
 
 /* The finger taps "My story" on the free page. It drifts with that phone, so it stays on it. */
 .duo{
@@ -140,21 +130,97 @@
   rotate:none;
 }
 
-/* Explore cards: a picture and a name, nothing else. */
-.deck-card em{
-  font-size:min(2.4rem,9.2vw);
+/* Explore cards match the menu: blunt names, photos of pages only. */
+.deck{
+  position:relative;
+  z-index:6;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  text-align:left;
+}
+.deck-card{
+  position:relative;
+  display:flex;
+  align-items:center;
+  height:118px;
+  padding-left:16px;
+  border-radius:26px;
+  background:#FFF9F0;
+  box-shadow:0 10px 24px rgba(90,62,24,.16);
+  overflow:hidden;
+}
+.deck-card b{
+  max-width:calc(100% - 74px);
+  font:800 clamp(1.05rem,4.7vw,1.4rem)/1.12 Gab,sans-serif;
+  letter-spacing:-.01em;
+}
+.deck-card b:only-child{
+  max-width:none;
+  padding-right:14px;
+}
+.deck-card small{
+  display:block;
+  margin-top:6px;
+  font-size:.86rem;
+  font-weight:700;
+  letter-spacing:0;
 }
 .deck-card img{
-  flex:none;
-  margin-right:34px;
+  position:absolute;
+  top:16px;
+  right:11px;
+  width:54px;
+  aspect-ratio:1/2;
+  object-fit:cover;
+  object-position:top;
+  border:2px solid #080808;
+  border-radius:12px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
 }
-.deck-card.c1 i,.deck-card.c5 i{
+.deck-card:hover img{
+  transform:translateY(-6px);
+}
+.deck-card.night{
   background:#080808;
+}
+.dream .deck-card.night{
   color:#FFF9F0;
 }
-@media(max-width:359px){
-  .deck-card.cut img{
-    width:104px;
-    height:104px;
+.deck-card.tan{
+  background:#E8D5B0;
+}
+
+/* Titles hold still, so the two words never drift apart. */
+.dream .huge[data-speed],.dream .script[data-speed]{
+  transform:none;
+}
+
+/* The arm runs off the right edge of the screen, so its cut end is never seen. */
+.palm-wrap{
+  aspect-ratio:auto;
+  margin:6px -18px 14px 12%;
+}
+.hand.open{
+  position:relative;
+  display:block;
+  inset:auto;
+  width:142%;
+  max-width:none;
+}
+@media(min-width:600px){
+  .hand.open{
+    -webkit-mask:none;
+    mask:none;
   }
+}
+
+/* Tighter on phones. */
+@media(max-width:959px){
+  .dscene{padding-top:26px;padding-bottom:20px}
+  .fan{height:390px}
+  .fan .f2{width:min(48%,188px);left:calc(50% - 104px)}
+  .note{width:88%;margin-top:18px}
+  .note span{font-size:.86rem}
+  .explore-scene{padding-top:34px;padding-bottom:26px}
 }
