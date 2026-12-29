@@ -1,3 +1,83 @@
+/* Same colors and fonts as the front page: cream for Nocturne, midnight for Stone. */
+html.tap{
+  --black:#F5EBDD;
+  --ink:#FFF9F0;
+  --line:rgba(8,8,8,.18);
+  --accent:#080808;
+  --white:#080808;
+  --light:#2b2418;
+  --muted:#5c4c36;
+  --tone:#8a6a45;
+  --page:#F5EBDD;
+  --card:#FFF9F0;
+  --heading:Gab,'Trebuchet MS',sans-serif;
+  --body:Gab,'Trebuchet MS',sans-serif;
+}
+html.tap.noir{
+  --black:#080808;
+  --ink:#14120F;
+  --line:rgba(232,213,176,.2);
+  --accent:#E8D5B0;
+  --white:#FFF9F0;
+  --light:#F5EBDD;
+  --muted:#E8D5B0;
+  --tone:#C9A77E;
+  --page:#080808;
+  --card:#0D0B09;
+}
+.tap-page,
+.tap-page>header.bar{
+  background:var(--page);
+  transition:background .45s;
+}
+.tap .logo .lite,
+.tap.noir .logo .ink{
+  display:none;
+}
+.tap.noir .logo .lite{
+  display:block;
+}
+.tap-page h1:has(.script){
+  max-width:none;
+}
+.tap-page h1 .script{
+  display:block;
+  font:400 clamp(3.6rem,15vw,6.4rem)/1.05 Pin,cursive;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+.tap-page h1 .sub{
+  max-width:none;
+  text-align:center;
+  display:block;
+  margin-top:16px;
+  color:var(--muted);
+  font:700 1.1rem/1.3 var(--heading);
+  letter-spacing:0;
+}
+.tap-page .buy:not(.ghost){
+  border-color:var(--white);
+  background:var(--white);
+  background-image:none;
+  box-shadow:none;
+  color:var(--page);
+}
+.tap-page .buy.ghost{
+  border:1px solid var(--white);
+  background:transparent;
+  color:var(--white);
+}
+.tap-page .taplist li,
+.tap-page .buybar{
+  background:var(--card);
+}
+.tap-page .tapsteps li::before{
+  background:#C9A77E;
+}
+.tap-page .faq details,
+.tap-page .faq summary{
+  background:none;
+}
 /* Tap piece pages: shop gallery. One main photo, small ones to pick, tap to enlarge. */
 .gallery{
   width:100%;
@@ -34,12 +114,12 @@
   height:44px;
   border-radius:50%;
   background:rgba(8,8,8,.78);
-  color:var(--white);
+  color:#FFF9F0;
   font:400 1.6rem/1 var(--heading);
 }
 .gal-thumbs{
   display:grid;
-  grid-template-columns:repeat(6,1fr);
+  grid-template-columns:repeat(3,1fr);
   gap:8px;
   margin-top:10px;
 }
@@ -88,7 +168,7 @@
   border:1px solid var(--tone);
   border-radius:50%;
   background:rgba(8,8,8,.78);
-  color:var(--white);
+  color:#FFF9F0;
   font:400 1.4rem/1 var(--heading);
   cursor:pointer;
 }
@@ -167,4 +247,12 @@
 }
 .piece-colors [data-finish=white] i{
   background:#FFF9F0;
+}
+.tapsteps.is-row{
+  max-width:none;
+}
+@media(min-width:860px){
+  .tapsteps.is-row{
+    grid-template-columns:repeat(3,1fr);
+  }
 }
