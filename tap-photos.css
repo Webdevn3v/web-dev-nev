@@ -140,6 +140,9 @@ html.tap.noir{
   border-radius:11px;
   background:#E8D5B0;
 }
+.gal-thumbs button:nth-child(3) img{
+  object-position:50% 78%;
+}
 .gal-zoom{
   width:100%;
   max-width:none;
