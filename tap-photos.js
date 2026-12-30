@@ -1,4 +1,4 @@
-/* Tap piece pages: product color changes the photos, the piece and the page colors. */
+/* Tap piece pages: product color changes the picture and the page colors. */
 (() => {
   'use strict';
   const NAMES = { black: 'Nocturne Black', white: 'Stone White' };
@@ -7,49 +7,22 @@
   const photos = [...document.querySelectorAll('img[data-black][data-white]')];
   const links = [...document.querySelectorAll('.taplist a[href^="tap-"]')];
   const note = document.getElementById('photos-note');
-  const row = document.querySelector('.gal-thumbs');
-  const thumbs = row ? [...row.querySelectorAll('button')] : [];
-  const zoom = document.querySelector('.gal-zoom');
-  let color = 'black';
-  let shown = [];
-  let at = 0;
-  function pick(i) {
-    at = (i + shown.length) % shown.length;
-    const big = zoom.querySelector('img');
-    big.src = shown[at].querySelector('img').dataset[color];
-    big.alt = NAMES[color] + ' ' + row.dataset.name + '. ' + shown[at].getAttribute('aria-label');
-  }
-  if (row && zoom) {
-    thumbs.forEach(b => b.addEventListener('click', () => {
-      pick(shown.indexOf(b));
-      zoom.showModal();
-    }));
-    zoom.querySelector('.z-prev').addEventListener('click', () => pick(at - 1));
-    zoom.querySelector('.z-next').addEventListener('click', () => pick(at + 1));
-    zoom.addEventListener('click', e => {
-      if (!e.target.closest('.z-prev, .z-next')) zoom.close();
-    });
-    zoom.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') pick(at - 1);
-      if (e.key === 'ArrowRight') pick(at + 1);
-    });
-    let startX = 0;
-    zoom.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
-    zoom.addEventListener('touchend', e => {
-      const moved = e.changedTouches[0].clientX - startX;
-      if (Math.abs(moved) > 45) pick(at + (moved < 0 ? 1 : -1));
-    }, { passive: true });
-  }
-  function show(next) {
-    color = next;
+  function show(color) {
     root.classList.toggle('noir', color === 'white');
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.finish === color)));
-    photos.forEach(img => { img.src = img.dataset[color]; });
+    photos.forEach(img => {
+      img.src = img.dataset[color];
+      if (img.dataset.name) img.alt = NAMES[color] + ' ' + img.dataset.name;
+    });
     links.forEach(a => { a.href = a.getAttribute('href').split('?')[0] + (color === 'white' ? '?color=white' : ''); });
     if (note) note.textContent = note.dataset[color];
-    shown = thumbs.filter(b => b.querySelector('img').dataset[color]);
-    thumbs.forEach(b => { b.hidden = !shown.includes(b); });
-    if (row) row.hidden = !shown.length;
+    /* the front page and the back button both come back to this piece in this color */
+    const here = location.pathname.split('/').pop();
+    try { sessionStorage.setItem('tdsPiece', JSON.stringify({ see: here, finish: color })); } catch { /* private window */ }
+    const url = new URL(location.href);
+    if (color === 'white') url.searchParams.set('color', 'white');
+    else url.searchParams.delete('color');
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
   }
   buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.finish)));
   show(new URLSearchParams(location.search).get('color') === 'white' ? 'white' : 'black');

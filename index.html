@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="home.css?v=7">
 <link rel="stylesheet" href="dream.css?v=15">
 <link rel="stylesheet" href="desktop.css?v=6" media="(min-width:960px)">
+<link rel="stylesheet" href="hero-tap.css?v=1">
 <link rel="stylesheet" href="menu.css?v=5">
 </head>
 <body>
@@ -42,9 +43,36 @@
 </header>
 
 <main>
-<section class="pieces" id="shop" aria-labelledby="shop-title">
+<section class="pieces hero" aria-labelledby="shop-title">
   <h1 id="shop-title"><span class="huge"><span>your</span> <span>link,</span></span> <span class="script">but make it jewelry.</span><span class="sr-only"> Tap pieces.</span></h1>
   <p class="does">Hold it to a phone. Your page opens.</p>
+  <div class="ht-wrap">
+  <div class="herotap" role="img" aria-label="A bracelet taps a phone and a digital business card opens. A keychain, a bag charm and a set tap next. No app needed, free card included, arrives ready, 365-day tap guarantee.">
+    <span class="ht-ring"></span>
+    <div class="ht-phone">
+      <div class="ht-screen is-first"><img src="shop/rivermore-card.webp" alt="" width="420" height="840"></div>
+      <div class="ht-screen ht-say ht-hook"><b>Business cards are evolving.</b><i>Yours<br>should too.</i></div>
+      <div class="ht-screen "><img src="shop/rivermore-card.webp" alt="" width="420" height="840"></div>
+      <div class="ht-screen ht-say"><b>No app needed.</b>They tap. Your page opens.</div>
+      <div class="ht-screen ht-say"><b>Free card included.</b>We host it. No monthly fee.</div>
+      <div class="ht-screen ht-say"><b>Arrives ready.</b>Set to your card or your link.</div>
+      <div class="ht-screen ht-say"><b>365-day tap guarantee.</b>Plus free worldwide shipping.</div>
+      <div class="ht-screen is-last"><img src="shop/rivermore-card.webp" alt="" width="420" height="840"></div>
+    </div>
+    <div class="ht-piece is-first" data-piece="0" style="--cx:0.425;--cy:0.74;--w:236px;--y:205px"><img src="tap/bracelet-black.webp" alt="" width="560" height="560"></div>
+    <div class="ht-piece" data-piece="1" style="--cx:0.503;--cy:0.76;--w:212px;--y:202px"><img src="tap/wdrop.webp" alt="" width="560" height="560"></div>
+    <div class="ht-piece" data-piece="2" style="--cx:0.5;--cy:0.78;--w:206px;--y:202px"><img src="tap/charm-black.webp" alt="" width="560" height="560"></div>
+    <div class="ht-piece is-left" data-piece="3" style="--cx:0.503;--cy:0.7;--w:195px;--y:202px"><img src="tap/wkey.webp" alt="" width="560" height="560"></div>
+    <div class="ht-piece is-right" data-piece="3" style="--cx:0.425;--cy:0.74;--w:228px;--y:205px"><img src="tap/bracelet-white.webp" alt="" width="560" height="560"></div>
+    <div class="ht-piece" data-piece="4" style="--cx:0.503;--cy:0.76;--w:212px;--y:202px"><img src="tap/key.webp" alt="" width="560" height="560"></div>
+  </div>
+  <button type="button" class="ht-again" hidden>Play again</button>
+  </div>
+  <div class="act"><a class="buy" href="#shop">Shop tap pieces</a></div>
+  <p class="ship">Free worldwide shipping. 365-day tap guarantee.</p>
+</section>
+
+<section class="pieces picker" id="shop" aria-label="Shop tap pieces">
   <div class="stagebox">
   <div class="track" id="track" tabindex="0" aria-roledescription="carousel" aria-label="Tap pieces, swipe for more">
       <article class="slide" data-name="Tap Bracelet" data-price="$65" data-see="tap-bracelet.html" data-buy="https://buy.stripe.com/7sYfZhcSM8Cg0tm1iH6oo0y" aria-label="Tap Bracelet">
@@ -60,7 +88,7 @@
         <a href="tap-bracelet-keychain-set.html"><img src="tap/duo-black.webp" data-black="tap/duo-black.webp" data-white="tap/wduo-g.webp" alt="Nocturne Black Tap Duo" width="800" height="800" draggable="false"></a>
       </article>
   </div>
-  <a class="freecard" href="card/example.html"><img src="shop/rivermore-card.webp" alt="A free digital business card open on a phone" width="420" height="840"><span>Try the free card<small>hosting included</small></span></a>
+  <a class="freecard" href="card/example.html"><img src="shop/rivermore-card.webp" alt="A free digital business card open on a phone" width="420" height="840"><span>Free card included<small>hosting too</small></span></a>
   </div>
   <div class="nav-row">
     <button type="button" class="arrow" id="prev" aria-label="Previous piece">←</button>
@@ -72,7 +100,6 @@
     <button type="button" data-finish="white" aria-pressed="false"><i></i>Stone</button>
   </div>
   <div class="act"><a class="buy ghost" id="pSee" href="tap-bracelet.html">Details</a><a class="buy" id="pBuy" href="https://buy.stripe.com/7sYfZhcSM8Cg0tm1iH6oo0y">Buy now</a></div>
-  <p class="ship">Free worldwide shipping. 365-day tap guarantee.</p>
 </section>
 
 <div class="dream">
@@ -162,7 +189,8 @@
 </footer>
 
 <script src="referral.js?v=2"></script>
-<script src="home.js?v=7"></script>
+<script src="home.js?v=8"></script>
+<script src="hero-tap.js?v=1"></script>
 <script src="dream.js?v=1"></script>
 <script src="navigation-state.js"></script>
 <script src="depth.js?v=1"></script>

@@ -7,6 +7,9 @@ const slides = [...track.children];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let at = 0;
 let finishNow = 'black';
+/* Coming back from a piece lands on that same piece and color. */
+const KEEP = 'tdsPiece';
+const keep = () => { try { sessionStorage.setItem(KEEP, JSON.stringify({ see: slides[at].dataset.see, finish: finishNow })); } catch { /* private window */ } };
 const seeLink = d => d.see + (finishNow === 'white' ? '?color=white' : '');
 function mark(i) {
   at = i;
@@ -16,6 +19,7 @@ function mark(i) {
   $('pSee').href = seeLink(d);
   $('pBuy').href = d.buy;
   $('pBuy').setAttribute('aria-label', 'Buy ' + d.name + ', ' + d.price);
+  keep();
 }
 const go = i => {
   const n = (i + slides.length) % slides.length;
@@ -34,8 +38,7 @@ track.addEventListener('keydown', e => {
 });
 addEventListener('resize', () => track.scrollTo({ left: at * track.clientWidth, behavior: 'auto' }));
 const colors = [...document.querySelectorAll('.colors [data-finish]')];
-colors.forEach(button => button.addEventListener('click', () => {
-  const finish = button.dataset.finish;
+function paint(finish) {
   finishNow = finish;
   slides.forEach(slide => {
     const img = slide.querySelector('img');
@@ -44,9 +47,23 @@ colors.forEach(button => button.addEventListener('click', () => {
     slide.querySelector('a').href = seeLink(slide.dataset);
   });
   $('pSee').href = seeLink(slides[at].dataset);
-  colors.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  colors.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.finish === finish)));
   document.documentElement.classList.toggle('noir', finish === 'white');
-}));
+  keep();
+}
+colors.forEach(button => button.addEventListener('click', () => paint(button.dataset.finish)));
+function restore() {
+  let was = null;
+  try { was = JSON.parse(sessionStorage.getItem(KEEP)); } catch { /* nothing saved */ }
+  if (!was) return;
+  const n = slides.findIndex(s => s.dataset.see === was.see);
+  if (n < 0) return;
+  if (was.finish !== finishNow) paint(was.finish === 'white' ? 'white' : 'black');
+  track.scrollTo({ left: n * track.clientWidth, behavior: 'instant' });
+  mark(n);
+}
+restore();
+addEventListener('pageshow', e => { if (e.persisted) restore(); });
 
 const FORM_ENDPOINT = 'https://formspree.io/f/mjyvrdnj';
 /* ---------- forms (Formspree, same endpoint as the inquiry form) ---------- */
