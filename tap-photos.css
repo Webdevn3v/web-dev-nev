@@ -78,70 +78,47 @@ html.tap.noir{
 .tap-page .faq summary{
   background:none;
 }
-/* Tap piece pages: shop gallery. One main photo, small ones to pick, tap to enlarge. */
-.gallery{
+/* Tap piece pages: the piece taps a phone, small photos below open big. */
+.piece-show{
   width:100%;
-  max-width:440px;
-  margin:14px auto 0;
+  max-width:460px;
+  margin:0 auto;
 }
-.gallery button{
-  padding:0;
-  border:0;
-  background:none;
-  cursor:pointer;
-}
-.gal-main{
-  position:relative;
-  display:block;
-  width:100%;
-}
-.gal-main img{
-  display:block;
-  width:100%;
-  height:auto;
-  aspect-ratio:3/4;
-  object-fit:cover;
-  border-radius:28px;
-  background:#E8D5B0;
-}
-.gal-main span{
-  position:absolute;
-  right:14px;
-  bottom:14px;
-  display:grid;
-  place-items:center;
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  background:rgba(8,8,8,.78);
-  color:#FFF9F0;
-  font:400 1.6rem/1 var(--heading);
+.piece-show .tapstage{
+  max-width:none;
+  zoom:.8;
 }
 .gal-thumbs{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-top:10px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:12px;
 }
 .gal-thumbs button{
-  border:2px solid transparent;
+  flex:none;
+  width:84px;
+  padding:0;
+  border:1px solid var(--line);
   border-radius:14px;
   overflow:hidden;
+  background:none;
+  cursor:zoom-in;
+  transition:transform .25s;
 }
-.gal-thumbs button[aria-pressed=true]{
-  border-color:var(--accent);
+.gal-thumbs button[hidden]{
+  display:none;
+}
+.gal-thumbs button:hover,
+.gal-thumbs button:focus-visible{
+  transform:translateY(-3px);
 }
 .gal-thumbs img{
   display:block;
   width:100%;
   height:auto;
-  aspect-ratio:1;
+  aspect-ratio:3/4;
   object-fit:cover;
-  border-radius:11px;
   background:#E8D5B0;
-}
-.gal-thumbs button:nth-child(3) img{
-  object-position:50% 78%;
 }
 .gal-zoom{
   width:100%;
@@ -203,19 +180,6 @@ html.tap.noir{
   border-radius:999px;
   font-size:.92rem;
 }
-.land .howrow .tapsteps{
-  width:100%;
-  max-width:460px;
-  grid-template-columns:1fr;
-}
-@media(min-width:860px){
-  .howrow{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    align-items:center;
-    gap:40px;
-  }
-}
 /* Color picker, same look as the front page. */
 .piece-colors{
   display:flex;
@@ -257,5 +221,90 @@ html.tap.noir{
 @media(min-width:860px){
   .tapsteps.is-row{
     grid-template-columns:repeat(3,1fr);
+  }
+}
+/* The phone shows a lock screen until it is tapped. */
+.tapphone::before{
+  content:"9:41";
+  position:absolute;
+  inset:5px;
+  padding-top:44px;
+  border-radius:27px;
+  background:linear-gradient(160deg,#4a3826,#14120F 70%);
+  color:#F5EBDD;
+  font:700 2.6rem/1 var(--heading);
+  text-align:center;
+}
+.tapphone img{
+  position:relative;
+}
+/* Start with the piece already on its way in. */
+.tapstage .tapping,
+.tapstage .tapphone,
+.tapstage .tapphone img,
+.tapstage .tapring{
+  animation-delay:-.6s;
+}
+.tapstage .tapping.is-right{
+  animation-delay:-.45s;
+}
+/* All four pieces take turns on the same phone. */
+.is-loop .tapphone,
+.is-loop .tapphone img,
+.is-loop .tapring{
+  animation-duration:3.5s;
+}
+.is-loop .tapphone{
+  animation-name:loopdip;
+}
+.is-loop .tapphone img{
+  animation-name:loopopen;
+}
+.is-loop .tapring{
+  animation-name:loopring;
+}
+.is-loop .tapping{
+  opacity:0;
+  animation:loopin 14s calc(var(--i)*3.5s - 14.6s) infinite;
+}
+.is-loop .tapping.is-right{
+  animation-delay:calc(var(--i)*3.5s - 14.5s);
+}
+@keyframes loopin{
+  0%{opacity:1;transform:translate(330px,-120px) rotate(24deg)}
+  4.5%{opacity:1;transform:translateY(-34px) rotate(-5deg)}
+  6%{opacity:1;transform:translateY(-34px) rotate(0)}
+  7.2%{opacity:1;transform:none}
+  9%{opacity:1;transform:translateY(-34px) rotate(-3deg)}
+  11%,22%{opacity:1;transform:translateY(-34px) rotate(0)}
+  26%{opacity:1;transform:translate(-330px,-120px) rotate(-24deg)}
+  26.1%,100%{opacity:0;transform:translate(-330px,-120px)}
+}
+@keyframes loopdip{
+  0%,27%,40%,100%{transform:none}
+  30%{transform:translateY(7px)}
+}
+@keyframes loopring{
+  0%,28%{opacity:0;transform:scale(.3)}
+  30%{opacity:.9}
+  50%,100%{opacity:0;transform:scale(4)}
+}
+@keyframes loopopen{
+  0%,29%{opacity:1;transform:translateY(102%)}
+  40%,90%{opacity:1;transform:none}
+  99%,100%{opacity:0;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .tapstage .tapping,
+  .tapstage .tapphone,
+  .tapstage .tapphone img,
+  .tapstage .tapring{
+    animation:none;
+  }
+  .is-loop .tapping:nth-of-type(2){
+    opacity:1;
+  }
+  .gal-thumbs button{
+    transition:none;
   }
 }
