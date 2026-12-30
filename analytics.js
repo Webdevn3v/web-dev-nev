@@ -78,7 +78,7 @@ if (!navigator.globalPrivacyControl && !tdsDontCount) {
     if (a.hostname === 'buy.stripe.com') {
       var label = a.getAttribute('aria-label') || a.textContent;
       var near = a.closest('article, li, section, main') || document.body;
-      window.gtag('event', 'begin_checkout', item(label.replace(/^Buy\s+/i, '').split(',')[0], dollars(label) || dollars(near.textContent)));
+      window.gtag('event', 'begin_checkout', item(label.replace(/^Buy\s+/i, '').split(',')[0], dollars(label) || dollars(near.textContent) || (/request-forms/.test(location.pathname) ? 2 : undefined)));
     } else if (/\/card\/example\.html$/.test(a.pathname)) {
       window.gtag('event', 'card_preview', { from_page: location.pathname });
     }
