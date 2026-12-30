@@ -1,4 +1,4 @@
-/* Front page: connect the dots, and the done-for-you card line. */
+/* Front page: connect the dots. */
 .kit-scene>.trio{
   align-items:start;
   color:#080808;
@@ -64,31 +64,6 @@
 .dream .pill b{
   font-size:1.25rem;
 }
-.kit-fine{
-  max-width:none;
-  margin:12px 0 0;
-  color:#5c4c36;
-  font:700 .98rem/1.3 Gab,sans-serif;
-  text-align:center;
-}
-.made-for-you{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  width:fit-content;
-  min-height:48px;
-  margin:24px auto 0;
-  padding:0 22px;
-  border:1px solid rgba(8,8,8,.3);
-  border-radius:999px;
-  color:#080808;
-  font:700 1rem/1.2 Gab,sans-serif;
-  text-decoration:none;
-}
-.made-for-you:hover{
-  background:#FFF9F0;
-}
 @media(min-width:960px){
   .kit-scene{
     --gap:22px;
@@ -96,20 +71,10 @@
   .dream .kit-scene>.lead{
     margin:12px 0 0;
   }
-  .kit-scene>.kit-fine{
-    grid-area:6/1;
-    font-size:1.1rem;
-  }
   .trio .dot b{
     font-size:1.25rem;
   }
   .trio .dot small{
     font-size:1.08rem;
-  }
-  .made-for-you{
-    min-height:56px;
-    margin-top:34px;
-    padding:0 30px;
-    font-size:1.2rem;
   }
 }
