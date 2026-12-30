@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tap">
 <head>
 <script src="analytics.js?v=2"></script>
 <meta charset="UTF-8">
+<script>if(/[?&]color=white/.test(location.search))document.documentElement.classList.add("noir")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Business Card Jewelry | The Digital Side</title>
 <meta name="description" content="Tap-ready NFC bracelets, keychains and bag charms that open your digital business card with one tap. From $35 with free worldwide shipping.">
@@ -26,17 +27,18 @@
 <link rel="stylesheet" href="footer.css?v=1">
 <link rel="stylesheet" href="desktop.css?v=3" media="(min-width:960px)">
 <link rel="stylesheet" href="menu.css?v=4">
+<link rel="stylesheet" href="tap-photos.css?v=6">
 </head>
-<body class="land">
+<body class="land tap-page">
 <header class="bar">
-  <a class="brand logo" href="index.html"><img src="tds-logo.svg?v=1" alt="the digital side" width="139" height="78"></a>
+  <a class="brand logo" href="index.html"><img class="ink" src="tds-logo-ink.svg" alt="the digital side" width="139" height="78"><img class="lite" src="tds-logo.svg?v=1" alt="" width="139" height="78"></a>
 </header>
 <main>
   <div class="taphero">
   <div class="tapstage" aria-hidden="true">
     <span class="tapring"></span>
     <div class="tapphone"><img src="shop/rivermore-card.webp" alt="" width="420" height="840"></div>
-    <div class="tapping" style="--cx:0.425;--cy:0.74;--w:300px;--r:0deg;--y:205px"><img src="tap/br.webp" alt="" width="560" height="560"></div>
+    <div class="tapping" style="--cx:0.425;--cy:0.74;--w:300px;--r:0deg;--y:205px"><img src="tap/bracelet-black.webp" alt="" width="560" height="560"></div>
   </div>
   <div>
   <h1>Digital business card jewelry</h1>
@@ -49,7 +51,7 @@
     <h2 id="pick-title">Pick your piece</h2>
     <ul class="taplist">
       <li>
-        <a class="ph" href="tap-bag-charm.html" aria-label="Bag Charm"><img src="tap/ch.webp" alt="" loading="lazy" width="560" height="560"></a>
+        <a class="ph" href="tap-bag-charm.html" aria-label="Bag Charm"><img src="tap/charm-black.webp" alt="" loading="lazy" width="560" height="560"></a>
         <h3>Bag Charm</h3>
         <span class="price">$35</span>
         <a class="buy ghost" href="tap-bag-charm.html" aria-label="See the Bag Charm">See it</a>
@@ -63,14 +65,14 @@
         <a class="buy" href="https://buy.stripe.com/bJefZh7ys19Oekc7H56oo0x" aria-label="Buy Tap Keychain, $45, free worldwide shipping">Buy now</a>
       </li>
       <li>
-        <a class="ph" href="tap-bracelet.html" aria-label="Tap Bracelet"><img src="tap/br.webp" alt="" loading="lazy" width="560" height="560"></a>
+        <a class="ph" href="tap-bracelet.html" aria-label="Tap Bracelet"><img src="tap/bracelet-black.webp" alt="" loading="lazy" width="560" height="560"></a>
         <h3>Tap Bracelet</h3>
         <span class="price">$65</span>
         <a class="buy ghost" href="tap-bracelet.html" aria-label="See the Tap Bracelet">See it</a>
         <a class="buy" href="https://buy.stripe.com/7sYfZhcSM8Cg0tm1iH6oo0y" aria-label="Buy Tap Bracelet, $65, free worldwide shipping">Buy now</a>
       </li>
       <li>
-        <a class="ph is-duo" href="tap-bracelet-keychain-set.html" aria-label="Tap Duo"><img src="tap/key.webp" alt="" loading="lazy" width="560" height="560"><img src="tap/br.webp" alt="" loading="lazy" width="560" height="560"></a>
+        <a class="ph is-duo" href="tap-bracelet-keychain-set.html" aria-label="Tap Duo"><img src="tap/key.webp" alt="" loading="lazy" width="560" height="560"><img src="tap/bracelet-black.webp" alt="" loading="lazy" width="560" height="560"></a>
         <h3>Tap Duo</h3>
         <span class="price">$85</span>
         <a class="buy ghost" href="tap-bracelet-keychain-set.html" aria-label="See the Tap Duo">See it</a>
@@ -108,6 +110,7 @@
   </div>
   <div class="tds-foot-legal"><div><a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a><a href="tds-contact.vcf">Save contact</a></div><p>© 2026 The Digital Side™. All rights reserved.</p></div>
 </footer>
+<script src="tap-photos.js?v=4"></script>
 <script src="referral.js?v=2"></script>
 <script src="depth.js?v=1"></script>
 <script src="stay.js?v=3"></script>

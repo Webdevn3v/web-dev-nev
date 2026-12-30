@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tap">
 <head>
 <script src="analytics.js?v=2"></script>
 <meta charset="UTF-8">
+<script>if(/[?&]color=white/.test(location.search))document.documentElement.classList.add("noir")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Business Card Bracelet and Keychain Set | The Digital Side</title>
 <meta name="description" content="A tap-ready NFC bracelet and keychain set that opens your digital business card or website with one tap. Black or white. $85 with free worldwide shipping.">
@@ -25,69 +26,67 @@
 <link rel="stylesheet" href="footer.css?v=1">
 <link rel="stylesheet" href="desktop.css?v=3" media="(min-width:960px)">
 <link rel="stylesheet" href="menu.css?v=4">
+<link rel="stylesheet" href="tap-photos.css?v=6">
 </head>
-<body class="land">
+<body class="land tap-page">
 <header class="bar">
-  <a class="brand logo" href="index.html"><img src="tds-logo.svg?v=1" alt="the digital side" width="139" height="78"></a>
+  <a class="brand logo" href="index.html"><img class="ink" src="tds-logo-ink.svg" alt="the digital side" width="139" height="78"><img class="lite" src="tds-logo.svg?v=1" alt="" width="139" height="78"></a>
 </header>
 <main>
   <div class="taphero">
   <div class="tapstage" aria-hidden="true">
     <span class="tapring"></span>
     <div class="tapphone"><img src="shop/frederick-card.webp" alt="" width="420" height="840"></div>
-    <div class="tapping is-left" style="--cx:0.503;--cy:0.76;--w:195px;--r:0deg;--y:202px"><img src="tap/key.webp" alt="" width="560" height="560"></div>
-    <div class="tapping is-right" style="--cx:0.425;--cy:0.74;--w:228px;--r:0deg;--y:205px"><img src="tap/br.webp" alt="" width="560" height="560"></div>
+    <div class="tapping is-left" style="--cx:0.503;--cy:0.76;--w:195px;--r:0deg;--y:202px"><img src="tap/key.webp" data-black="tap/key.webp" data-white="tap/wkey.webp" alt="" width="560" height="560"></div>
+    <div class="tapping is-right" style="--cx:0.425;--cy:0.74;--w:228px;--r:0deg;--y:205px"><img src="tap/bracelet-black.webp" data-black="tap/bracelet-black.webp" data-white="tap/bracelet-white.webp" alt="" width="560" height="560"></div>
   </div>
   <div>
-  <h1>The bracelet and keychain set</h1>
+  <h1><span class="script">Tap Duo</span> <span class="sub">Bracelet and keychain set</span></h1>
   <p class="lede">One to wear, one to carry. Both open your page with a tap.</p>
-  <p class="tapprice">$85<small><b>Save $25 over buying them separately.</b><br><b>Free digital business card, hosting included.</b><br>Ready to ship in 5 to 7 business days<br>once your card or link is in.<br>Free worldwide shipping.<br>365-day tap guarantee.</small></p>
-  <p class="trycard"><a href="card/example.html">Try the free card</a></p>
+  <p class="tapprice">$85<small><b>Free digital business card included.</b><br>Free worldwide shipping.</small></p>
+  <div class="piece-colors" role="group" aria-label="Color">
+    <button type="button" data-finish="black" aria-pressed="true"><i></i>Nocturne</button>
+    <button type="button" data-finish="white" aria-pressed="false"><i></i>Stone</button>
+  </div>
   <div class="cta">
     <a class="buy" href="https://buy.stripe.com/8x228raKE9Gk1xq2mL6oo0z" aria-label="Buy Tap Duo, $85, free worldwide shipping">Buy now</a>
-    <a class="buy ghost" href="tap-jewelry.html">See all four</a>
+    <a class="buy ghost" href="card/example.html">Try the free card</a>
+  </div>
+  <ul class="facts">
+    <li id="photos-note" data-black="Comes with a teardrop keychain" data-white="Comes with a square keychain">Comes with a teardrop keychain</li>
+    <li>Adjustable bracelet</li>
+    <li>Save $25 as a set</li>
+    <li>No app, nothing to charge</li>
+  </ul>
   </div>
   </div>
-  </div>
-  <section aria-labelledby="close-title">
-    <h2 id="close-title">The details</h2>
-    <div class="included"><ul><li>Adjustable bracelet, clip-on keychain</li><li>Nocturne Black or Stone White</li><li>Black comes with a teardrop keychain, white with a square one</li><li>No app and nothing to charge</li><li>Arrives already set to your card or link</li><li>Free digital business card</li><li>We host your card, no monthly fee</li><li>365-day tap guarantee</li></ul></div>
-  </section>
-  <section aria-labelledby="when-title">
-    <h2 id="when-title">Where you’d tap</h2>
-    <div class="included"><ul>
-      <li><b>Dressed up.</b> Wear the bracelet</li>
-      <li><b>Running errands.</b> Carry the keychain</li>
-      <li><b>Better together.</b> $85 for both, $110 if you buy them separately</li>
-    </ul></div>
-  </section>
   <section aria-labelledby="how-title">
     <h2 id="how-title">How it works</h2>
-    <ol class="tapsteps">
-      <li><span><b>Pick your color</b>Nocturne Black or Stone White, at checkout.</span></li>
-      <li><span><b>Make your free card</b>Right after checkout, add your name, photo and links. Or paste your own link.</span></li>
-      <li><span><b>Tap a phone</b>It arrives set up and your page opens.</span></li>
+    <ol class="tapsteps is-row">
+      <li><span><b>Pick your color</b>Again at checkout.</span></li>
+      <li><span><b>Make your free card</b>Or use your own link.</span></li>
+      <li><span><b>Tap a phone</b>It arrives set up.</span></li>
     </ol>
   </section>
   <section aria-labelledby="more-title">
     <h2 id="more-title">More tap jewelry</h2>
     <ul class="taplist is-three">
       <li>
-        <a class="ph" href="tap-bag-charm.html" aria-label="Bag Charm"><img src="tap/ch.webp" alt="" loading="lazy" width="560" height="560"></a>
+        <a class="ph" href="tap-bag-charm.html" aria-label="Bag Charm"><img src="tap/charm-black.webp" data-black="tap/charm-black.webp" data-white="tap/charm-white.webp" alt="" loading="lazy" width="560" height="560"></a>
         <h3>Bag Charm</h3>
         <span class="price">$35</span>
         <a class="buy ghost" href="tap-bag-charm.html" aria-label="See the Bag Charm">See it</a>
         <a class="buy" href="https://buy.stripe.com/aFa00jcSM3hWa3W9Pd6oo0w" aria-label="Buy Bag Charm, $35, free worldwide shipping">Buy now</a>
       </li>
       <li>
-        <a class="ph" href="tap-keychain.html" aria-label="Tap Keychain"><img src="tap/key.webp" alt="" loading="lazy" width="560" height="560"></a>
+        <a class="ph" href="tap-keychain.html" aria-label="Tap Keychain"><img src="tap/key.webp" data-black="tap/key.webp" data-white="tap/wdrop.webp" alt="" loading="lazy" width="560" height="560"></a>
         <h3>Tap Keychain</h3>
         <span class="price">$45</span>
         <a class="buy ghost" href="tap-keychain.html" aria-label="See the Tap Keychain">See it</a>
         <a class="buy" href="https://buy.stripe.com/bJefZh7ys19Oekc7H56oo0x" aria-label="Buy Tap Keychain, $45, free worldwide shipping">Buy now</a>
       </li>
       <li>
-        <a class="ph" href="tap-bracelet.html" aria-label="Tap Bracelet"><img src="tap/br.webp" alt="" loading="lazy" width="560" height="560"></a>
+        <a class="ph" href="tap-bracelet.html" aria-label="Tap Bracelet"><img src="tap/bracelet-black.webp" data-black="tap/bracelet-black.webp" data-white="tap/bracelet-white.webp" alt="" loading="lazy" width="560" height="560"></a>
         <h3>Tap Bracelet</h3>
         <span class="price">$65</span>
         <a class="buy ghost" href="tap-bracelet.html" aria-label="See the Tap Bracelet">See it</a>
@@ -121,6 +120,7 @@
 </footer>
 <div class="buybar" id="buybar"><span><b>Tap Duo</b>$85</span><a class="buy" href="https://buy.stripe.com/8x228raKE9Gk1xq2mL6oo0z" aria-label="Buy Tap Duo, $85, free worldwide shipping">Buy now</a></div>
 <script>(()=>{const b=document.getElementById("buybar"),c=document.querySelector(".cta");let past=false,end=false;const go=()=>{b.classList.toggle("on",past&&!end);b.inert=!(past&&!end)};b.inert=true;new IntersectionObserver(e=>{past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;go()},{rootMargin:"0px 0px 100000px 0px"}).observe(c);new IntersectionObserver(e=>{end=e[0].isIntersecting;go()}).observe(document.querySelector(".tds-foot"))})()</script>
+<script src="tap-photos.js?v=4"></script>
 <script src="referral.js?v=2"></script>
 <script src="depth.js?v=1"></script>
 <script src="menu.js?v=5"></script>

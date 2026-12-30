@@ -6,12 +6,14 @@ const track = $('track');
 const slides = [...track.children];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let at = 0;
+let finishNow = 'black';
+const seeLink = d => d.see + (finishNow === 'white' ? '?color=white' : '');
 function mark(i) {
   at = i;
   const d = slides[i].dataset;
   $('pName').textContent = d.name;
   $('pPrice').textContent = d.price + (d.note ? ' · ' + d.note : '');
-  $('pSee').href = d.see;
+  $('pSee').href = seeLink(d);
   $('pBuy').href = d.buy;
   $('pBuy').setAttribute('aria-label', 'Buy ' + d.name + ', ' + d.price);
 }
@@ -34,11 +36,14 @@ addEventListener('resize', () => track.scrollTo({ left: at * track.clientWidth, 
 const colors = [...document.querySelectorAll('.colors [data-finish]')];
 colors.forEach(button => button.addEventListener('click', () => {
   const finish = button.dataset.finish;
+  finishNow = finish;
   slides.forEach(slide => {
     const img = slide.querySelector('img');
     img.src = img.dataset[finish];
     img.alt = (finish === 'black' ? 'Nocturne Black ' : 'Stone White ') + slide.dataset.name;
+    slide.querySelector('a').href = seeLink(slide.dataset);
   });
+  $('pSee').href = seeLink(slides[at].dataset);
   colors.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   document.documentElement.classList.toggle('noir', finish === 'white');
 }));

@@ -3,10 +3,10 @@
   'use strict';
   const base = new URL('.', document.currentScript.src).href;
   const PIECES = [
-    ['Bracelet', '$65', 'tap-bracelet.html', 'tap/br.webp'],
+    ['Bracelet', '$65', 'tap-bracelet.html', 'tap/bracelet-black.webp'],
     ['Bag Charm', '$35', 'tap-bag-charm.html', 'tap/ch.webp'],
     ['Keychain', '$45', 'tap-keychain.html', 'tap/key-g.webp'],
-    ['Duo', '$85', 'tap-bracelet-keychain-set.html', 'tap/duo-g.webp']
+    ['Duo', '$85', 'tap-bracelet-keychain-set.html', 'tap/duo-black.webp']
   ];
   /* every page: name, link, color, then photo and photo style if it has one */
   const PAGES = [
@@ -49,7 +49,7 @@
     '<div class="tdsm-in">' +
     '<p class="tdsm-title" aria-hidden="true"><b>MENU</b><em>find your thing</em></p>' +
     '<nav aria-label="All pages">' +
-    '<details class="tdsm-card cream"><summary class="tdsm-face">' + face('Tap Pieces', 'tap/br.webp', 'cut') + '<i class="plus" aria-hidden="true"></i></summary><div class="tdsm-inside">' + pieces() + '</div></details>' +
+    '<details class="tdsm-card cream"><summary class="tdsm-face">' + face('Tap Pieces', 'tap/bracelet-black.webp', 'cut') + '<i class="plus" aria-hidden="true"></i></summary><div class="tdsm-inside">' + pieces() + '</div></details>' +
     '<div class="tdsm-tiles">' + PAGES.map(tile).join('') + '</div>' +
     '<p class="tdsm-small">' + SMALL.map(l => link(...l)).join('') + '</p></nav></div>';
   const folds = [...menu.querySelectorAll('details')];
