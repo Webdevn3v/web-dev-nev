@@ -1,0 +1,47 @@
+/* Lookbook: real clips first, then styled photos. Colors and fonts come from tap-photos.css. */
+.look{
+  columns:2;
+  column-gap:12px;
+  margin:26px 0 0;
+  padding:0;
+  list-style:none;
+}
+.look li{
+  break-inside:avoid;
+  margin:0 0 12px;
+}
+.look .shot{
+  display:block;
+  overflow:hidden;
+  border-radius:22px;
+  background:#C9A77E;
+}
+.look video,
+.look img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.look .shot:focus-visible{
+  outline:3px solid var(--white);
+  outline-offset:3px;
+}
+.follow{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin:18px 0 0;
+}
+.look-end{
+  text-align:center;
+}
+@media(min-width:860px){
+  .look{
+    columns:4;
+    column-gap:22px;
+  }
+  .look li{
+    margin-bottom:22px;
+  }
+}
