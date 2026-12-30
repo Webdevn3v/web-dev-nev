@@ -223,78 +223,98 @@ html.tap.noir{
     grid-template-columns:repeat(3,1fr);
   }
 }
-/* The phone shows a lock screen until it is tapped. */
-.tapphone::before{
-  content:"9:41";
+/* The phone gives one fact, the piece taps, the card opens. Four facts take turns. */
+.says{
   position:absolute;
   inset:5px;
-  padding-top:44px;
+  overflow:hidden;
   border-radius:27px;
-  background:linear-gradient(160deg,#4a3826,#14120F 70%);
-  color:#F5EBDD;
-  font:700 2.6rem/1 var(--heading);
-  text-align:center;
+  background:#F5EBDD;
+}
+.says p{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin:0;
+  padding:62px 18px 0;
+  opacity:0;
+  color:#3a2d1c;
+  font:700 1.12rem/1.3 var(--heading);
+  text-align:left;
+  animation:say 20s calc(var(--n)*5s - 21.7s) infinite;
+}
+.says b{
+  color:#080808;
+  font:800 2.15rem/1 var(--heading);
+  letter-spacing:-.03em;
 }
 .tapphone img{
   position:relative;
 }
-/* Start with the piece already on its way in. */
-.tapstage .tapping,
-.tapstage .tapphone,
-.tapstage .tapphone img,
+.tapstage .tapphone{
+  animation:sdip 5s -.3s infinite;
+}
+.tapstage .tapphone img{
+  animation:sopen 5s -.3s infinite;
+}
 .tapstage .tapring{
-  animation-delay:-.6s;
+  animation:sring 5s -.3s infinite;
+}
+.tapstage .tapping{
+  animation:stap 5s -.3s infinite;
 }
 .tapstage .tapping.is-right{
-  animation-delay:-.45s;
+  animation-delay:-.2s;
 }
 /* All four pieces take turns on the same phone. */
-.is-loop .tapphone,
-.is-loop .tapphone img,
-.is-loop .tapring{
-  animation-duration:3.5s;
-}
-.is-loop .tapphone{
-  animation-name:loopdip;
-}
-.is-loop .tapphone img{
-  animation-name:loopopen;
-}
-.is-loop .tapring{
-  animation-name:loopring;
-}
 .is-loop .tapping{
   opacity:0;
-  animation:loopin 14s calc(var(--i)*3.5s - 14.6s) infinite;
+  animation:loopin 20s calc(var(--i)*5s - 20.3s) infinite;
 }
 .is-loop .tapping.is-right{
-  animation-delay:calc(var(--i)*3.5s - 14.5s);
+  animation-delay:calc(var(--i)*5s - 20.2s);
+}
+@keyframes say{
+  0%,24.9%{opacity:1}
+  25%,100%{opacity:0}
+}
+@keyframes stap{
+  0%,100%{transform:translateY(-34px) rotate(0)}
+  16%{transform:translateY(-40px) rotate(-4deg)}
+  32%{transform:translateY(-34px) rotate(0)}
+  37%{transform:none}
+  44%{transform:translateY(-34px) rotate(-3deg)}
+  52%{transform:translateY(-34px) rotate(0)}
+  76%{transform:translateY(-38px) rotate(3deg)}
 }
 @keyframes loopin{
   0%{opacity:1;transform:translate(330px,-120px) rotate(24deg)}
   4.5%{opacity:1;transform:translateY(-34px) rotate(-5deg)}
-  6%{opacity:1;transform:translateY(-34px) rotate(0)}
-  7.2%{opacity:1;transform:none}
-  9%{opacity:1;transform:translateY(-34px) rotate(-3deg)}
-  11%,22%{opacity:1;transform:translateY(-34px) rotate(0)}
-  26%{opacity:1;transform:translate(-330px,-120px) rotate(-24deg)}
-  26.1%,100%{opacity:0;transform:translate(-330px,-120px)}
+  6%,8%{opacity:1;transform:translateY(-34px) rotate(0)}
+  9.25%{opacity:1;transform:none}
+  11%{opacity:1;transform:translateY(-34px) rotate(-3deg)}
+  13%,22%{opacity:1;transform:translateY(-34px) rotate(0)}
+  25.5%{opacity:1;transform:translate(-330px,-120px) rotate(-24deg)}
+  25.6%,100%{opacity:0;transform:translate(-330px,-120px)}
 }
-@keyframes loopdip{
-  0%,27%,40%,100%{transform:none}
-  30%{transform:translateY(7px)}
+@keyframes sdip{
+  0%,35%,45%,100%{transform:none}
+  38%{transform:translateY(7px)}
 }
-@keyframes loopring{
-  0%,28%{opacity:0;transform:scale(.3)}
-  30%{opacity:.9}
-  50%,100%{opacity:0;transform:scale(4)}
+@keyframes sring{
+  0%,36%{opacity:0;transform:scale(.3)}
+  38%{opacity:.9}
+  56%,100%{opacity:0;transform:scale(4)}
 }
-@keyframes loopopen{
-  0%,29%{opacity:1;transform:translateY(102%)}
-  40%,90%{opacity:1;transform:none}
-  99%,100%{opacity:0;transform:none}
+@keyframes sopen{
+  0%,37%{opacity:1;transform:translateY(102%)}
+  46%,88%{opacity:1;transform:none}
+  94%,100%{opacity:1;transform:translateY(-102%)}
 }
 @media(prefers-reduced-motion:reduce){
+  .says p,
   .tapstage .tapping,
   .tapstage .tapphone,
   .tapstage .tapphone img,
