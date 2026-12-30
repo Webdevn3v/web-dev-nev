@@ -18,7 +18,7 @@
     if (note) note.textContent = note.dataset[color];
     /* the front page and the back button both come back to this piece in this color */
     const here = location.pathname.split('/').pop();
-    try { sessionStorage.setItem('tdsPiece', JSON.stringify({ see: here, finish: color })); } catch { /* private window */ }
+    if (buttons.length) try { sessionStorage.setItem('tdsPiece', JSON.stringify({ see: here, finish: color })); } catch { /* private window */ }
     const url = new URL(location.href);
     if (color === 'white') url.searchParams.set('color', 'white');
     else url.searchParams.delete('color');
