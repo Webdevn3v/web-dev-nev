@@ -26,14 +26,14 @@
 <link rel="stylesheet" href="footer.css?v=1">
 <link rel="stylesheet" href="desktop.css?v=3" media="(min-width:960px)">
 <link rel="stylesheet" href="menu.css?v=4">
-<link rel="stylesheet" href="tap-photos.css?v=9">
+<link rel="stylesheet" href="tap-photos.css?v=10">
 </head>
 <body class="land tap-page">
 <header class="bar">
   <a class="brand logo" href="index.html"><img class="ink" src="tds-logo-ink.svg" alt="the digital side" width="139" height="78"><img class="lite" src="tds-logo.svg?v=1" alt="" width="139" height="78"></a>
 </header>
 <main>
-  <p class="all-pieces"><a href="index.html#shop">← All pieces</a></p>
+  <p class="all-pieces"><a href="tap-jewelry.html">← All pieces</a></p>
   <div class="taphero">
   <div class="piece-photo"><img src="assets/tap-pieces/nocturne-bracelet/nocturne-bracelet_02-textured.webp" data-black="assets/tap-pieces/nocturne-bracelet/nocturne-bracelet_02-textured.webp" data-white="assets/tap-pieces/stone-bracelet/stone-bracelet_02-textured.webp" data-name="Tap Bracelet" alt="Nocturne Black Tap Bracelet" width="1080" height="1440"></div>
   <div>
@@ -59,28 +59,10 @@
   </section>
   <section aria-labelledby="more-title">
     <h2 id="more-title">More tap jewelry</h2>
-    <ul class="taplist is-three">
-      <li>
-        <a class="ph" href="tap-bag-charm.html" aria-label="Bag Charm"><img src="tap/charm-black.webp" data-black="tap/charm-black.webp" data-white="tap/charm-white.webp" alt="" loading="lazy" width="560" height="560"></a>
-        <h3>Bag Charm</h3>
-        <span class="price">$35</span>
-        <a class="buy ghost" href="tap-bag-charm.html" aria-label="Details for the Bag Charm">Details</a>
-        <a class="buy" href="https://buy.stripe.com/aFa00jcSM3hWa3W9Pd6oo0w" aria-label="Buy Bag Charm, $35, free worldwide shipping">Buy now</a>
-      </li>
-      <li>
-        <a class="ph" href="tap-keychain.html" aria-label="Tap Keychain"><img src="tap/key.webp" data-black="tap/key.webp" data-white="tap/wdrop.webp" alt="" loading="lazy" width="560" height="560"></a>
-        <h3>Tap Keychain</h3>
-        <span class="price">$45</span>
-        <a class="buy ghost" href="tap-keychain.html" aria-label="Details for the Tap Keychain">Details</a>
-        <a class="buy" href="https://buy.stripe.com/bJefZh7ys19Oekc7H56oo0x" aria-label="Buy Tap Keychain, $45, free worldwide shipping">Buy now</a>
-      </li>
-      <li>
-        <a class="ph is-duo" href="tap-bracelet-keychain-set.html" aria-label="Tap Duo"><img src="tap/key.webp" data-black="tap/key.webp" data-white="tap/wkey.webp" alt="" loading="lazy" width="560" height="560"><img src="tap/bracelet-black.webp" data-black="tap/bracelet-black.webp" data-white="tap/bracelet-white.webp" alt="" loading="lazy" width="560" height="560"></a>
-        <h3>Tap Duo</h3>
-        <span class="price">$85</span>
-        <a class="buy ghost" href="tap-bracelet-keychain-set.html" aria-label="Details for the Tap Duo">Details</a>
-        <a class="buy" href="https://buy.stripe.com/8x228raKE9Gk1xq2mL6oo0z" aria-label="Buy Tap Duo, $85, free worldwide shipping">Buy now</a>
-      </li>
+    <ul class="shopgrid is-three more-pieces">
+      <li><a href="tap-keychain.html"><span class="pic"><img src="assets/tap-pieces/nocturne-teardrop-keychain/nocturne-teardrop-keychain_02-clean.webp" data-black="assets/tap-pieces/nocturne-teardrop-keychain/nocturne-teardrop-keychain_02-clean.webp" data-white="assets/tap-pieces/stone-teardrop-keychain/stone-teardrop-keychain_02-clean.webp" alt="" loading="lazy" width="1080" height="1440"></span><b>Tap Keychain</b><span class="cost">$45</span></a></li>
+      <li><a href="tap-bag-charm.html"><span class="pic"><img src="tap/ch-hd.webp" data-black="tap/ch-hd.webp" data-white="assets/tap-pieces/stone-bag-charm/stone-bag-charm_02-clean.webp" alt="" loading="lazy" width="1080" height="1440"></span><b>Bag Charm</b><span class="cost">$35</span></a></li>
+      <li><a href="tap-bracelet-keychain-set.html"><span class="pic"><img src="tap/duo-black.webp" data-black="tap/duo-black.webp" data-white="assets/tap-pieces/stone-duo/stone-duo_01-thumbnail.webp" alt="" loading="lazy" width="1080" height="1440"></span><b>Tap Duo</b><span class="cost">$85</span></a></li>
     </ul>
   </section>
   <section aria-labelledby="faq-title">
@@ -109,7 +91,7 @@
 </footer>
 <div class="buybar" id="buybar"><span><b>Tap Bracelet</b>$65</span><a class="buy" href="https://buy.stripe.com/7sYfZhcSM8Cg0tm1iH6oo0y" aria-label="Buy Tap Bracelet, $65, free worldwide shipping">Buy now</a></div>
 <script>(()=>{const b=document.getElementById("buybar"),c=document.querySelector(".cta");let past=false,end=false;const go=()=>{b.classList.toggle("on",past&&!end);b.inert=!(past&&!end)};b.inert=true;new IntersectionObserver(e=>{past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;go()},{rootMargin:"0px 0px 100000px 0px"}).observe(c);new IntersectionObserver(e=>{end=e[0].isIntersecting;go()}).observe(document.querySelector(".tds-foot"))})()</script>
-<script src="tap-photos.js?v=7"></script>
+<script src="tap-photos.js?v=8"></script>
 <script src="referral.js?v=2"></script>
 <script src="depth.js?v=1"></script>
 <script src="menu.js?v=5"></script>

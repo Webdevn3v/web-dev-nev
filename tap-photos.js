@@ -5,7 +5,7 @@
   const root = document.documentElement;
   const buttons = [...document.querySelectorAll('.piece-colors [data-finish]')];
   const photos = [...document.querySelectorAll('img[data-black][data-white]')];
-  const links = [...document.querySelectorAll('.taplist a[href^="tap-"]')];
+  const links = [...document.querySelectorAll('.more-pieces a')];
   const note = document.getElementById('photos-note');
   function show(color) {
     root.classList.toggle('noir', color === 'white');

@@ -14,7 +14,7 @@ const seeLink = d => d.see + (finishNow === 'white' ? '?color=white' : '');
 function mark(i) {
   at = i;
   const d = slides[i].dataset;
-  $('pName').textContent = d.name;
+  $('pSee').textContent = d.name;
   $('pPrice').textContent = d.price + (d.note ? ' · ' + d.note : '');
   $('pSee').href = seeLink(d);
   $('pBuy').href = d.buy;
