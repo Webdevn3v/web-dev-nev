@@ -42,17 +42,31 @@
   margin-top:28px;
 }
 .inside-pic{
-  display:grid;
-  place-items:center;
+  position:relative;
   width:100%;
   max-width:430px;
-  aspect-ratio:9/16;
   margin:0 auto;
   overflow:hidden;
-  border:2px dashed #C9A77E;
   border-radius:28px;
-  color:#E8D5B0;
-  text-align:center;
+}
+.inside-pic img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.inside-pic i{
+  position:absolute;
+  top:var(--y);
+  left:88%;
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  margin:-17px 0 0 -17px;
+  border-radius:50%;
+  background:#C9A77E;
+  color:#080808;
+  font:800 1rem/1 Gab,sans-serif;
 }
 .tech-say p{
   margin:0 0 18px;
@@ -95,6 +109,11 @@
 .parts b{
   color:#FFF9F0;
   font-weight:800;
+}
+.tech-say .simple-view{
+  margin:12px 0 0;
+  color:#E8D5B0;
+  font-size:1rem;
 }
 @media(min-width:960px){
   .creed{
