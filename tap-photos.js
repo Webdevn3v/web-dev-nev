@@ -6,6 +6,7 @@
   const buttons = [...document.querySelectorAll('.piece-colors [data-finish]')];
   const photos = [...document.querySelectorAll('img[data-black][data-white]')];
   const links = [...document.querySelectorAll('.more-pieces a')];
+  const buys = [...document.querySelectorAll('a[data-buy-white]')];
   const note = document.getElementById('photos-note');
   function show(color) {
     root.classList.toggle('noir', color === 'white');
@@ -15,6 +16,8 @@
       if (img.dataset.name) img.alt = NAMES[color] + ' ' + img.dataset.name;
     });
     links.forEach(a => { a.href = a.getAttribute('href').split('?')[0] + (color === 'white' ? '?color=white' : ''); });
+    /* checkout opens with the same color already picked */
+    buys.forEach(a => { a.href = a.dataset[color === 'white' ? 'buyWhite' : 'buyBlack']; });
     if (note) note.textContent = note.dataset[color];
     /* the front page and the back button both come back to this piece in this color */
     const here = location.pathname.split('/').pop();

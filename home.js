@@ -10,6 +10,8 @@ let finishNow = 'black';
 /* Coming back from a piece lands on that same piece and color. */
 const KEEP = 'tdsPiece';
 const keep = () => { try { sessionStorage.setItem(KEEP, JSON.stringify({ see: slides[at].dataset.see, finish: finishNow })); } catch { /* private window */ } };
+/* checkout opens with the same color already picked */
+const buyLink = d => finishNow === 'white' ? d.buyWhite : d.buy;
 const seeLink = d => d.see + (finishNow === 'white' ? '?color=white' : '');
 function mark(i) {
   at = i;
@@ -17,7 +19,7 @@ function mark(i) {
   $('pSee').textContent = d.name;
   $('pPrice').textContent = d.price + (d.note ? ' · ' + d.note : '');
   $('pSee').href = seeLink(d);
-  $('pBuy').href = d.buy;
+  $('pBuy').href = buyLink(d);
   $('pBuy').setAttribute('aria-label', 'Buy ' + d.name + ', ' + d.price);
   keep();
 }
@@ -47,6 +49,7 @@ function paint(finish) {
     slide.querySelector('a').href = seeLink(slide.dataset);
   });
   $('pSee').href = seeLink(slides[at].dataset);
+  $('pBuy').href = buyLink(slides[at].dataset);
   colors.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.finish === finish)));
   document.documentElement.classList.toggle('noir', finish === 'white');
   keep();
