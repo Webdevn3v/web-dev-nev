@@ -15,7 +15,7 @@ const footer = `<footer class="tds-foot">
 ${col('Shop', [['Template Library', 'library.html'], ['Find your style', 'find-your-style.html'], ['Tap pieces', 'tap-jewelry.html'], ['Free pages', 'about-me.html'], ['Founder’s Library', 'founders-library.html']])}
 ${col('Support', [['Help and guides', 'help.html'], ['Contact', 'project-inquiry.html'], ['Refunds and shipping', 'refunds-and-shipping.html'], ['Template license', 'refunds-and-shipping.html#license'], ['Privacy', 'privacy.html']])}
   </div>
-  <div class="tds-foot-legal"><div><a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a><a href="tds-contact.vcf">Save contact</a></div><p>© ${YEAR} The Digital Side™. All rights reserved.</p></div>
+  <div class="tds-foot-legal"><div><a href="mailto:handled@thedigitalside.org">handled@thedigitalside.org</a><a href="tds-contact.vcf">Save contact</a><a href="https://www.tiktok.com/@thedigitalsid3" target="_blank" rel="noopener">TikTok</a><a href="https://www.pinterest.com/thedigitalsid3/" target="_blank" rel="noopener">Pinterest</a></div><p>© ${YEAR} The Digital Side™. All rights reserved.</p></div>
 </footer>`;
 for (const p of pages) {
   /* the 404 page can appear at any address, so its links start from the top of the site */

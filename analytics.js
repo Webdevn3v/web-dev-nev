@@ -46,3 +46,41 @@ if (!navigator.globalPrivacyControl && !tdsDontCount) {
     document.head.append(s);
   })();
 }
+
+/* Shopping steps, so we can see where people stop. No names, emails or order numbers are sent.
+   view_item       a tap piece page was opened
+   begin_checkout  a Buy button was pressed (Stripe opens next)
+   card_preview    the free card example was opened
+   Finished orders are counted in Stripe, never here, so a sale can't be counted twice. */
+(function () {
+  if (typeof window.gtag !== 'function') return;
+  function dollars(text) { var m = /\$(\d+(?:\.\d+)?)/.exec(text || ''); return m ? Number(m[1]) : undefined; }
+  function color() {
+    var b = document.querySelector('[data-finish][aria-pressed="true"]');
+    return b ? (b.dataset.finish === 'white' ? 'Stone White' : 'Nocturne Black') : undefined;
+  }
+  function item(name, price) {
+    var one = { item_name: String(name).trim().slice(0, 90), quantity: 1 };
+    if (price !== undefined) one.price = price;
+    if (color()) one.item_variant = color();
+    var out = { items: [one] };
+    if (price !== undefined) { out.currency = 'USD'; out.value = price; }
+    return out;
+  }
+  function start() {
+    var price = document.querySelector('.taphero .tapprice'), name = document.querySelector('.taphero h1');
+    if (price && name) window.gtag('event', 'view_item', item(name.textContent, dollars(price.textContent)));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (a.hostname === 'buy.stripe.com') {
+      var label = a.getAttribute('aria-label') || a.textContent;
+      var near = a.closest('article, li, section, main') || document.body;
+      window.gtag('event', 'begin_checkout', item(label.replace(/^Buy\s+/i, '').split(',')[0], dollars(label) || dollars(near.textContent)));
+    } else if (/\/card\/example\.html$/.test(a.pathname)) {
+      window.gtag('event', 'card_preview', { from_page: location.pathname });
+    }
+  }, true);
+})();

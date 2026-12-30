@@ -107,6 +107,16 @@ html.tap.noir{
   font-weight:700;
   text-align:center;
 }
+.inbox+.inbox{
+  margin-top:4px;
+}
+.inbox a{
+  display:inline-block;
+  padding:10px 0;
+  margin:-10px 0;
+  color:var(--white);
+  text-underline-offset:5px;
+}
 .all-pieces{
   max-width:none;
   margin:0;
