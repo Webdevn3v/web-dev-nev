@@ -146,6 +146,7 @@
     border-radius:28px;
   }
   .tech-say p{
-    font-size:1.2rem;
+    margin:0;
+    font-size:1.45rem;
   }
 }
