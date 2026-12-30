@@ -19,7 +19,7 @@
     ['Connect the Dots', 'library.html#connect-the-dots', 'cream', 'shop/beauty-website.webp', 'phone'],
     ['Founder’s Library', 'founders-library.html', 'cream', 'starters/fl-001.webp?v=2', 'phone'],
     ['Collab With Us|TDS x Creator Collective', 'collab.html', 'night wide'],
-    ['Brand Philosophy', 'brand-philosophy.html', 'custard'],
+    ['Philosophy + Technology', 'brand-philosophy.html', 'custard'],
     ['Questions + Help', 'help.html', 'custard']
   ];
   const SMALL = [
