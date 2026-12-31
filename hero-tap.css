@@ -219,3 +219,73 @@ html.noir .ht-phone{
     zoom:.78;
   }
 }
+
+/* Lookbook button: three little photos that fan out when you point at it. */
+.lookbtn{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  width:max-content;
+  max-width:100%;
+  margin:18px auto 0;
+  padding:12px 30px 12px 18px;
+  border-radius:60px;
+  background:#E8D5B0;
+  color:#080808;
+  text-decoration:none;
+  box-shadow:0 10px 24px rgba(91,74,52,.22);
+  transform:rotate(-2deg);
+  transition:transform .3s cubic-bezier(.3,1.6,.5,1);
+}
+.lookbtn-pics{
+  display:flex;
+  flex:none;
+}
+.lookbtn-pics img{
+  width:58px;
+  height:58px;
+  border:3px solid #FFF9F0;
+  border-radius:16px;
+  object-fit:cover;
+  box-shadow:0 4px 10px rgba(8,8,8,.2);
+  transition:transform .3s cubic-bezier(.3,1.6,.5,1);
+}
+.lookbtn-pics img+img{
+  margin-left:-22px;
+}
+.lookbtn-pics img:nth-child(1){transform:rotate(-9deg)}
+.lookbtn-pics img:nth-child(2){transform:translateY(-5px) rotate(3deg)}
+.lookbtn-pics img:nth-child(3){transform:rotate(11deg)}
+.lookbtn-say{
+  text-align:left;
+  line-height:1;
+}
+.lookbtn-say small{
+  display:block;
+  font:700 15px/1.1 Gab,sans-serif;
+}
+.lookbtn-say b{
+  display:block;
+  font:400 44px/1.05 Pin,cursive;
+}
+@media(hover:hover){
+  .lookbtn:hover{transform:rotate(0) scale(1.05)}
+  .lookbtn:hover img:nth-child(1){transform:translateX(-8px) rotate(-16deg)}
+  .lookbtn:hover img:nth-child(2){transform:translateY(-12px) rotate(3deg)}
+  .lookbtn:hover img:nth-child(3){transform:translateX(8px) rotate(18deg)}
+}
+.lookbtn:active{transform:rotate(0) scale(.97)}
+.lookbtn:focus-visible{outline:3px solid #080808;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .lookbtn,.lookbtn-pics img{transition:none}
+}
+@media(min-width:960px){
+  .pieces.picker{grid-template-rows:1fr auto auto auto auto auto 1fr}
+  .picker .stagebox{grid-area:1/1/8/2}
+  .picker .lookbtn{grid-area:6/2;justify-self:center;margin:14px 0 0}
+}
+@media(max-width:359px){
+  .lookbtn{gap:12px;padding-right:20px}
+  .lookbtn-pics img{width:48px;height:48px}
+  .lookbtn-say b{font-size:38px}
+}
