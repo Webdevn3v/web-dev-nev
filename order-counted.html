@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Order counted | The Digital Side</title>
+<!-- thank-you.html opens this page out of sight after a paid order.
+     Google Analytics runs here and not there, because the thank-you address and its
+     download links open a buyer's files and must never be sent to Google. -->
+<script src="analytics.js?v=4"></script>
+</head>
+<body>
+<script>
+(function(){
+  var order=null;
+  try{
+    order=JSON.parse(sessionStorage.getItem('tdsOrder'));
+    sessionStorage.removeItem('tdsOrder');
+  }catch(e){}
+  if(!order||!order.code||typeof window.gtag!=='function')return;
+  window.gtag('event','purchase',{
+    transaction_id:order.code,
+    items:(order.products||[]).map(function(name){return {item_name:String(name).slice(0,90),quantity:1};})
+  });
+})();
+</script>
+</body>
+</html>

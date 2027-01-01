@@ -71,6 +71,27 @@ h1{font:400 clamp(1.9rem,7vw,2.5rem)/1.1 var(--heading);margin:16px 0 10px;lette
   if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)){fail('This page needs the order link Stripe sent you here with.');return;}
   if(/REPLACE-ME/.test(WORKER_URL)){fail('Downloads aren’t switched on yet.');return;}
 
+  /* Count the order once in this browser. Only product names and a one-way scrambled code are passed on. */
+  function count(products){
+    try{
+      var key='tdsCounted',seen=JSON.parse(localStorage.getItem(key)||'[]');
+      crypto.subtle.digest('SHA-256',new TextEncoder().encode(sid)).then(function(buf){
+        var code=Array.from(new Uint8Array(buf)).slice(0,10).map(function(n){return ('0'+n.toString(16)).slice(-2);}).join('');
+        if(seen.indexOf(code)>-1)return;
+        localStorage.setItem(key,JSON.stringify(seen.concat(code).slice(-20)));
+        sessionStorage.setItem('tdsOrder',JSON.stringify({code:code,products:products}));
+        var f=document.createElement('iframe');
+        f.referrerPolicy='no-referrer';
+        f.title='';
+        f.setAttribute('aria-hidden','true');
+        f.tabIndex=-1;
+        f.style.cssText='position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+        f.src='order-counted.html';
+        document.body.appendChild(f);
+      }).catch(function(){});
+    }catch(e){}
+  }
+
   var tries=0;
   function load(){
     fetch(WORKER_URL.replace(/\/$/,'')+'/order?session_id='+encodeURIComponent(sid))
@@ -85,6 +106,7 @@ h1{font:400 clamp(1.9rem,7vw,2.5rem)/1.1 var(--heading);margin:16px 0 10px;lette
         }
         var b=res.body;
         show('Payment confirmed','Thank you. Your download is ready.','Everything you bought is below.');
+        count(b.products);
         b.products.forEach(function(p){var li=document.createElement('li');li.textContent=p;$('products').appendChild(li);});
         b.files.forEach(function(f){
           var a=document.createElement('a');a.className='dl';a.href=f.url;a.setAttribute('download',f.name);
