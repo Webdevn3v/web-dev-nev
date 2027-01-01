@@ -4,16 +4,27 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>Order counted | The Digital Side</title>
-<!-- thank-you.html opens this page out of sight after a paid order.
+<!-- thank-you.html and the card setup page open this page out of sight after a paid order.
      Google Analytics runs here and not there, because the thank-you address and its
      download links open a buyer's files and must never be sent to Google. -->
+<script>
+/* Tap piece orders finish on the card setup page, which opens this page with
+   #order=CODE&item=NAME. Read it, then clear it from the address before Google loads. */
+var tdsOrder=null;
+(function(){
+  var h=new URLSearchParams(location.hash.slice(1)),code=h.get('order')||'',item=h.get('item')||'';
+  if(!location.hash)return;
+  if(/^[0-9a-f]{20}$/.test(code)&&/^(Bag Charm|Tap (Bracelet|Keychain|Duo))$/.test(item))tdsOrder={code:code,products:[item]};
+  history.replaceState(null,'',location.pathname);
+})();
+</script>
 <script src="analytics.js?v=4"></script>
 </head>
 <body>
 <script>
 (function(){
-  var order=null;
-  try{
+  var order=tdsOrder;
+  if(!order)try{
     order=JSON.parse(sessionStorage.getItem('tdsOrder'));
     sessionStorage.removeItem('tdsOrder');
   }catch(e){}

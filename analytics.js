@@ -51,8 +51,8 @@ if (!navigator.globalPrivacyControl && !tdsDontCount) {
    view_item       a tap piece page was opened
    begin_checkout  a Buy button was pressed (Stripe opens next)
    card_preview    the free card example was opened
-   purchase        a template, book or form order went through (see order-counted.html)
-   Stripe stays the record for money. Tap piece orders finish on the card setup page and are only counted in Stripe. */
+   purchase        an order went through (see order-counted.html)
+   Stripe stays the record for money, and for which post brought a tap piece order. */
 (function () {
   if (typeof window.gtag !== 'function') return;
   function dollars(text) { var m = /\$(\d+(?:\.\d+)?)/.exec(text || ''); return m ? Number(m[1]) : undefined; }
